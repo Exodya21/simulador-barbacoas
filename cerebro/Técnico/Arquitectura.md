@@ -53,6 +53,7 @@ flowchart TD
 - Pinzas, espátula, salero, tapa
 - RigidBody + Jolt para coger, girar, tirar
 - Raycast para apuntar
+- **Regla (30-11-2026):** toda interacción de Cogito creada por código necesita `owner` = el `CogitoObject`. `CogitoObject.find_interaction_nodes()` busca con `find_children(..., owned = true)` y no ve las interacciones sin dueño: Cogito muestra el objeto, pero sin acciones. Por eso F no recogía los utensilios soltados con G; arreglado en `UtensilioMano._dejar_en_mundo()` con `interaccion.owner = cuerpo` (en `dev`, sin commit). Las pruebas deben pasar por el sistema de interacción de Cogito (mirar el objeto y pulsar `interact`), no llamar a `recoger()` directamente → [[2026-11-28 Soltar y recoger utensilios con G y F]]
 
 ### 🧑‍🤝‍🧑 Invitados y Pedidos
 - Cola de pedidos con punto deseado

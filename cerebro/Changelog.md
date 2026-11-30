@@ -8,6 +8,8 @@ actualizado: 2026-11-27 22:33
 Registro de todo lo que cambia en el proyecto, de lo más reciente a lo más antiguo. Lo escribe **el Documentador**, el agente de Claude definido en `.claude/agents/documentador.md`. Cada decisión tiene además su nota en `Decisiones/`.
 
 ## 2026-11-30
+- **22:38** · Documentación · Regla nueva en Arquitectura: toda interacción de Cogito creada por código necesita `owner` = el `CogitoObject`, y las pruebas deben pasar por `interact`; arreglo anotado en [[2026-11-28 Soltar y recoger utensilios con G y F]] → [[Arquitectura]]
+- **22:38** · Técnico · Rama `dev` (sin commit): arreglado que F no recogía los utensilios soltados con G; la `BasicInteraction` creada en `UtensilioMano._dejar_en_mundo()` no tenía `owner` y Cogito no la encontraba. `test_cinturon` (86) recorre ahora el camino real con `interact`; pasan las 12 pruebas → [[2026-11-30]]
 - **22:23** · Técnico · Subido a `origin/dev` el commit `4dce7bb` («F2: cinco alimentos, preparación del filete, bandeja e inventario», `63bf953..4dce7bb`), a petición del usuario; el editor está abierto para que lo pruebe. Roadmap y la sesión ya dicen el commit → [[2026-11-30]] · [[Roadmap]]
 - **22:21** · Documentación · Mecánicas, Arquitectura y Roadmap al día con el inventario; ajustada [[2026-11-27 Cinturón de utensilios con 4 huecos]] → [[Mecánicas]] · [[Arquitectura]] · [[Roadmap]]
 - **22:21** · Técnico · Rama `dev` (sin commit): inventario en el autoload `Cinturon`, pantalla `inventario_hud.gd` + `hueco_inventario.gd` creada por `CinturonHud`, textos es/en/de, `test_cinturon` (82) y `test_fuego` (46), pasan las 12 pruebas; herramienta `captura_inventario.gd` → [[2026-11-30]]

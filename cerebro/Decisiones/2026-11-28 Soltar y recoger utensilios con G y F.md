@@ -16,6 +16,8 @@ area: Diseño
 
 Técnico: el utensilio suelto es un `RigidBody3D` con el script nuevo `scripts/utensilios/utensilio_suelto.gd`, una caja de colisión calculada del modelo y una `BasicInteraction` «Guardar en el cinturón». El cinturón gana las funciones `quitar`, `guardar` y `mover`. La G ya la usaba Cogito para `inventory_drop_item`, pero solo dentro de su inventario, que no usamos. Comprobado en `test_cinturon`. Hecho en `dev`, sin commit.
 
+**Arreglo (30-11-2026):** F no recogía los utensilios soltados: la `BasicInteraction` creada por código en `UtensilioMano._dejar_en_mundo()` no tenía `owner` y Cogito no la encontraba. Arreglado con `interaccion.owner = cuerpo` (en `dev`, sin commit). Ahora F lleva el utensilio al hueco elegido, al primero libre o, con el cinturón lleno, al inventario → [[2026-11-30]] · [[Arquitectura]]
+
 **Motivo:** lo pidió el usuario en el segundo playtest del encendido: poder soltar las cosas del cinturón y colocarlas como quiera.
 
 **Alternativas descartadas:** (pendiente de confirmar)
