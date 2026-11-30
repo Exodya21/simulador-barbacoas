@@ -42,7 +42,9 @@ flowchart TD
 ### 🥩 Sistema de Cocción
 - Cada alimento: temperatura interna y superficie por cara → hecho en la F1: `EstadoCoccion` y `TipoAlimento` ([[2026-11-22 Cocción por caras con superficie e interior]])
 - Estados: crudo → sellado → al punto → pasado → quemado
-- Shader que mezcla texturas según cocción
+- Shader que mezcla texturas según cocción → en `dev` (sin commit), `shaders/coccion.gdshader` es común a todos los alimentos: colores por material, `intensidad_grano`/`escala_grano`, `intensidad_marcas`, veta de grasa (`grasa_desde_z`), `tumbado` para mallas giradas y sal con los instance uniforms `sal_arriba`/`sal_abajo` → [[2026-11-30 Un shader de cocción común a todos los alimentos]]
+- Alimentos (en `dev`, sin commit): `escenas/alimentos/{filete,chorizo,pollo,maiz,pimiento}.tscn` y `datos/alimentos/*.tres`; `TipoAlimento.lleva_sal` → [[2026-11-30 Cinco alimentos con primitivas y tiempos propios]]
+- Preparación (en `dev`, sin commit): `scripts/preparacion/` con `lomo_alto.gd`, `cuchillo.gd`, `salero.gd`, `bandeja_mano.gd` y `caja_producto.gd`; escenas en `escenas/preparacion/` y `escenas/utensilios/`. En la bandeja la comida va en la capa de física 6 (no choca con el jugador; los rayos de las pinzas sí la ven) y se recoloca en su hueco cada fotograma, porque el servidor de física mueve los RigidBody aunque estén congelados. Acción nueva `dejar_bandeja` (Q). Prueba `test_preparacion` (51) y herramienta `herramientas/captura_preparacion.gd` → [[2026-11-30 Filete cortado del lomo alto y salado por las dos caras]] · [[2026-11-30 Bandeja en la mano izquierda y comida solo con pinzas]]
 - Tablas de cocción por tipo de carne
 
 ### ✋ Física e Interacción

@@ -8,6 +8,14 @@ actualizado: 2026-11-27 22:33
 Registro de todo lo que cambia en el proyecto, de lo más reciente a lo más antiguo. Lo escribe **el Documentador**, el agente de Claude definido en `.claude/agents/documentador.md`. Cada decisión tiene además su nota en `Decisiones/`.
 
 ## 2026-11-30
+- **22:09** · Documentación · Roadmap (los bloques «5 alimentos» y «Shader crudo → hecho → quemado» quedan hechos en `dev`, a falta del playtest), Mecánicas y Arquitectura al día; ajustes anotados en [[2026-11-28 Mano derecha para los utensilios e izquierda para el fernet]] y [[2026-11-28 Pala y magiclick empiezan sueltos]] → [[Roadmap]] · [[Mecánicas]] · [[Arquitectura]]
+- **22:09** · Técnico · Rama `dev` (sin commit, el usuario no lo ha pedido): shader de cocción generalizado, 5 alimentos, lomo alto, cuchillo, salero, bandeja de mano, cajas de producto; arreglado un salto de línea suelto en una cadena de `coccion_componente.gd`; prueba nueva `test_preparacion` (51), `test_cinturon` espera 8 utensilios; pasan 12 de 12 salvo el fallo intermitente de siempre de `test_pinzas` (1 de cada 8); herramienta `captura_preparacion.gd` → [[2026-11-30]]
+- **22:09** · Decisión · Cajas de producto para comprar chorizo, pollo, maíz y pimiento con F → [[2026-11-30 Comprar alimentos en cajas de producto]]
+- **22:09** · Decisión · Bandeja en la mano izquierda (F coger, Q dejar) y la comida se pone y se quita solo con las pinzas; ajusta a [[2026-11-28 Mano derecha para los utensilios e izquierda para el fernet]] → [[2026-11-30 Bandeja en la mano izquierda y comida solo con pinzas]]
+- **22:09** · Decisión · El filete se corta de un lomo alto con el cuchillo y se sala por las dos caras con el salero, a petición del usuario → [[2026-11-30 Filete cortado del lomo alto y salado por las dos caras]]
+- **22:09** · Decisión · 5 alimentos low-poly con primitivas y `TipoAlimento` propio (pollo a 74 °C; maíz y pimiento desde 18 °C) → [[2026-11-30 Cinco alimentos con primitivas y tiempos propios]]
+- **22:09** · Decisión · Un único shader de cocción por caras para todos los alimentos, con colores, grano, marcas, grasa, piezas tumbadas y sal → [[2026-11-30 Un shader de cocción común a todos los alimentos]]
+- **22:09** · Producción · El usuario pide empezar la F2 por los 5 alimentos y el shader de cocción, con la preparación del filete (lomo alto, cuchillo, sal, bandeja en la mano izquierda, pinzas) → [[2026-11-30]] · [[Roadmap]]
 - **21:34** · Diseño · Idea nueva del usuario (sin decidir ni implementar): el abuelo también hereda una escopeta de balines para cazar palomas y sacar muslitos, y de vez en cuando llega una paloma a robar comida que hay que espantar o matar; abre la pregunta de la violencia y la clasificación → [[Escopeta de balines y palomas]]
 
 ## 2026-11-28

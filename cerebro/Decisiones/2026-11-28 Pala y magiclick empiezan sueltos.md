@@ -18,4 +18,6 @@ Decidido por Claude. **Pendiente de que el usuario lo confirme.** Hecho en `dev`
 - Ampliar el cinturón a 6 huecos: el usuario pidió 4 de inicio.
 - Prender la chimenea con el magiclick estando en el cinturón: poco realista.
 
+**Ajuste (30-11-2026):** el cuchillo y el salero también empiezan sueltos, en la mesada de obra de la estancia y en la mesa del patio de prueba. Ya hay 8 utensilios para 4 huecos (pinzas, abanico, trapo, chimenea, pala, magiclick, cuchillo, salero). **Hay que preguntar al usuario si amplía el cinturón.** → [[2026-11-30 Filete cortado del lomo alto y salado por las dos caras]]
+
 Relacionado: [[2026-11-27 Cinturón de utensilios con 4 huecos]] · [[2026-11-28 Soltar y recoger utensilios con G y F]] · [[2026-11-28 Pala de mano para mover el carbón]] · [[2026-11-28 Magiclick obligatorio para prender la chimenea]] · [[2026-11-28]]

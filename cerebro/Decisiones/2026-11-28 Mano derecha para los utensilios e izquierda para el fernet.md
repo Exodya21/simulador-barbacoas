@@ -22,4 +22,6 @@ Técnico: `scripts/jugador/manos.gd` y `escenas/jugador/manos.tscn`, puestas en 
 - Un modelo hecho en Blender con huesos: se deja para más adelante (se puede hacer con la skill de Blender).
 - Montar los utensilios en un hueso de la mano en vez de en la cámara: obligaba a recolocar todos los utensilios.
 
+**Ajuste (30-11-2026):** la mano izquierda también lleva la bandeja para llevar la comida a la parrilla, sujetándola por el borde → [[2026-11-30 Bandeja en la mano izquierda y comida solo con pinzas]]
+
 Relacionado: [[2026-11-27 Cinturón de utensilios con 4 huecos]] · [[Modelos 3D]] · [[Arquitectura]] · [[2026-11-28]]

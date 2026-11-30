@@ -35,12 +35,17 @@ Lista de mecánicas, sacada de la [[Demo jardín con parrilla]]. Cada una se pue
 - Mover con las pinzas: la comida va al punto al que apuntas (hasta 1,8 m) y se queda ahí al soltar → [[2026-11-23 Las pinzas colocan la comida donde apuntas]]
 - Comida caída al suelo (hecho en la F1): queda **sucia** y hay que tirarla al **cubo de basura**. Si ha pasado por la parrilla encendida, deja en el suelo una **mancha de grasa resbaladiza** ([[2026-11-23 Solo mancha la comida que ha pasado por la parrilla]]) que no desaparece hasta que se limpia manteniendo F con el **trapo viejo**, 4 s por mancha ([[2026-11-23 Trapo viejo como utensilio de limpieza]]) → [[2026-11-23 Comida caída al suelo sucia, mancha y basura]] · [[2026-11-23 Limpiar manchas manteniendo F]] · [[2026-11-23 Resbalar bajando el agarre de Cogito]]
 - Texto de la comida (F2, commit `d172f22` en `dev`, a falta de la prueba del usuario): solo al mirarla o llevarla con las pinzas; enseña el término y cómo están las dos caras, sin temperaturas ni números (los números, solo con F3) → [[2026-11-27 Texto de la comida solo al mirarla y sin números]]
+- **5 alimentos** (F2, en `dev` sin commit): filete, chorizo, muslito de pollo, mazorca de maíz y pimiento, cada uno con sus tiempos y puntos; la hamburguesa sigue → [[2026-11-30 Cinco alimentos con primitivas y tiempos propios]]
+- **Preparar el filete** (F2, en `dev` sin commit): cortar un filete del lomo alto con el cuchillo (mantener el clic 0,9 s), salar la cara de arriba con el salero, darle la vuelta con las pinzas y salar la otra. El texto de la comida dice si está sin sal, con una cara o salado por las dos → [[2026-11-30 Filete cortado del lomo alto y salado por las dos caras]]
+- **Bandeja en la mano izquierda** (F2, en `dev` sin commit): F la coge, Q la deja; la comida se pone y se quita con las pinzas (6 huecos). Mirando abajo, la bandeja sube al centro de la pantalla → [[2026-11-30 Bandeja en la mano izquierda y comida solo con pinzas]]
+- **Comprar** chorizo, pollo, maíz y pimiento en sus cajas con F → [[2026-11-30 Comprar alimentos en cajas de producto]]
 - Servir a la mesa.
 
 ## Cinturón de utensilios
 - F2, commit `d172f22` en `dev`, a falta de la prueba del usuario: 4 huecos, 1 pinzas · 2 abanico · 3 trapo · 4 chimenea de encendido. Las teclas 1–4 sacan el utensilio a la mano; pulsar la del que llevas lo guarda (manos libres para coger con E); la rueda pasa al siguiente. Se empieza con las pinzas. Las manchas solo se limpian con el trapo en la mano → [[2026-11-27 Cinturón de utensilios con 4 huecos]]
 - Segundo playtest (28-11-2026, en `dev` sin commit): la rueda va en las dos direcciones (arriba anterior, abajo siguiente) → [[2026-11-28 El cinturón lee la rueda del ratón directamente]]. **G** suelta el utensilio de la mano (cae delante y su hueco queda libre), **F** lo recoge al hueco seleccionado o al primero libre, y **Mayús + 1–4** lo cambia de hueco → [[2026-11-28 Soltar y recoger utensilios con G y F]]. La pala y el magiclick empiezan sueltos; para usarlos hay que soltar algo (pendiente de confirmar) → [[2026-11-28 Pala y magiclick empiezan sueltos]]
-- Manos: la derecha lleva el utensilio y hace todas las interacciones; la izquierda queda para el futuro vaso de fernet → [[2026-11-28 Mano derecha para los utensilios e izquierda para el fernet]]
+- Manos: la derecha lleva el utensilio y hace todas las interacciones; la izquierda queda para el futuro vaso de fernet → [[2026-11-28 Mano derecha para los utensilios e izquierda para el fernet]]. Desde el 30-11-2026 la izquierda también lleva la bandeja → [[2026-11-30 Bandeja en la mano izquierda y comida solo con pinzas]]
+- 30-11-2026 (en `dev` sin commit): el cuchillo y el salero se suman como utensilios y empiezan sueltos; ya hay 8 utensilios para 4 huecos. **Pendiente de que el usuario decida si amplía el cinturón.**
 
 ## Ambiente
 - Hora del día: día / atardecer / noche.
@@ -75,7 +80,7 @@ Ratón mirar · WASD caminar · Mayús correr · Clic o E usar · 1–5 cambiar 
 - [ ] Cubo de basura realista que necesita bolsa, y sacar la bolsa llena al contenedor de la calle (para más adelante) → [[Cubo de basura realista con bolsa]]
 - [ ] Cortar una pieza para comprobar el punto → [[Referencias visuales]]
 - [ ] Marcas de parrilla en la cara que ha tocado las varillas → [[Referencias visuales]]
-- [ ] Bandeja para llevar varias piezas a la mesa (pedido para compartir frente a plato individual) → [[Referencias visuales]]
+- [ ] Bandeja para llevar varias piezas a la mesa (ya hay una bandeja de mano para llevar la comida a la parrilla → [[2026-11-30 Bandeja en la mano izquierda y comida solo con pinzas]]) (pedido para compartir frente a plato individual) → [[Referencias visuales]]
 - [ ] Guarniciones: patatas, ensalada, pimientos asados en la parrilla → [[Referencias visuales]]
 - [ ] Mesa de acompañamientos y salsas en el patio, que el jugador repone (sencilla: el GDD deja fuera la gestión de restaurante) → [[Referencias visuales]]
 - [ ] Servir en la mesa con las pinzas, pieza a pieza, con reacción del invitado → [[Referencias visuales]]
