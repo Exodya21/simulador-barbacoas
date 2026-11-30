@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/preparacion/cuchillo.gd" id="1_cuchillo"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_hoja"]
+albedo_color = Color(0.78, 0.8, 0.82, 1)
+metallic = 0.8
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="Mat_mango"]
+albedo_color = Color(0.25, 0.16, 0.11, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_remache"]
+albedo_color = Color(0.3529, 0.3725, 0.4, 1)
+metallic = 0.7
+
+[sub_resource type="BoxMesh" id="Malla_hoja"]
+material = SubResource("Mat_hoja")
+size = Vector3(0.004, 0.032, 0.17)
+
+[sub_resource type="BoxMesh" id="Malla_punta"]
+material = SubResource("Mat_hoja")
+size = Vector3(0.004, 0.016, 0.03)
+
+[sub_resource type="BoxMesh" id="Malla_mango"]
+material = SubResource("Mat_mango")
+size = Vector3(0.016, 0.024, 0.1)
+
+[sub_resource type="BoxMesh" id="Malla_remache"]
+material = SubResource("Mat_remache")
+size = Vector3(0.018, 0.006, 0.006)
+
+[node name="Cuchillo" type="Node3D"]
+script = ExtResource("1_cuchillo")
+id = &"cuchillo"
+posicion_en_camara = Vector3(0.2, -0.24, -0.4)
+giro_en_camara = Vector3(-8, 10, 0)
+eje_agarre = Vector3(0, 0, -1)
+
+[node name="Modelo" type="Node3D" parent="."]
+
+[node name="Mango" type="MeshInstance3D" parent="Modelo"]
+mesh = SubResource("Malla_mango")
+
+[node name="Remache1" type="MeshInstance3D" parent="Modelo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.025)
+mesh = SubResource("Malla_remache")
+
+[node name="Remache2" type="MeshInstance3D" parent="Modelo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.025)
+mesh = SubResource("Malla_remache")
+
+[node name="Hoja" type="MeshInstance3D" parent="Modelo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.004, -0.135)
+mesh = SubResource("Malla_hoja")
+
+[node name="Punta" type="MeshInstance3D" parent="Modelo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.004, -0.235)
+mesh = SubResource("Malla_punta")

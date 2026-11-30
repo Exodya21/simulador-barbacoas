@@ -5,6 +5,8 @@ extends Resource
 
 ## Clave de traducción del nombre (ver idiomas/).
 @export var nombre := "ALIMENTO_sin_nombre"
+## Hay que salarlo por las dos caras antes de la parrilla (el filete).
+@export var lleva_sal := false
 
 @export_group("Superficie")
 ## Por encima de esta temperatura (°C) la superficie empieza a dorarse.

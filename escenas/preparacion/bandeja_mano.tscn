@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/preparacion/bandeja_mano.gd" id="1_bandeja"]
+[ext_resource type="PackedScene" path="res://addons/cogito/Components/Interactions/BasicInteraction.tscn" id="2_accion"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_chapa"]
+albedo_color = Color(0.62, 0.64, 0.66, 1)
+metallic = 0.6
+roughness = 0.45
+
+[sub_resource type="BoxMesh" id="Malla_fondo"]
+material = SubResource("Mat_chapa")
+size = Vector3(0.4, 0.012, 0.3)
+
+[sub_resource type="BoxMesh" id="Malla_borde_largo"]
+material = SubResource("Mat_chapa")
+size = Vector3(0.4, 0.025, 0.01)
+
+[sub_resource type="BoxMesh" id="Malla_borde_corto"]
+material = SubResource("Mat_chapa")
+size = Vector3(0.01, 0.025, 0.3)
+
+[sub_resource type="BoxShape3D" id="Forma_bandeja"]
+size = Vector3(0.4, 0.024, 0.3)
+
+[node name="BandejaMano" type="StaticBody3D"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_bandeja")
+cogito_name = "bandeja"
+display_name = "BANDEJA_nombre"
+
+[node name="Fondo" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, 0)
+mesh = SubResource("Malla_fondo")
+
+[node name="BordeDelante" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0125, -0.145)
+mesh = SubResource("Malla_borde_largo")
+
+[node name="BordeDetras" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0125, 0.145)
+mesh = SubResource("Malla_borde_largo")
+
+[node name="BordeIzquierdo" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.195, 0.0125, 0)
+mesh = SubResource("Malla_borde_corto")
+
+[node name="BordeDerecho" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.195, 0.0125, 0)
+mesh = SubResource("Malla_borde_corto")
+
+[node name="Colision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
+shape = SubResource("Forma_bandeja")
+
+[node name="Superficie" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
+
+[node name="Coger" parent="." instance=ExtResource("2_accion")]
+interaction_text = "BANDEJA_coger"

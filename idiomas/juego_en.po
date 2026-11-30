@@ -222,7 +222,7 @@ msgid "CINTURON_magiclick"
 msgstr "Lighter"
 
 msgid "CINTURON_lleno"
-msgstr "Your belt is full: drop something with G"
+msgstr "Your belt and inventory are full: drop something with G"
 
 msgid "UTENSILIO_recoger"
 msgstr "Put on belt"
@@ -253,3 +253,78 @@ msgstr "Aim at the grill or the charcoal bag"
 
 msgid "PALA_lleva_parrilla"
 msgstr "Aim at the grill to drop the charcoal"
+
+msgid "ALIMENTO_filete"
+msgstr "Rib-eye steak"
+
+msgid "ALIMENTO_chorizo"
+msgstr "Chorizo"
+
+msgid "ALIMENTO_pollo"
+msgstr "Chicken drumstick"
+
+msgid "ALIMENTO_maiz"
+msgstr "Corn on the cob"
+
+msgid "ALIMENTO_pimiento"
+msgstr "Bell pepper"
+
+msgid "LOMO_nombre"
+msgstr "Rib-eye loin"
+
+msgid "LOMO_acabado"
+msgstr "The loin is finished"
+
+msgid "CUCHILLO_ayuda"
+msgstr "Hold click on the loin to cut a steak"
+
+msgid "CUCHILLO_apunta_lomo"
+msgstr "Aim at the loin on the board"
+
+msgid "CINTURON_cuchillo"
+msgstr "Knife"
+
+msgid "CINTURON_salero"
+msgstr "Salt"
+
+msgid "SALERO_ayuda"
+msgstr "Click the food to salt the top side"
+
+msgid "SALERO_apunta_comida"
+msgstr "Aim at a piece of food"
+
+msgid "SALERO_ya_salada"
+msgstr "This side is already salted"
+
+msgid "SALERO_dale_la_vuelta"
+msgstr "Now flip it with the tongs and salt the other side"
+
+msgid "SAL_ninguna"
+msgstr "No salt"
+
+msgid "SAL_una_cara"
+msgstr "Salted on one side"
+
+msgid "SAL_dos_caras"
+msgstr "Salted on both sides"
+
+msgid "BANDEJA_nombre"
+msgstr "Tray"
+
+msgid "BANDEJA_coger"
+msgstr "Take with left hand"
+
+msgid "BANDEJA_ayuda"
+msgstr "Put food on and off with the tongs; Q to put the tray down"
+
+msgid "INVENTARIO_titulo"
+msgstr "Inventory"
+
+msgid "INVENTARIO_cinturon"
+msgstr "Belt (keys 1–4)"
+
+msgid "INVENTARIO_ayuda"
+msgstr "Drag tools with the mouse · Tab to close"
+
+msgid "INVENTARIO_guardado"
+msgstr "Stored in the inventory (Tab)"

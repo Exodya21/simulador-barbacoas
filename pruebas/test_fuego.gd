@@ -143,14 +143,14 @@ func _patio_chimenea_y_abanico() -> void:
 	# Magiclick: soltar la chimenea, coger el magiclick y prenderla.
 	var magiclick: Node3D = _utensilio(&"magiclick")
 	await process_frame
-	comprobar(magiclick.suelto, "el magiclick empieza fuera del cinturón")
+	comprobar(not magiclick.suelto and cinturon.inventario.has(&"magiclick"), "el magiclick empieza en el inventario")
 	chimenea.soltar_al_suelo()
 	comprobar(chimenea.suelto and cinturon.hueco_de(&"chimenea") == -1, "G suelta la chimenea y libera su hueco")
-	comprobar(magiclick.recoger() and cinturon.en_mano() == &"magiclick", "el magiclick va al hueco que quedó libre y a la mano")
+	cinturon.intercambiar(&"inventario", cinturon.inventario.find(&"magiclick"), &"cinturon", 3)
+	comprobar(cinturon.en_mano() == &"magiclick", "el magiclick se arrastra del inventario al hueco libre y queda en la mano")
 	comprobar(cinturon.hueco_de(&"magiclick") == 3, "en el hueco 4")
 	comprobar(not magiclick.prender(null), "sin apuntar a la chimenea no prende nada")
 	comprobar(magiclick.prender(chimenea) and chimenea.estado == 2, "el magiclick prende la chimenea llena")
-	comprobar(not chimenea.recoger(), "con el cinturón lleno no se puede recoger")
 	cinturon.sacar(&"magiclick")
 	magiclick.soltar_al_suelo()
 	await _esperar_fisica(1.0)

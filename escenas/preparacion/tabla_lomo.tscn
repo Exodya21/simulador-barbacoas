@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/preparacion/lomo_alto.gd" id="1_lomo"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_tabla"]
+albedo_color = Color(0.72, 0.55, 0.36, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="Malla_tabla"]
+material = SubResource("Mat_tabla")
+size = Vector3(0.5, 0.025, 0.32)
+
+[sub_resource type="BoxShape3D" id="Forma_tabla"]
+size = Vector3(0.5, 0.025, 0.32)
+
+[node name="TablaLomo" type="StaticBody3D"]
+
+[node name="Malla" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0125, 0)
+mesh = SubResource("Malla_tabla")
+
+[node name="Colision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0125, 0)
+shape = SubResource("Forma_tabla")
+
+[node name="Lomo" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.025, 0)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_lomo")
+cogito_name = "lomo_alto"
+display_name = "LOMO_nombre"
+sitio_filete = Vector3(0.13, 0.02, 0)

@@ -3,6 +3,7 @@ extends CanvasLayer
 ## Barra del cinturón abajo en el centro de la pantalla: un hueco por
 ## utensilio, con su tecla y su nombre. El que va en la mano se resalta.
 ## Esconde los huecos rápidos de Cogito (la cruceta 1–4), que no usamos.
+## Crea también la pantalla del inventario (InventarioHud, con Tab).
 
 const TAM_HUECO := Vector2(110, 62)
 const COLOR_FONDO := Color(0.17, 0.165, 0.18, 0.72)   # Paleta: Carbón
@@ -15,6 +16,8 @@ const NOMBRES := {
 	&"chimenea": "CINTURON_chimenea",
 	&"pala": "CINTURON_pala",
 	&"magiclick": "CINTURON_magiclick",
+	&"cuchillo": "CINTURON_cuchillo",
+	&"salero": "CINTURON_salero",
 }
 
 var _huecos: Array[PanelContainer] = []
@@ -28,7 +31,13 @@ func _ready() -> void:
 	var cinturon := get_node_or_null("/root/Cinturon")
 	if cinturon:
 		cinturon.cambiado.connect(func(_i: int) -> void: actualizar())
+		# Con el inventario abierto, el cinturón se ve dentro de él.
+		cinturon.inventario_abierto_cambiado.connect(func(abierto: bool) -> void: _fila.visible = not abierto)
 	actualizar()
+	# Pantalla del inventario (Tab).
+	var inventario := InventarioHud.new()
+	inventario.name = "InventarioHud"
+	add_child(inventario)
 	_esconder_huecos_cogito.call_deferred()
 
 

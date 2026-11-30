@@ -222,7 +222,7 @@ msgid "CINTURON_magiclick"
 msgstr "Stabfeuerzeug"
 
 msgid "CINTURON_lleno"
-msgstr "Dein Gürtel ist voll: leg etwas mit G ab"
+msgstr "Gürtel und Inventar sind voll: leg etwas mit G ab"
 
 msgid "UTENSILIO_recoger"
 msgstr "An den Gürtel hängen"
@@ -253,3 +253,78 @@ msgstr "Ziel auf den Grill oder den Kohlesack"
 
 msgid "PALA_lleva_parrilla"
 msgstr "Ziel auf den Grill, um die Kohle abzuladen"
+
+msgid "ALIMENTO_filete"
+msgstr "Hochrippensteak"
+
+msgid "ALIMENTO_chorizo"
+msgstr "Chorizo"
+
+msgid "ALIMENTO_pollo"
+msgstr "Hähnchenschenkel"
+
+msgid "ALIMENTO_maiz"
+msgstr "Maiskolben"
+
+msgid "ALIMENTO_pimiento"
+msgstr "Paprika"
+
+msgid "LOMO_nombre"
+msgstr "Hochrippe"
+
+msgid "LOMO_acabado"
+msgstr "Die Hochrippe ist aufgebraucht"
+
+msgid "CUCHILLO_ayuda"
+msgstr "Klick auf der Hochrippe halten, um ein Steak zu schneiden"
+
+msgid "CUCHILLO_apunta_lomo"
+msgstr "Ziel auf die Hochrippe auf dem Brett"
+
+msgid "CINTURON_cuchillo"
+msgstr "Messer"
+
+msgid "CINTURON_salero"
+msgstr "Salzstreuer"
+
+msgid "SALERO_ayuda"
+msgstr "Klick auf das Essen, um die Oberseite zu salzen"
+
+msgid "SALERO_apunta_comida"
+msgstr "Ziel auf ein Stück Essen"
+
+msgid "SALERO_ya_salada"
+msgstr "Diese Seite ist schon gesalzen"
+
+msgid "SALERO_dale_la_vuelta"
+msgstr "Jetzt mit der Zange wenden und die andere Seite salzen"
+
+msgid "SAL_ninguna"
+msgstr "Ohne Salz"
+
+msgid "SAL_una_cara"
+msgstr "Eine Seite gesalzen"
+
+msgid "SAL_dos_caras"
+msgstr "Beidseitig gesalzen"
+
+msgid "BANDEJA_nombre"
+msgstr "Tablett"
+
+msgid "BANDEJA_coger"
+msgstr "Mit der linken Hand nehmen"
+
+msgid "BANDEJA_ayuda"
+msgstr "Essen mit der Zange drauf und runter; Q zum Abstellen"
+
+msgid "INVENTARIO_titulo"
+msgstr "Inventar"
+
+msgid "INVENTARIO_cinturon"
+msgstr "Gürtel (Tasten 1–4)"
+
+msgid "INVENTARIO_ayuda"
+msgstr "Werkzeuge mit der Maus ziehen · Tab zum Schließen"
+
+msgid "INVENTARIO_guardado"
+msgstr "Im Inventar verstaut (Tab)"

@@ -9,6 +9,9 @@
 //   además se van haciendo con el calor del interior (como una hamburguesa
 //   real vista de lado: gris parda cuando está hecha por dentro).
 // - Grano de carne picada y marcas de la parrilla en las caras selladas.
+// - Cada alimento pone sus colores, su grano y, si tiene, su veta de grasa
+//   en su propio material (escenas/alimentos/).
+// - Sal: motas blancas en las caras saladas (CoccionComponente.salar).
 shader_type spatial;
 
 uniform vec4 color_crudo : source_color = vec4(0.851, 0.333, 0.420, 1.0);    // Paleta.CARNE_CRUDA
@@ -21,6 +24,16 @@ uniform vec4 color_suciedad : source_color = vec4(0.30, 0.27, 0.22, 1.0);
 uniform float alto = 0.025;
 // Separación (m) entre marcas de la parrilla.
 uniform float separacion_marcas = 0.022;
+uniform float intensidad_marcas = 1.0;
+// Grano de la superficie: 1 carne picada; 0 liso.
+uniform float intensidad_grano = 1.0;
+uniform float escala_grano = 220.0;
+// Veta de grasa (filete): a partir de esta z local (m) es grasa. 1.0 = sin grasa.
+uniform float grasa_desde_z = 1.0;
+uniform vec4 color_grasa : source_color = vec4(0.95, 0.88, 0.78, 1.0);
+uniform vec4 color_grasa_hecha : source_color = vec4(0.85, 0.62, 0.32, 1.0);
+// Piezas alargadas (chorizo, muslo, mazorca): la malla va tumbada 90° en Z.
+uniform bool tumbado = false;
 
 instance uniform float grado_arriba = 0.0;
 instance uniform float grado_abajo = 0.0;
@@ -29,6 +42,9 @@ instance uniform float grado_lados = 0.0;
 instance uniform float grado_interior = 0.0;
 // 0 limpia · 1 sucia (ha caído al suelo): motas de tierra y ceniza.
 instance uniform float suciedad = 0.0;
+// 1 si esa cara está salada.
+instance uniform float sal_arriba = 0.0;
+instance uniform float sal_abajo = 0.0;
 
 varying vec3 normal_local;
 varying vec3 posicion_local;
@@ -36,6 +52,12 @@ varying vec3 posicion_local;
 void vertex() {
 	normal_local = NORMAL;
 	posicion_local = VERTEX;
+	if (tumbado) {
+		// La malla va girada (su eje Y a lo largo del eje X del cuerpo):
+		// se pasa a coordenadas del cuerpo para saber qué es arriba.
+		normal_local = vec3(-NORMAL.y, NORMAL.x, NORMAL.z);
+		posicion_local = vec3(-VERTEX.y, VERTEX.x, VERTEX.z);
+	}
 }
 
 float azar(vec3 celda) {
@@ -82,11 +104,23 @@ void fragment() {
 	// Marcas de la parrilla en las caras ya selladas.
 	float g_cara = grado_arriba * peso_arriba + grado_abajo * peso_abajo;
 	float raya = 1.0 - smoothstep(0.08, 0.16, abs(fract(posicion_local.z / separacion_marcas) - 0.5));
-	color *= 1.0 - raya * 0.45 * clamp(g_cara - 0.8, 0.0, 1.0) * (1.0 - peso_canto);
+	// Veta de grasa: crema en crudo, dorada al hacerse.
+	float grasa = smoothstep(grasa_desde_z - 0.002, grasa_desde_z + 0.002, posicion_local.z);
+	float g_grasa = g_cara * (1.0 - peso_canto) + g_canto * peso_canto;
+	vec3 color_g = mix(color_grasa.rgb, color_grasa_hecha.rgb, clamp(g_grasa / 2.0, 0.0, 1.0));
+	color_g = mix(color_g, color_quemado.rgb, clamp(g_grasa - 3.0, 0.0, 1.0));
+	color = mix(color, color_g, grasa);
 
-	// Grano de carne picada: variación suave de tono a dos escalas.
-	float grano = ruido_suave(posicion_local * 220.0) * 0.6 + ruido_suave(posicion_local * 70.0) * 0.4;
-	color *= mix(0.92, 1.05, grano);
+	color *= 1.0 - raya * 0.45 * intensidad_marcas * clamp(g_cara - 0.8, 0.0, 1.0) * (1.0 - peso_canto);
+
+	// Grano: variación suave de tono a dos escalas.
+	float grano = ruido_suave(posicion_local * escala_grano) * 0.6 + ruido_suave(posicion_local * escala_grano * 0.32) * 0.4;
+	color *= mix(1.0, mix(0.92, 1.05, grano), intensidad_grano);
+
+	// Sal gorda en las caras saladas.
+	float sal = sal_arriba * peso_arriba + sal_abajo * peso_abajo;
+	float grano_sal = step(0.86, azar(floor(posicion_local * 180.0) + 3.0));
+	color = mix(color, vec3(0.97), grano_sal * sal * 0.9);
 
 	// Motas de suciedad: ruido por celdas de 1 cm sobre la pieza.
 	float mota = step(0.55, azar(floor(posicion_local * 100.0) + 7.0)) * suciedad;

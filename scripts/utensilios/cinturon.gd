@@ -8,18 +8,40 @@ extends Node
 ## Mayús + 1–4 mueve el de la mano a ese hueco (cambiándolo por el que hubiera).
 ## Con G se suelta el de la mano y su hueco queda libre; al recogerlo (F) va al
 ## hueco seleccionado si está libre, o al primero libre.
+## Si el cinturón está lleno, lo recogido va al inventario.
+##
+## Además del cinturón hay un **inventario** de `HUECOS_INVENTARIO` huecos
+## (Tab, InventarioHud): ahí van los utensilios que no caben, y con el ratón se
+## arrastran entre el inventario y el cinturón (`intercambiar`).
 ## Los utensilios (UtensilioMano) escuchan `cambiado` y se enseñan o se guardan.
 ## La barra de abajo de la pantalla es CinturonHud.
 
 signal cambiado(seleccionado: int)
+## Se abre o se cierra el inventario (Tab).
+signal inventario_abierto_cambiado(abierto: bool)
 
 const HUECOS := 4
 const NINGUNO := -1
 ## Utensilios con los que se empieza, por orden de hueco.
 const INICIALES: Array[StringName] = [&"pinzas", &"abanico", &"trapo", &"chimenea"]
 const ACCIONES := ["quickslot_1", "quickslot_2", "quickslot_3", "quickslot_4"]
+const HUECOS_INVENTARIO := 12
+## Utensilios con los que se empieza en el inventario.
+const INICIALES_INVENTARIO: Array[StringName] = [&"cuchillo", &"salero", &"pala", &"magiclick"]
+## guardar() devuelve esto si el utensilio ha ido al inventario.
+const EN_INVENTARIO := -2
+const ZONA_CINTURON := &"cinturon"
+const ZONA_INVENTARIO := &"inventario"
 
 var huecos: Array[StringName] = []
+var inventario: Array[StringName] = []
+## True mientras la pantalla del inventario está abierta: los utensilios y
+## las teclas del cinturón no responden.
+var inventario_abierto := false:
+	set(valor):
+		if valor != inventario_abierto:
+			inventario_abierto = valor
+			inventario_abierto_cambiado.emit(valor)
 ## Hueco del utensilio que va en la mano, o NINGUNO.
 var seleccionado := 0
 
@@ -34,11 +56,18 @@ func reiniciar() -> void:
 	huecos.resize(HUECOS)
 	for i in HUECOS:
 		huecos[i] = INICIALES[i] if i < INICIALES.size() else &""
+	inventario.clear()
+	inventario.resize(HUECOS_INVENTARIO)
+	for i in HUECOS_INVENTARIO:
+		inventario[i] = INICIALES_INVENTARIO[i] if i < INICIALES_INVENTARIO.size() else &""
+	inventario_abierto = false
 	seleccionado = 0
 	cambiado.emit(seleccionado)
 
 
 func _unhandled_input(evento: InputEvent) -> void:
+	if inventario_abierto:
+		return
 	# La rueda se lee directamente: las teclas guardadas de Cogito pueden tener
 	# las dos acciones de la rueda en el mismo sentido.
 	var boton := evento as InputEventMouseButton
@@ -105,20 +134,31 @@ func sacar(id: StringName) -> void:
 		seleccionar(i)
 
 
-## Quita un utensilio del cinturón (al soltarlo): su hueco queda libre y
-## seleccionado, con las manos vacías.
+## Quita un utensilio del cinturón o del inventario (al soltarlo): su hueco
+## queda libre (y seleccionado, con las manos vacías, si era el de la mano).
 func quitar(id: StringName) -> void:
 	var i := hueco_de(id)
-	if i == NINGUNO:
-		return
-	huecos[i] = &""
-	cambiado.emit(seleccionado)
+	if i != NINGUNO:
+		huecos[i] = &""
+	var j := inventario.find(id)
+	if j != NINGUNO:
+		inventario[j] = &""
+	if i != NINGUNO or j != NINGUNO:
+		cambiado.emit(seleccionado)
+
+
+## True si el utensilio está en el cinturón o en el inventario.
+func tiene(id: StringName) -> bool:
+	return huecos.has(id) or inventario.has(id)
 
 
 ## Guarda un utensilio recogido: en el hueco seleccionado si está libre, si no
-## en el primero libre, y lo saca a la mano. Devuelve el hueco o NINGUNO si
-## el cinturón está lleno.
+## en el primero libre, y lo saca a la mano. Con el cinturón lleno va al
+## inventario (devuelve EN_INVENTARIO). Devuelve el hueco, o NINGUNO si no
+## cabe en ningún sitio.
 func guardar(id: StringName) -> int:
+	if inventario.has(id):
+		return EN_INVENTARIO
 	var i := hueco_de(id)
 	if i == NINGUNO:
 		if seleccionado != NINGUNO and huecos[seleccionado] == &"":
@@ -126,7 +166,12 @@ func guardar(id: StringName) -> int:
 		else:
 			i = huecos.find(&"")
 	if i == NINGUNO:
-		return NINGUNO
+		var j := inventario.find(&"")
+		if j == NINGUNO:
+			return NINGUNO
+		inventario[j] = id
+		cambiado.emit(seleccionado)
+		return EN_INVENTARIO
 	huecos[i] = id
 	seleccionado = i
 	cambiado.emit(seleccionado)
@@ -146,3 +191,35 @@ func mover(desde: int, hasta: int) -> void:
 	elif seleccionado == hasta:
 		seleccionado = desde
 	cambiado.emit(seleccionado)
+
+
+## Lo que hay en un hueco de una zona (ZONA_CINTURON o ZONA_INVENTARIO).
+func objeto_en(zona: StringName, i: int) -> StringName:
+	var lista := _lista(zona)
+	return lista[i] if i >= 0 and i < lista.size() else &""
+
+
+## Cambia lo que hay en dos huecos, de la misma zona o de zonas distintas
+## (arrastrar con el ratón en el inventario). Si el hueco de la mano cambia,
+## se saca a la mano lo que haya quedado en él.
+func intercambiar(zona_a: StringName, a: int, zona_b: StringName, b: int) -> bool:
+	var lista_a := _lista(zona_a)
+	var lista_b := _lista(zona_b)
+	if a < 0 or a >= lista_a.size() or b < 0 or b >= lista_b.size():
+		return false
+	if zona_a == zona_b and a == b:
+		return false
+	var otro := lista_b[b]
+	lista_b[b] = lista_a[a]
+	lista_a[a] = otro
+	if zona_a == ZONA_CINTURON and zona_b == ZONA_CINTURON:
+		if seleccionado == a:
+			seleccionado = b
+		elif seleccionado == b:
+			seleccionado = a
+	cambiado.emit(seleccionado)
+	return true
+
+
+func _lista(zona: StringName) -> Array[StringName]:
+	return huecos if zona == ZONA_CINTURON else inventario

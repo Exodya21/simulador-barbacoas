@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/preparacion/salero.gd" id="1_salero"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_cristal"]
+albedo_color = Color(0.92, 0.94, 0.95, 1)
+roughness = 0.25
+
+[sub_resource type="StandardMaterial3D" id="Mat_tapa"]
+albedo_color = Color(0.3529, 0.3725, 0.4, 1)
+metallic = 0.7
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="Mat_sal"]
+shading_mode = 0
+albedo_color = Color(0.97, 0.97, 0.97, 1)
+
+[sub_resource type="CylinderMesh" id="Malla_cuerpo"]
+material = SubResource("Mat_cristal")
+top_radius = 0.022
+bottom_radius = 0.026
+height = 0.08
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Malla_tapa"]
+material = SubResource("Mat_tapa")
+top_radius = 0.016
+bottom_radius = 0.023
+height = 0.022
+radial_segments = 8
+rings = 1
+
+[sub_resource type="BoxMesh" id="Malla_grano"]
+material = SubResource("Mat_sal")
+size = Vector3(0.003, 0.003, 0.003)
+
+[node name="Salero" type="Node3D"]
+script = ExtResource("1_salero")
+id = &"salero"
+posicion_en_camara = Vector3(0.2, -0.22, -0.4)
+giro_en_camara = Vector3(0, 10, 0)
+punto_agarre = Vector3(0, -0.005, 0)
+
+[node name="Modelo" type="Node3D" parent="."]
+
+[node name="Cuerpo" type="MeshInstance3D" parent="Modelo"]
+mesh = SubResource("Malla_cuerpo")
+
+[node name="Tapa" type="MeshInstance3D" parent="Modelo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.051, 0)
+mesh = SubResource("Malla_tapa")
+
+[node name="Sal" type="CPUParticles3D" parent="Modelo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.065, 0)
+emitting = false
+amount = 40
+lifetime = 0.6
+one_shot = true
+explosiveness = 0.6
+local_coords = false
+mesh = SubResource("Malla_grano")
+direction = Vector3(0, 1, -1)
+spread = 25.0
+gravity = Vector3(0, -6, 0)
+initial_velocity_min = 0.4
+initial_velocity_max = 0.9

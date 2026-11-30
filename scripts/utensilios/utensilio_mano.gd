@@ -9,8 +9,9 @@ extends Node3D
 ##
 ## Con **G** (acción `soltar_utensilio`) se suelta el de la mano: cae al suelo
 ## como objeto y su hueco queda libre. Con **F** encima se recoge al hueco
-## seleccionado si está libre (si no, al primero libre). Así se colocan los
-## utensilios en el orden que quiera el jugador. Con `empezar_suelto` el
+## seleccionado si está libre (si no, al primero libre; con el cinturón lleno,
+## al inventario). Así se colocan los utensilios en el orden que quiera el
+## jugador. Con `empezar_suelto` el
 ## utensilio empieza en el mundo, donde esté colocado en la escena.
 
 const GRUPO_UTENSILIOS := "utensilio_mano"
@@ -90,7 +91,7 @@ func transform_mano() -> Transform3D:
 
 
 func _unhandled_input(evento: InputEvent) -> void:
-	if activo and InputMap.has_action("soltar_utensilio") and evento.is_action_pressed("soltar_utensilio"):
+	if activo and not _inventario_abierto() and InputMap.has_action("soltar_utensilio") and evento.is_action_pressed("soltar_utensilio"):
 		soltar_al_suelo()
 		get_viewport().set_input_as_handled()
 
@@ -115,14 +116,18 @@ func soltar_al_suelo() -> bool:
 	return true
 
 
-## Lo recoge del mundo al cinturón y a la mano. False si no hay hueco.
+## Lo recoge del mundo al cinturón y a la mano (o al inventario, si el
+## cinturón está lleno). False si no cabe en ningún sitio.
 func recoger() -> bool:
 	if not suelto:
 		return false
 	var cinturon := get_node_or_null("/root/Cinturon")
-	if cinturon and cinturon.guardar(id) == cinturon.NINGUNO:
+	var donde: int = cinturon.guardar(id) if cinturon else 0
+	if cinturon and donde == cinturon.NINGUNO:
 		avisar("CINTURON_lleno")
 		return false
+	if cinturon and donde == cinturon.EN_INVENTARIO:
+		avisar("INVENTARIO_guardado")
 	var cuerpo := cuerpo_suelto
 	suelto = false
 	cuerpo_suelto = null
@@ -220,8 +225,12 @@ func rejilla_en(punto: Vector3, margen := 0.15) -> RejillaCalor:
 	return null
 
 
-## True si el jugador lleva algo cogido con E (Cogito usa el clic para lanzarlo).
+## True si el jugador lleva algo cogido con E (Cogito usa el clic para
+## lanzarlo) o tiene abierto el inventario: entonces el utensilio no responde
+## al clic.
 func jugador_lleva_algo() -> bool:
+	if _inventario_abierto():
+		return true
 	if _camara == null:
 		return false
 	for nodo in get_tree().get_nodes_in_group("Player"):
@@ -237,3 +246,8 @@ func avisar(clave: String) -> void:
 	var pic = jugador.get("player_interaction_component") if jugador else null
 	if pic and pic.has_method("send_hint"):
 		pic.send_hint(null, tr(clave))
+
+
+func _inventario_abierto() -> bool:
+	var cinturon := get_node_or_null("/root/Cinturon")
+	return cinturon != null and cinturon.inventario_abierto

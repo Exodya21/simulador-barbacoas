@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/preparacion/caja_producto.gd" id="1_caja"]
+[ext_resource type="PackedScene" path="res://addons/cogito/Components/Interactions/BasicInteraction.tscn" id="2_accion"]
+
+[sub_resource type="BoxShape3D" id="Forma_caja"]
+size = Vector3(0.34, 0.14, 0.24)
+
+[node name="CajaProducto" type="StaticBody3D"]
+collision_layer = 3
+script = ExtResource("1_caja")
+
+[node name="Colision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
+shape = SubResource("Forma_caja")
+
+[node name="Comprar" parent="." instance=ExtResource("2_accion")]
+interaction_text = "INTERACT_comprar"

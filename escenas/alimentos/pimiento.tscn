@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/cogito/CogitoObjects/cogito_object.gd" id="1_objeto"]
+[ext_resource type="Shader" path="res://shaders/coccion.gdshader" id="2_shader"]
+[ext_resource type="PackedScene" path="res://addons/cogito/Components/Interactions/CarryableComponent.tscn" id="3_llevar"]
+[ext_resource type="Script" path="res://scripts/coccion/coccion_componente.gd" id="5_coccion"]
+[ext_resource type="Resource" path="res://datos/alimentos/pimiento.tres" id="6_tipo"]
+[ext_resource type="Script" path="res://scripts/limpieza/suciedad_componente.gd" id="7_suciedad"]
+
+[sub_resource type="ShaderMaterial" id="Material_coccion"]
+render_priority = 0
+shader = ExtResource("2_shader")
+shader_parameter/color_crudo = Color(0.8, 0.12, 0.1, 1)
+shader_parameter/color_sellado = Color(0.72, 0.14, 0.08, 1)
+shader_parameter/color_dorado = Color(0.52, 0.13, 0.06, 1)
+shader_parameter/color_pasado = Color(0.3, 0.1, 0.05, 1)
+shader_parameter/alto = 0.05
+shader_parameter/intensidad_marcas = 0.7
+shader_parameter/intensidad_grano = 0.05
+shader_parameter/escala_grano = 100.0
+shader_parameter/grasa_desde_z = 1.0
+shader_parameter/tumbado = false
+
+[sub_resource type="SphereMesh" id="Malla_pieza"]
+radius = 0.042
+height = 0.05
+radial_segments = 8
+rings = 4
+
+[sub_resource type="CylinderShape3D" id="Forma_pieza"]
+radius = 0.04
+height = 0.05
+
+[sub_resource type="StandardMaterial3D" id="Mat_rabo"]
+albedo_color = Color(0.3, 0.52, 0.22, 1)
+
+[sub_resource type="CylinderMesh" id="Malla_rabo"]
+material = SubResource("Mat_rabo")
+top_radius = 0.005
+bottom_radius = 0.008
+height = 0.025
+radial_segments = 5
+rings = 1
+
+[node name="Pimiento" type="RigidBody3D" groups=["comida"]]
+collision_layer = 2
+collision_mask = 3
+mass = 0.12
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_objeto")
+cogito_name = "pimiento"
+display_name = "ALIMENTO_pimiento"
+
+[node name="Malla" type="MeshInstance3D" parent="."]
+material_override = SubResource("Material_coccion")
+mesh = SubResource("Malla_pieza")
+
+[node name="Colision" type="CollisionShape3D" parent="."]
+shape = SubResource("Forma_pieza")
+
+[node name="Rabo" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.004, -0.048)
+mesh = SubResource("Malla_rabo")
+
+[node name="Llevar" parent="." instance=ExtResource("3_llevar")]
+lock_rotation_when_carried = true
+drop_distance = 0.8
+
+[node name="Coccion" type="Node3D" parent="." node_paths=PackedStringArray("malla")]
+script = ExtResource("5_coccion")
+tipo = ExtResource("6_tipo")
+malla = NodePath("../Malla")
+
+[node name="Suciedad" type="Node" parent="." node_paths=PackedStringArray("malla")]
+script = ExtResource("7_suciedad")
+malla = NodePath("../Malla")

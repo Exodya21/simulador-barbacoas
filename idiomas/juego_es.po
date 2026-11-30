@@ -222,7 +222,7 @@ msgid "CINTURON_magiclick"
 msgstr "Magiclick"
 
 msgid "CINTURON_lleno"
-msgstr "El cinturón está lleno: suelta algo con G"
+msgstr "El cinturón y el inventario están llenos: suelta algo con G"
 
 msgid "UTENSILIO_recoger"
 msgstr "Guardar en el cinturón"
@@ -253,3 +253,78 @@ msgstr "Apunta a la parrilla o al saco de carbón"
 
 msgid "PALA_lleva_parrilla"
 msgstr "Apunta a la parrilla para echar el carbón"
+
+msgid "ALIMENTO_filete"
+msgstr "Filete de lomo alto"
+
+msgid "ALIMENTO_chorizo"
+msgstr "Chorizo"
+
+msgid "ALIMENTO_pollo"
+msgstr "Muslito de pollo"
+
+msgid "ALIMENTO_maiz"
+msgstr "Mazorca de maíz"
+
+msgid "ALIMENTO_pimiento"
+msgstr "Pimiento"
+
+msgid "LOMO_nombre"
+msgstr "Lomo alto"
+
+msgid "LOMO_acabado"
+msgstr "Se ha acabado el lomo"
+
+msgid "CUCHILLO_ayuda"
+msgstr "Mantén el clic apuntando al lomo para cortar un filete"
+
+msgid "CUCHILLO_apunta_lomo"
+msgstr "Apunta al lomo alto de la tabla"
+
+msgid "CINTURON_cuchillo"
+msgstr "Cuchillo"
+
+msgid "CINTURON_salero"
+msgstr "Salero"
+
+msgid "SALERO_ayuda"
+msgstr "Clic en la comida para salar la cara de arriba"
+
+msgid "SALERO_apunta_comida"
+msgstr "Apunta a una pieza de comida"
+
+msgid "SALERO_ya_salada"
+msgstr "Esta cara ya tiene sal"
+
+msgid "SALERO_dale_la_vuelta"
+msgstr "Ahora dale la vuelta con las pinzas y sala la otra cara"
+
+msgid "SAL_ninguna"
+msgstr "Sin sal"
+
+msgid "SAL_una_cara"
+msgstr "Sal en una cara"
+
+msgid "SAL_dos_caras"
+msgstr "Salado por las dos caras"
+
+msgid "BANDEJA_nombre"
+msgstr "Bandeja"
+
+msgid "BANDEJA_coger"
+msgstr "Coger con la mano izquierda"
+
+msgid "BANDEJA_ayuda"
+msgstr "Pon y quita la comida con las pinzas; Q para dejar la bandeja"
+
+msgid "INVENTARIO_titulo"
+msgstr "Inventario"
+
+msgid "INVENTARIO_cinturon"
+msgstr "Cinturón (teclas 1–4)"
+
+msgid "INVENTARIO_ayuda"
+msgstr "Arrastra los utensilios con el ratón · Tab para cerrar"
+
+msgid "INVENTARIO_guardado"
+msgstr "Guardado en el inventario (Tab)"

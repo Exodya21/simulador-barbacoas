@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/cogito/CogitoObjects/cogito_object.gd" id="1_objeto"]
+[ext_resource type="Shader" path="res://shaders/coccion.gdshader" id="2_shader"]
+[ext_resource type="PackedScene" path="res://addons/cogito/Components/Interactions/CarryableComponent.tscn" id="3_llevar"]
+[ext_resource type="Script" path="res://scripts/coccion/coccion_componente.gd" id="5_coccion"]
+[ext_resource type="Resource" path="res://datos/alimentos/pollo.tres" id="6_tipo"]
+[ext_resource type="Script" path="res://scripts/limpieza/suciedad_componente.gd" id="7_suciedad"]
+
+[sub_resource type="ShaderMaterial" id="Material_coccion"]
+render_priority = 0
+shader = ExtResource("2_shader")
+shader_parameter/color_crudo = Color(0.94, 0.78, 0.72, 1)
+shader_parameter/color_sellado = Color(0.92, 0.72, 0.48, 1)
+shader_parameter/color_dorado = Color(0.8, 0.53, 0.26, 1)
+shader_parameter/color_pasado = Color(0.55, 0.32, 0.15, 1)
+shader_parameter/alto = 0.06
+shader_parameter/intensidad_marcas = 0.8
+shader_parameter/intensidad_grano = 0.3
+shader_parameter/escala_grano = 150.0
+shader_parameter/grasa_desde_z = 1.0
+shader_parameter/tumbado = true
+
+[sub_resource type="CapsuleMesh" id="Malla_pieza"]
+radius = 0.03
+height = 0.12
+radial_segments = 8
+rings = 2
+
+[sub_resource type="CapsuleShape3D" id="Forma_pieza"]
+radius = 0.03
+height = 0.12
+
+[sub_resource type="StandardMaterial3D" id="Mat_hueso"]
+albedo_color = Color(0.93, 0.89, 0.8, 1)
+
+[sub_resource type="CylinderMesh" id="Malla_hueso"]
+material = SubResource("Mat_hueso")
+top_radius = 0.007
+bottom_radius = 0.009
+height = 0.05
+radial_segments = 6
+rings = 1
+
+[node name="Pollo" type="RigidBody3D" groups=["comida"]]
+collision_layer = 2
+collision_mask = 3
+mass = 0.15
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_objeto")
+cogito_name = "pollo"
+display_name = "ALIMENTO_pollo"
+
+[node name="Malla" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("Material_coccion")
+mesh = SubResource("Malla_pieza")
+
+[node name="Colision" type="CollisionShape3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("Forma_pieza")
+
+[node name="Hueso" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.085, 0, 0)
+mesh = SubResource("Malla_hueso")
+
+[node name="Llevar" parent="." instance=ExtResource("3_llevar")]
+lock_rotation_when_carried = true
+drop_distance = 0.8
+
+[node name="Coccion" type="Node3D" parent="." node_paths=PackedStringArray("malla")]
+script = ExtResource("5_coccion")
+tipo = ExtResource("6_tipo")
+malla = NodePath("../Malla")
+
+[node name="Suciedad" type="Node" parent="." node_paths=PackedStringArray("malla")]
+script = ExtResource("7_suciedad")
+malla = NodePath("../Malla")

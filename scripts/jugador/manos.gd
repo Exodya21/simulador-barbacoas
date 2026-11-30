@@ -4,8 +4,9 @@ extends Node3D
 ##
 ## - **Derecha**: agarra el utensilio que va en la mano (UtensilioMano
 ##   .transform_mano()). Sin utensilio, descansa abajo a la derecha.
-## - **Izquierda**: descansa abajo a la izquierda. Su marcador `Sujecion` es
-##   donde irá el vaso de fernet (el eje Y del marcador es el «arriba» del vaso).
+## - **Izquierda**: sujeta la bandeja (BandejaMano) cuando la llevas; si no,
+##   descansa abajo a la izquierda. Su marcador `Sujecion` es donde irá el
+##   vaso de fernet (el eje Y del marcador es el «arriba» del vaso).
 ##
 ## Las mallas se construyen por código (puño cerrado alrededor del eje Y,
 ## antebrazo hacia +Z y manga). Va en escenas/jugador/manos.tscn.
@@ -54,9 +55,9 @@ func _montar_en_camara() -> void:
 func _process(delta: float) -> void:
 	if derecha == null:
 		return
-	var objetivo := objetivo_derecha()
 	var paso := minf(1.0, delta * rapidez)
-	derecha.transform = derecha.transform.interpolate_with(objetivo, paso)
+	derecha.transform = derecha.transform.interpolate_with(objetivo_derecha(), paso)
+	izquierda.transform = izquierda.transform.interpolate_with(objetivo_izquierda(), paso)
 
 
 ## Dónde debe ir la mano derecha ahora (coordenadas de la cámara).
@@ -65,6 +66,15 @@ func objetivo_derecha() -> Transform3D:
 	if u and u.get_parent() == get_parent():
 		return u.transform_mano()
 	return _reposo(reposo_derecha, 1.0)
+
+
+## Dónde debe ir la mano izquierda ahora (coordenadas de la cámara).
+func objetivo_izquierda() -> Transform3D:
+	for nodo in get_tree().get_nodes_in_group(BandejaMano.GRUPO):
+		var b := nodo as BandejaMano
+		if b and b.en_mano and b.get_parent() == get_parent():
+			return b.transform_mano()
+	return _reposo(reposo_izquierda, -1.0)
 
 
 ## El utensilio que lleva la mano derecha, o null.

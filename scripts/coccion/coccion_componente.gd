@@ -24,6 +24,8 @@ var temperatura_contacto := 0.0
 ## True cuando ha estado apoyado en una parrilla encendida: ya suelta grasa
 ## y, si cae al suelo, lo mancha (SuciedadComponente).
 var paso_por_parrilla := false
+## Caras saladas (1) en el orden de EstadoCoccion.Cara.
+var salada := PackedByteArray([0, 0, 0, 0, 0, 0])
 
 var _cuerpo: Node3D
 var _etiqueta: Label3D
@@ -65,6 +67,27 @@ func cara_hacia_abajo() -> int:
 	return mejor
 
 
+## Cara del alimento que mira hacia arriba.
+func cara_hacia_arriba() -> int:
+	var abajo := cara_hacia_abajo()
+	return abajo + 1 if abajo % 2 == 0 else abajo - 1
+
+
+## Sala la cara que mira hacia arriba. Devuelve false si ya estaba salada.
+func salar() -> bool:
+	var cara := cara_hacia_arriba()
+	if salada[cara] == 1:
+		return false
+	salada[cara] = 1
+	_actualizar_malla()
+	return true
+
+
+## True si las caras de arriba y de abajo están saladas.
+func salada_entera() -> bool:
+	return salada[EstadoCoccion.Cara.ARRIBA] == 1 and salada[EstadoCoccion.Cara.ABAJO] == 1
+
+
 ## Grado de cocción que corresponde a la temperatura del interior:
 ## 0 a la temperatura inicial, 2 (dorado) cuando el interior está hecho.
 func grado_interior() -> float:
@@ -80,11 +103,18 @@ func texto_jugador() -> String:
 	lineas.append("%s %s · %s %s" % [
 		tr("CARA_arriba"), nombre_punto(estado.estado_cara(EstadoCoccion.Cara.ARRIBA)),
 		tr("CARA_abajo"), nombre_punto(estado.estado_cara(EstadoCoccion.Cara.ABAJO))])
+	if tipo.lleva_sal:
+		lineas.append(texto_sal())
 	var suciedad := _cuerpo.get_node_or_null("Suciedad")
 	if suciedad and suciedad.sucia:
 		lineas.append(tr("COMIDA_sucia"))
-	return "
-".join(lineas)
+	return "\n".join(lineas)
+
+
+## Cómo va de sal: «sin sal», «falta una cara» o «salado por las dos caras».
+func texto_sal() -> String:
+	var caras := int(salada[EstadoCoccion.Cara.ARRIBA]) + int(salada[EstadoCoccion.Cara.ABAJO])
+	return tr(["SAL_ninguna", "SAL_una_cara", "SAL_dos_caras"][caras])
 
 
 ## Nombre traducido de un punto o estado de cocción ("muy hecho" → PUNTO_muy_hecho).
@@ -138,6 +168,8 @@ func _actualizar_malla() -> void:
 	malla.set_instance_shader_parameter("grado_abajo", estado.grado[EstadoCoccion.Cara.ABAJO])
 	malla.set_instance_shader_parameter("grado_lados", estado.grado_lados())
 	malla.set_instance_shader_parameter("grado_interior", grado_interior())
+	malla.set_instance_shader_parameter("sal_arriba", float(salada[EstadoCoccion.Cara.ARRIBA]))
+	malla.set_instance_shader_parameter("sal_abajo", float(salada[EstadoCoccion.Cara.ABAJO]))
 
 
 func _crear_etiqueta() -> void:

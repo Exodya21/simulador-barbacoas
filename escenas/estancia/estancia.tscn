@@ -20,6 +20,19 @@
 [ext_resource type="PackedScene" path="res://escenas/jugador/manos.tscn" id="20_manos"]
 [ext_resource type="PackedScene" path="res://escenas/utensilios/pala_mano.tscn" id="21_pala"]
 [ext_resource type="PackedScene" path="res://escenas/utensilios/magiclick.tscn" id="22_magiclick"]
+[ext_resource type="PackedScene" path="res://escenas/preparacion/tabla_lomo.tscn" id="23_tabla"]
+[ext_resource type="PackedScene" path="res://escenas/utensilios/cuchillo.tscn" id="24_cuchillo"]
+[ext_resource type="PackedScene" path="res://escenas/utensilios/salero.tscn" id="25_salero"]
+[ext_resource type="PackedScene" path="res://escenas/preparacion/bandeja_mano.tscn" id="26_bandeja"]
+[ext_resource type="PackedScene" path="res://escenas/preparacion/caja_producto.tscn" id="27_caja"]
+[ext_resource type="PackedScene" path="res://escenas/alimentos/chorizo.tscn" id="30_chorizo"]
+[ext_resource type="Resource" path="res://datos/alimentos/chorizo.tres" id="31_chorizo"]
+[ext_resource type="PackedScene" path="res://escenas/alimentos/pollo.tscn" id="32_pollo"]
+[ext_resource type="Resource" path="res://datos/alimentos/pollo.tres" id="33_pollo"]
+[ext_resource type="PackedScene" path="res://escenas/alimentos/maiz.tscn" id="34_maiz"]
+[ext_resource type="Resource" path="res://datos/alimentos/maiz.tres" id="35_maiz"]
+[ext_resource type="PackedScene" path="res://escenas/alimentos/pimiento.tscn" id="36_pimiento"]
+[ext_resource type="Resource" path="res://datos/alimentos/pimiento.tres" id="37_pimiento"]
 
 [sub_resource type="ProceduralSkyMaterial" id="Cielo_mat"]
 sky_top_color = Color(0.33, 0.38, 0.6, 1)
@@ -151,11 +164,45 @@ inventory_data = SubResource("Inventario")
 
 [node name="PalaMano" parent="." instance=ExtResource("21_pala")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.5, 0.45, -16.9)
-empezar_suelto = true
 
 [node name="Magiclick" parent="." instance=ExtResource("22_magiclick")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.5, 0.45, -17.9)
-empezar_suelto = true
+
+[node name="TablaLomo" parent="." instance=ExtResource("23_tabla")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.75, 0.86, -17.75)
+
+[node name="Cuchillo" parent="." instance=ExtResource("24_cuchillo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.65, 0.92, -17.3)
+
+[node name="Salero" parent="." instance=ExtResource("25_salero")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.0, 0.92, -17.3)
+
+[node name="BandejaMano" parent="." instance=ExtResource("26_bandeja")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, 0.86, -17.6)
+
+[node name="CajaChorizo" parent="." instance=ExtResource("27_caja")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.4, 0.15, -15.95)
+alimento = ExtResource("30_chorizo")
+tipo = ExtResource("31_chorizo")
+color_caja = Color(0.643, 0.259, 0.227, 1)
+
+[node name="CajaPollo" parent="." instance=ExtResource("27_caja")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.4, 0.15, -15.6)
+alimento = ExtResource("32_pollo")
+tipo = ExtResource("33_pollo")
+color_caja = Color(0.788, 0.647, 0.420, 1)
+
+[node name="CajaMaiz" parent="." instance=ExtResource("27_caja")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.4, 0.15, -15.25)
+alimento = ExtResource("34_maiz")
+tipo = ExtResource("35_maiz")
+color_caja = Color(0.435, 0.561, 0.227, 1)
+
+[node name="CajaPimiento" parent="." instance=ExtResource("27_caja")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.4, 0.15, -14.9)
+alimento = ExtResource("36_pimiento")
+tipo = ExtResource("37_pimiento")
+color_caja = Color(0.541, 0.353, 0.231, 1)
 
 [node name="CinturonHud" parent="." instance=ExtResource("12_cinturon")]
 

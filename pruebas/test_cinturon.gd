@@ -17,12 +17,13 @@ func _ejecutar() -> void:
 	var utensilios := {}
 	for u in get_nodes_in_group("utensilio_mano"):
 		utensilios[u.id] = u
-	comprobar(utensilios.size() == 6, "hay seis utensilios en el patio (%d)" % utensilios.size())
+	comprobar(utensilios.size() == 8, "hay ocho utensilios en el patio (%d)" % utensilios.size())
 	var camara := root.get_viewport().get_camera_3d()
 	for id in cinturon.huecos:
 		comprobar(utensilios[id].get_parent() == camara, "%s va colgado de la cámara" % id)
-	for id in [&"pala", &"magiclick"]:
-		comprobar(utensilios[id].suelto and utensilios[id].visible, "%s empieza suelto en la mesa" % id)
+	for id in [&"pala", &"magiclick", &"cuchillo", &"salero"]:
+		comprobar(cinturon.inventario.has(id) and not utensilios[id].suelto and not utensilios[id].visible, "%s empieza en el inventario" % id)
+		comprobar(utensilios[id].get_parent() == camara, "%s va colgado de la cámara aunque esté guardado" % id)
 	var depuracion: Node = root.get_node("Depuracion")
 	comprobar(not depuracion.activa, "los números de depuración empiezan escondidos (F3)")
 	cinturon.seleccionar(1)
@@ -65,19 +66,55 @@ func _ejecutar() -> void:
 	comprobar(trapo.suelto and trapo.visible and not trapo.activo and trapo.cuerpo_suelto != null, "el trapo queda en el mundo como objeto")
 	await _frames_fisica(30)
 	comprobar(trapo.cuerpo_suelto.global_position.y < camara.global_position.y - 0.5, "y cae")
-	cinturon.seleccionar(0)
-	comprobar(utensilios[&"pala"].recoger(), "la pala se recoge")
-	comprobar(cinturon.huecos[2] == &"pala", "y va al primer hueco libre si el elegido está ocupado")
-	comprobar(not trapo.recoger(), "con el cinturón lleno el trapo no cabe")
+	var i_pala: int = cinturon.inventario.find(&"pala")
+	comprobar(cinturon.intercambiar(&"inventario", i_pala, &"cinturon", 2), "la pala se arrastra del inventario al hueco libre")
+	comprobar(cinturon.huecos[2] == &"pala" and cinturon.inventario[i_pala] == &"", "y su hueco del inventario queda vacío")
+	comprobar(trapo.recoger() and cinturon.inventario.has(&"trapo"), "con el cinturón lleno, lo recogido va al inventario")
+	comprobar(not trapo.suelto and not trapo.activo and not trapo.visible, "y queda guardado")
 	cinturon.mover(2, 0)
 	comprobar(cinturon.huecos[0] == &"pala" and cinturon.huecos[2] == &"pinzas" and cinturon.en_mano() == &"pala", "Mayús + número mueve el de la mano a otro hueco")
-	utensilios[&"pala"].soltar_al_suelo()
-	cinturon.seleccionar(0)
-	comprobar(cinturon.en_mano() == &"", "se puede elegir un hueco vacío")
-	comprobar(trapo.recoger() and cinturon.huecos[0] == &"trapo", "al recoger va al hueco vacío elegido")
-	comprobar(trapo.get_parent() == camara and trapo.activo, "y vuelve a la mano")
+	cinturon.intercambiar(&"inventario", cinturon.inventario.find(&"trapo"), &"cinturon", 0)
+	comprobar(cinturon.huecos[0] == &"trapo" and cinturon.inventario.has(&"pala"), "arrastrar a un hueco ocupado los cambia")
+	comprobar(cinturon.en_mano() == &"trapo" and trapo.activo, "y en la mano queda lo que se ha puesto en su hueco")
+	# Con todo lleno no cabe.
+	for i in cinturon.inventario.size():
+		if cinturon.inventario[i] == &"":
+			cinturon.inventario[i] = &"relleno"
+	trapo.soltar_al_suelo()
+	cinturon.huecos[0] = &"relleno"
+	comprobar(not trapo.recoger() and trapo.suelto, "con el cinturón y el inventario llenos no se recoge")
 	cinturon.reiniciar()
-	utensilios[&"pala"].cuerpo_suelto.queue_free()
+	comprobar(trapo.recoger() and trapo.get_parent() == camara, "al vaciar el cinturón se puede recoger otra vez")
+	await process_frame
+
+	# Pantalla del inventario (Tab).
+	var hud: Node = current_scene.find_child("InventarioHud", true, false)
+	comprobar(hud != null, "hay pantalla de inventario")
+	var tab := InputEventAction.new()
+	tab.action = &"inventory"
+	tab.pressed = true
+	hud._input(tab)
+	comprobar(hud.abierto and cinturon.inventario_abierto, "Tab abre el inventario")
+	comprobar(Input.mouse_mode == Input.MOUSE_MODE_VISIBLE, "con el inventario abierto se ve el ratón")
+	var router: Node = root.get_node("InputRouter")
+	comprobar(router.input_stack.back().get_object() == hud, "el jugador no se mueve mientras está abierto")
+	comprobar(utensilios[&"pinzas"].jugador_lleva_algo(), "los utensilios no responden al clic")
+	var antes: int = cinturon.seleccionado
+	cinturon._unhandled_input(_rueda(MOUSE_BUTTON_WHEEL_DOWN))
+	comprobar(cinturon.seleccionado == antes, "ni la rueda del cinturón")
+	comprobar(hud.huecos_inventario.size() == 12 and hud.huecos_cinturon.size() == 4, "12 huecos de inventario y 4 de cinturón")
+	var origen: Node = hud.huecos_inventario[cinturon.inventario.find(&"cuchillo")]
+	var destino: Node = hud.huecos_cinturon[1]
+	var datos := {"zona": origen.zona, "indice": origen.indice}
+	comprobar(destino._can_drop_data(Vector2.ZERO, datos), "se puede soltar un utensilio en un hueco del cinturón")
+	destino._drop_data(Vector2.ZERO, datos)
+	comprobar(cinturon.huecos[1] == &"cuchillo" and cinturon.inventario.has(&"abanico"), "arrastrar con el ratón cambia el inventario y el cinturón")
+	comprobar(destino._nombre.text == tr("CINTURON_cuchillo"), "y el hueco lo enseña")
+	comprobar(origen._get_drag_data(Vector2.ZERO) != null, "lo que hay en un hueco se puede arrastrar")
+	hud._input(tab)
+	comprobar(not hud.abierto and not cinturon.inventario_abierto, "Tab lo cierra")
+	comprobar(router.input_stack.back().get_object() != hud, "y el jugador vuelve a moverse")
+	cinturon.reiniciar()
 	await process_frame
 
 	# Guardar las pinzas suelta lo que llevan.

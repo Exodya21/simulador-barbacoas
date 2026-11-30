@@ -14,6 +14,8 @@ extends UtensilioMano
 ##   - BIEN: se escurre; cae del lado bueno o no (más probable cuanto más
 ##     cerca del perfecto).
 ##   - MAL: sale despedida y cae al suelo.
+## - Soltando la comida encima de la bandeja (BandejaMano) se queda en ella;
+##   cogiéndola con las pinzas se quita de la bandeja.
 ## Van en el cinturón (UtensilioMano): solo funcionan cuando están en la mano.
 ## No hacen nada mientras el jugador lleva algo cogido con E (Cogito usa el
 ## clic para lanzarlo). Al guardarlas sueltan lo que llevaran.
@@ -27,6 +29,8 @@ const GRUPO := "pinzas"
 ## Capas de física (Cogito): 1 entorno, 2 objetos con los que se interactúa.
 const CAPA_ENTORNO := 1 << 0
 const CAPA_INTERACTUABLES := 1 << 1
+## La bandeja de la mano izquierda y lo que lleva (BandejaMano.CAPA_EN_MANO).
+const CAPA_BANDEJA := 1 << 5
 const GRUPO_COMIDA := "comida"
 ## Distancia horizontal (m) para considerar que una pieza está apilada sobre otra.
 const RADIO_PILA := 0.1
@@ -105,7 +109,7 @@ func _leer_controles() -> void:
 
 ## Alimento (cuerpo con cocción) bajo la mira, o null.
 func alimento_apuntado() -> RigidBody3D:
-	var golpe := _rayo_mira(CAPA_INTERACTUABLES, [])
+	var golpe := _rayo_mira(CAPA_INTERACTUABLES | CAPA_BANDEJA, [])
 	var cuerpo := golpe.get("collider") as RigidBody3D
 	if cuerpo and cuerpo.has_node("Coccion") and not cuerpo in en_el_aire:
 		return cuerpo
@@ -122,7 +126,7 @@ func punto_de_colocacion() -> Vector3:
 		# abajo intentaría subir a través de la de arriba.
 		for encima in apiladas_encima(sostenido):
 			excluir.append(encima.get_rid())
-	var golpe := _rayo_mira(CAPA_ENTORNO | CAPA_INTERACTUABLES, excluir)
+	var golpe := _rayo_mira(CAPA_ENTORNO | CAPA_INTERACTUABLES | CAPA_BANDEJA, excluir)
 	if not golpe.is_empty():
 		return golpe.position + Vector3.UP * altura_sobre_superficie
 	return _punta.global_position
@@ -162,23 +166,31 @@ func intentar_coger() -> bool:
 func coger(cuerpo: RigidBody3D) -> void:
 	if sostenido:
 		soltar()
+	var bandeja := BandejaMano.bandeja_de(cuerpo)
+	if bandeja:
+		bandeja.quitar(cuerpo)
 	sostenido = cuerpo
 	_congelar(cuerpo)
 	_poner_apertura(apertura_cerrada)
 	cogido.emit(cuerpo)
 
 
-## Suelta la comida donde apuntas, tal cual, sin dar la vuelta.
-func soltar() -> RigidBody3D:
+## Suelta la comida donde apuntas (o en `donde`, si se da), tal cual, sin
+## dar la vuelta.
+func soltar(donde := Vector3.INF) -> RigidBody3D:
 	var cuerpo := sostenido
 	if cuerpo == null or not is_instance_valid(cuerpo):
 		sostenido = null
 		return null
-	cuerpo.global_position = punto_de_colocacion()
+	var punto := donde if donde.is_finite() else punto_de_colocacion()
+	cuerpo.global_position = punto
 	sostenido = null
 	_cerrar_minijuego()
 	_poner_apertura(apertura_abierta)
-	_liberar(cuerpo)
+	# Encima de una bandeja: se queda sujeta en ella.
+	var bandeja := BandejaMano.bandeja_en(get_tree(), punto)
+	if bandeja == null or not bandeja.recibir(cuerpo, punto):
+		_liberar(cuerpo)
 	soltado.emit(cuerpo)
 	return cuerpo
 
