@@ -20,6 +20,8 @@ Técnico: autoload nuevo `Cinturon` (`scripts/utensilios/cinturon.gd`), barra `s
 
 **Ajustada el 28-11-2026 (segundo playtest, en `dev` sin commit):** la rueda funciona en las dos direcciones ([[2026-11-28 El cinturón lee la rueda del ratón directamente]]); G suelta el utensilio, F lo recoge y Mayús + 1–4 lo cambia de hueco ([[2026-11-28 Soltar y recoger utensilios con G y F]]); sigue con 4 huecos y la pala y el magiclick empiezan sueltos ([[2026-11-28 Pala y magiclick empiezan sueltos]]).
 
+**Ajustada el 30-11-2026 (en `dev` sin commit):** el cinturón se queda con 4 huecos y se añade un inventario de 12 huecos que se abre con Tab; los objetos se arrastran con el ratón entre los dos → [[2026-11-30 Inventario de 12 huecos con Tab y arrastrar al cinturón]] · [[2026-11-30 Los utensilios extra empiezan en el inventario]]
+
 **Motivo:** lo pidió el usuario en el primer playtest del encendido: "Que el personaje tenga un cinturón y que la pinza y el abanico los pueda guardar en ese cinturón, que de manera inicial tengamos una interfaz con 4 espacios y que inicialmente tengamos el abanico, la pinza, el trapo y la chimenea de encendido."
 
 **Alternativas descartadas:** usar el inventario y los objetos de mano (wieldables) de Cogito: es más pesado y está pensado para armas. El cinturón propio es más simple y controlado.

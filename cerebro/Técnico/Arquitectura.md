@@ -35,6 +35,7 @@ flowchart TD
   - El cinturón lee la rueda directamente, sin las acciones (un botón de Cogito las dejó las dos en la rueda abajo, también en el `options.cfg` del usuario) → [[2026-11-28 El cinturón lee la rueda del ratón directamente]]
   - Pala: `scripts/fuego/pala_mano.gd`, `escenas/utensilios/pala_mano.tscn` y `RejillaCalor.sacar_carbon` → [[2026-11-28 Pala de mano para mover el carbón]]
   - Magiclick: `scripts/fuego/magiclick.gd`, `escenas/utensilios/magiclick.tscn` → [[2026-11-28 Magiclick obligatorio para prender la chimenea]]
+  - Inventario (30-11-2026, en `dev` sin commit): `Cinturon` gana `inventario` (12 huecos), `INICIALES_INVENTARIO`, `EN_INVENTARIO`, `inventario_abierto` y la señal `inventario_abierto_cambiado`, y las funciones `intercambiar`, `objeto_en` y `tiene`. Pantalla en `scripts/interfaz/inventario_hud.gd` y `scripts/interfaz/hueco_inventario.gd` (arrastrar y soltar de los `Control`), creada por `CinturonHud`. Usa la acción `inventory` de Cogito y bloquea al jugador con una función apilada en su `InputRouter`; el inventario de Cogito ya no se abre. Herramienta `herramientas/captura_inventario.gd` → [[2026-11-30 Inventario de 12 huecos con Tab y arrastrar al cinturón]]
   - La prueba de humo (`pruebas/humo.gd`) busca la `CajaComida` en el patio de prueba, no en la escena principal (fallaba desde `69fdde1`). Herramienta nueva `herramientas/captura_manos.gd`.
 - Encendido, apagado, viento
 - Llamaradas cuando gotea grasa
