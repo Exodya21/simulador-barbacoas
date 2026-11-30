@@ -7,6 +7,9 @@ actualizado: 2026-11-27 22:33
 
 Registro de todo lo que cambia en el proyecto, de lo más reciente a lo más antiguo. Lo escribe **el Documentador**, el agente de Claude definido en `.claude/agents/documentador.md`. Cada decisión tiene además su nota en `Decisiones/`.
 
+## 2026-11-30
+- **21:34** · Diseño · Idea nueva del usuario (sin decidir ni implementar): el abuelo también hereda una escopeta de balines para cazar palomas y sacar muslitos, y de vez en cuando llega una paloma a robar comida que hay que espantar o matar; abre la pregunta de la violencia y la clasificación → [[Escopeta de balines y palomas]]
+
 ## 2026-11-28
 - **00:26** · Técnico · Subido a `origin/dev` el commit `63bf953` («F2: manos, soltar y colocar utensilios, pala de mano y magiclick», `69fdde1..63bf953`), a petición del usuario; el editor está abierto para que lo pruebe y el bloque del encendido sigue sin marcar como hecho → [[2026-11-28]] · [[Roadmap]]
 - **00:24** · Documentación · Roadmap, Mecánicas y Arquitectura al día con el segundo playtest; ajustes anotados en las decisiones del cinturón, el clic izquierdo, el encendido y el texto de la comida → [[Roadmap]] · [[Mecánicas]] · [[Arquitectura]]

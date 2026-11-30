@@ -27,7 +27,7 @@ Un simulador de barbacoa en **primera persona** y **low-poly**: enciendes el fue
 - **Clasificación esperada: no es PEGI 3.** El juego tendrá **alcohol, palabrotas y violencia**. Estimación orientativa: **PEGI 12–16 / ESRB T**, según lo explícito que sea cada cosa. La clasificación oficial sale de los cuestionarios al publicar.
   - Descriptores previstos: *Lenguaje soez*, *Violencia*, *Alcohol* y *Compras dentro del juego* (por las microtransacciones, ver [[#Negocio]]).
   - En Steam hay que declararlo en la **encuesta de contenido para adultos** de la página de la tienda → [[Licencias y Steam]].
-  - Por concretar: qué tipo de violencia hay y cuánta (cómica o realista, contra quién), porque es lo que más mueve la clasificación.
+  - Por concretar: qué tipo de violencia hay y cuánta (cómica o realista, contra quién), porque es lo que más mueve la clasificación. Idea sin decidir que lo afecta: matar palomas con una escopeta de balines → [[Escopeta de balines y palomas]].
 
 ## Plataforma
 - **Steam, Windows** como objetivo de lanzamiento. **Linux** sale casi gratis con Godot.

@@ -62,11 +62,13 @@ Arrastrado de la F0 (no bloquea el hito) → [[2026-11-22 F0 cerrada]]:
 Arrastrado de la F0 y la F1 (no bloquea el hito) → [[2026-11-24 F1 cerrada]]:
 - [ ] Guardar vídeos de YouTube de parrilla y gameplay (búsquedas en [[Referencias de parrilla y juegos]]) → **en parte**: guardado el vídeo elegido por el usuario, sin revisar
 - [ ] Concretar el tipo de violencia (clasificación) → [[2026-11-22 GDD aprobado]]
+  - A tener en cuenta: la idea de matar palomas con una escopeta de balines (sin decidir) → [[Escopeta de balines y palomas]]
 
 🏁 **Hito:** 1 nivel completo y bonito de 10 min
 
 ## F3 · Producción de contenido — semanas 13–20
 - [ ] 15–20 alimentos y recetas (marinados, salsas)
+- [ ] Idea sin decidir, probablemente para esta fase: escopeta de balines heredada, cazar palomas (muslitos) y palomas ladronas → [[Escopeta de balines y palomas]]
 - [ ] 3 parrillas: carbón, gas, kamado/ahumador
 - [ ] 3 escenarios (patio, playa, camping) → la estancia pasa a ser el escenario principal; playa y camping quedan por decidir ([[2026-11-27 Historia de la estancia heredada del abuelo]], pendiente de aprobar)
 - [ ] Modo carrera + modo libre → carrera = reformar la estancia con el dinero de vender comida (primer paso ya en la F2)
