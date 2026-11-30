@@ -161,6 +161,9 @@ func _dejar_en_mundo(donde: Transform3D, empuje: Vector3) -> void:
 	var interaccion: Node = load(ESCENA_INTERACCION).instantiate()
 	interaccion.set("interaction_text", "UTENSILIO_recoger")
 	cuerpo.add_child(interaccion)
+	# Cogito solo encuentra las interacciones cuyo dueño es el objeto
+	# (CogitoObject.find_interaction_nodes busca con owned = true).
+	interaccion.owner = cuerpo
 	escena.add_child(cuerpo)
 	cuerpo.global_transform = donde.orthonormalized()
 	cuerpo.linear_velocity = empuje

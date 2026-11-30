@@ -66,6 +66,36 @@ func _ejecutar() -> void:
 	comprobar(trapo.suelto and trapo.visible and not trapo.activo and trapo.cuerpo_suelto != null, "el trapo queda en el mundo como objeto")
 	await _frames_fisica(30)
 	comprobar(trapo.cuerpo_suelto.global_position.y < camara.global_position.y - 0.5, "y cae")
+	# Con F se recoge, como cualquier objeto de Cogito.
+	var pic: Node = get_first_node_in_group("Player").player_interaction_component
+	var ojos := camara.get_parent() as Node3D
+	ojos.look_at(trapo.cuerpo_suelto.global_position)
+	await _frames_fisica(10)
+	comprobar(pic.interactable == trapo.cuerpo_suelto, "mirando el trapo tirado, Cogito lo ve")
+	comprobar(pic.interactable.interaction_nodes.size() == 1, "con su acción de guardar (F)")
+	var tecla_f := InputEventAction.new()
+	tecla_f.action = &"interact"
+	tecla_f.pressed = true
+	pic.on_input(tecla_f)
+	await process_frame
+	comprobar(not trapo.suelto and cinturon.huecos[2] == &"trapo" and trapo.activo, "F lo recoge al cinturón y a la mano")
+	ojos.rotation = Vector3.ZERO
+	trapo.soltar_al_suelo()
+	await _frames_fisica(30)
+	# Con el cinturón lleno, F lo mete en el inventario.
+	cinturon.huecos[2] = &"relleno"
+	ojos.look_at(trapo.cuerpo_suelto.global_position)
+	await _frames_fisica(10)
+	pic.on_input(tecla_f)
+	await process_frame
+	comprobar(not trapo.suelto and cinturon.inventario.has(&"trapo"), "con el cinturón lleno, F lo mete en el inventario")
+	ojos.rotation = Vector3.ZERO
+	cinturon.huecos[2] = &""
+	cinturon.quitar(&"trapo")
+	cinturon.huecos[2] = &"trapo"
+	cinturon.sacar(&"trapo")
+	trapo.soltar_al_suelo()
+	await _frames_fisica(30)
 	var i_pala: int = cinturon.inventario.find(&"pala")
 	comprobar(cinturon.intercambiar(&"inventario", i_pala, &"cinturon", 2), "la pala se arrastra del inventario al hueco libre")
 	comprobar(cinturon.huecos[2] == &"pala" and cinturon.inventario[i_pala] == &"", "y su hueco del inventario queda vacío")

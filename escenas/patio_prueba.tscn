@@ -80,7 +80,7 @@ size = Vector3(1.8, 0.08, 0.9)
 [sub_resource type="BoxShape3D" id="Forma_mesa"]
 size = Vector3(1.8, 0.79, 0.9)
 
-[sub_resource type="Resource" id="Resource_b8ny1"]
+[sub_resource type="Resource" id="Resource_u74yg"]
 resource_local_to_scene = true
 script = ExtResource("6_k4cjx")
 grid = true
@@ -152,7 +152,7 @@ attribute_check = 0
 
 [node name="Jugador" parent="." unique_id=367901806 instance=ExtResource("2_jugador")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 2)
-inventory_data = SubResource("Resource_b8ny1")
+inventory_data = SubResource("Resource_u74yg")
 
 [node name="Hamburguesa1" parent="." unique_id=175985196 instance=ExtResource("5_hamburguesa")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0.81, -2)
@@ -175,52 +175,52 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0, -2.4)
 
 [node name="Abanico" parent="." unique_id=1120451937 instance=ExtResource("10_abanico")]
 
-[node name="Trapo" parent="." instance=ExtResource("11_trapo")]
+[node name="Trapo" parent="." unique_id=1876272464 instance=ExtResource("11_trapo")]
 
-[node name="Manos" parent="." instance=ExtResource("20_manos")]
+[node name="Manos" parent="." unique_id=1117632646 instance=ExtResource("20_manos")]
 
-[node name="PalaMano" parent="." instance=ExtResource("21_pala")]
+[node name="PalaMano" parent="." unique_id=52840139 instance=ExtResource("21_pala")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 0.95, -1.72)
 
-[node name="Magiclick" parent="." instance=ExtResource("22_magiclick")]
+[node name="Magiclick" parent="." unique_id=2034405822 instance=ExtResource("22_magiclick")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.55, 0.95, -1.72)
 
-[node name="TablaLomo" parent="." instance=ExtResource("23_tabla")]
+[node name="TablaLomo" parent="." unique_id=2033968750 instance=ExtResource("23_tabla")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0.79, -2.15)
 
-[node name="Cuchillo" parent="." instance=ExtResource("24_cuchillo")]
+[node name="Cuchillo" parent="." unique_id=2037584675 instance=ExtResource("24_cuchillo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.35, 0.85, -1.72)
 
-[node name="Salero" parent="." instance=ExtResource("25_salero")]
+[node name="Salero" parent="." unique_id=240336204 instance=ExtResource("25_salero")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7, 0.85, -1.72)
 
-[node name="BandejaMano" parent="." instance=ExtResource("26_bandeja")]
+[node name="BandejaMano" parent="." unique_id=17756622 instance=ExtResource("26_bandeja")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.79, -2.15)
 
-[node name="CajaChorizo" parent="." instance=ExtResource("27_caja")]
+[node name="CajaChorizo" parent="." unique_id=561944597 instance=ExtResource("27_caja")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.35, 0, -2.6)
 alimento = ExtResource("30_chorizo")
 tipo = ExtResource("31_chorizo")
 color_caja = Color(0.643, 0.259, 0.227, 1)
 
-[node name="CajaPollo" parent="." instance=ExtResource("27_caja")]
+[node name="CajaPollo" parent="." unique_id=1504662007 instance=ExtResource("27_caja")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.35, 0, -2.25)
 alimento = ExtResource("32_pollo")
 tipo = ExtResource("33_pollo")
-color_caja = Color(0.788, 0.647, 0.420, 1)
+color_caja = Color(0.788, 0.647, 0.42, 1)
 
-[node name="CajaMaiz" parent="." instance=ExtResource("27_caja")]
+[node name="CajaMaiz" parent="." unique_id=1620186909 instance=ExtResource("27_caja")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.35, 0, -1.9)
 alimento = ExtResource("34_maiz")
 tipo = ExtResource("35_maiz")
 color_caja = Color(0.435, 0.561, 0.227, 1)
 
-[node name="CajaPimiento" parent="." instance=ExtResource("27_caja")]
+[node name="CajaPimiento" parent="." unique_id=1241789146 instance=ExtResource("27_caja")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.35, 0, -1.55)
 alimento = ExtResource("36_pimiento")
 tipo = ExtResource("37_pimiento")
 color_caja = Color(0.541, 0.353, 0.231, 1)
 
-[node name="CinturonHud" parent="." instance=ExtResource("12_cinturon")]
+[node name="CinturonHud" parent="." unique_id=1478316832 instance=ExtResource("12_cinturon")]
 
 [editable path="CajaComida"]
