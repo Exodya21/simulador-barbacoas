@@ -73,6 +73,7 @@ Ratón mirar · WASD caminar · Mayús correr · Clic o E usar · 1–5 cambiar 
 - [ ] Clima: el viento ya está en el sistema de fuego; ¿lluvia?
 - [ ] ¿Cómo encajan la manivela y los módulos de la demo con el core loop del tablero?
 - [x] ¿Qué pasa con la comida que cae al suelo (sucia, se tira, penaliza la nota)? → resuelto: [[2026-11-23 Comida caída al suelo sucia, mancha y basura]]
+- [ ] Con «mal» en el minijuego, ¿la comida tiene que llegar siempre al suelo? Ahora sale de la parrilla y deja de cocinarse, pero puede quedarse encima de la obra de la parrilla o del saco de carbón. Si tiene que llegar siempre al suelo, hay que cambiar el juego (pregunta para el usuario, salió del punto 10 de la [[Auditoría de código 2026-12-04]])
 - [ ] ¿La velocidad de la línea del minijuego sube con la dificultad o con el tipo de comida? → [[Comida en el suelo y dificultad del minijuego]]
 - [ ] Perro callejero que se pasea, pilla comida al vuelo y roba si no le das (para más adelante) → [[Perro callejero]]
 - [ ] Escopeta de balines heredada del abuelo para cazar palomas (muslitos para la parrilla) y palomas que vienen a robar comida, a espantar o matar; sin decidir, toca la clasificación por violencia → [[Escopeta de balines y palomas]]

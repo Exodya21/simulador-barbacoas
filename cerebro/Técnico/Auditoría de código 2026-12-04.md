@@ -39,16 +39,24 @@ Se revisó el código nuestro de `dev` en el commit `dc9d38f` (unas 7.700 línea
 
 ## Prioridad baja (limpieza)
 9. Ayudantes repetidos en las pruebas (`_esperar_fisica` en 6 archivos, `_utensilio`, `_frames_fisica`): pasarlos a `PruebaBase`. → **Hecho** (04-12-2026, commit `2a14581` subido a `origin/dev`): `PruebaBase` tiene `esperar_fisica(segundos)`, `frames_fisica(n)`, `utensilio(id)` y el nuevo `contar_senal(senal)`; fuera las copias de 8 pruebas (`_esperar_fisica` en 6, `_utensilio` en 2 y `_frames_fisica` en 2)
-10. `test_pinzas` falla de vez en cuando (1 de cada 8): fijar la semilla o comprobar «fuera de la parrilla».
-11. Las pruebas dependen de posiciones del patio.
+10. `test_pinzas` falla de vez en cuando (1 de cada 8): fijar la semilla o comprobar «fuera de la parrilla». → **Hecho** (04-12-2026, commit `509fed5` subido a `origin/dev`), con las dos cosas:
+    - Causa: el azar de las pinzas no tenía semilla fija, así que el tiro de «mal» salía cada vez hacia un sitio distinto; y la prueba exigía «acaba en el suelo» (y < 0,3), pero la pieza puede quedarse encima de la obra de la parrilla (y = 1,03) o del saco (y = 0,57).
+    - La prueba fija la semilla de las pinzas (`SEMILLA = 20261204`): el minijuego y el tiro salen igual en cada ejecución.
+    - La comprobación es lo que significa «mal» en el juego: la pieza sale de la parrilla y deja de cocinarse (`cara_apoyada == -1`), caiga donde caiga.
+    - 10 de 10 ejecuciones seguidas en verde.
+    - Queda una pregunta de diseño: [[Mecánicas]] dice que con «mal» la comida «cae al suelo», pero puede quedar encima de otra cosa. Si se quiere que siempre llegue al suelo, hay que cambiar el juego, no la prueba.
+11. Las pruebas dependen de posiciones del patio. → **Hecho** (04-12-2026, commit `509fed5` subido a `origin/dev`):
+    - Marcador nuevo `ZonaLibre` (`Marker3D`) en `escenas/patio_prueba.tscn`, en (-2, 0, 1), un sitio del suelo despejado.
+    - `PruebaBase.zona_libre(desplazamiento)` da posiciones relativas al marcador y `comprobar_despejado(punto, radio)` comprueba con una consulta de física que allí solo está el suelo; si alguien reordena el patio, la prueba dice qué estorba. Probado: con radio 1 m detecta la `CajaComida` de al lado.
+    - Sin coordenadas fijas del patio en `test_cinturon`, `test_jugador_comida`, `test_limpieza`, `test_parrilla` y `test_fuego`. Las pruebas unitarias de `RejillaCalor` siguen con coordenadas locales de la rejilla, que no dependen del patio.
 12. `rayo_mira` está duplicado entre `utensilio_mano.gd` y `pinzas.gd`. → **Hecho** (04-12-2026, commit `82df5fd` subido a `origin/dev`): las pinzas usan el `rayo_mira` de `UtensilioMano` → [[2026-12-04 Clases grandes partidas por responsabilidad]]
 13. Paleta poco usada.
 
 ## Orden recomendado
 1. Primero 1 y 2 (hechos el 04-12-2026, commit `9dfa29c` subido a `origin/dev`).
 2. Después 4 y 5, que son baratos (hechos el 04-12-2026, commit `a966417` subido a `origin/dev`).
-3. Lo demás poco a poco, y partir `estancia.gd` antes de añadir más zonas (3 y 12 hechos el 04-12-2026, commit `82df5fd` subido a `origin/dev`; 6 y 7 hechos el 04-12-2026, commit `4471b8e` subido a `origin/dev`; 8 y 9 hechos el 04-12-2026, commit `2a14581` subido a `origin/dev`).
+3. Lo demás poco a poco, y partir `estancia.gd` antes de añadir más zonas (3 y 12 hechos el 04-12-2026, commit `82df5fd` subido a `origin/dev`; 6 y 7 hechos el 04-12-2026, commit `4471b8e` subido a `origin/dev`; 8 y 9 hechos el 04-12-2026, commit `2a14581` subido a `origin/dev`; 10 y 11 hechos el 04-12-2026, commit `509fed5` subido a `origin/dev`).
 
-**Quedan pendientes:** 10, 11 y 13.
+**Queda pendiente:** solo el 13 (la paleta de colores, que se usa poco).
 
 Relacionado: [[Arquitectura]] · [[Roadmap]] · [[2026-12-04]]
