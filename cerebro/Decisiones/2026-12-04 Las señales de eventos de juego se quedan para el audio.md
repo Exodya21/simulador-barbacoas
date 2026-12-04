@@ -8,7 +8,7 @@ area: Técnico
 
 # Las señales de eventos de juego se quedan para el audio
 
-**Decisión:** de las 16 señales que nadie escuchaba (punto 8 de la [[Auditoría de código 2026-12-04]]; en `dev`, sin commit todavía):
+**Decisión:** de las 16 señales que nadie escuchaba (punto 8 de la [[Auditoría de código 2026-12-04]]; commit `2a14581`, subido a `origin/dev`):
 - **Se quitan 6** que sobraban:
   - `abanicando` (Abanico): se emitía en cada paso de física; para saber si se abanica ya está `abanicando_ahora`.
   - `cargada` y `vaciada` (PalaMano).
