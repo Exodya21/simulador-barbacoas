@@ -12,7 +12,7 @@ area: Técnico
 
 **Causa del fallo:** la rueda solo funcionaba en una dirección. Un botón de Cogito para restaurar las teclas guarda el mismo objeto de evento en las dos acciones, y las dos quedaron en la rueda hacia abajo. Pasaba en `project.godot` y en el `options.cfg` guardado del usuario, que pisa al proyecto. No se ha tocado el `options.cfg` del usuario: leyendo la rueda directamente, da igual lo que tenga guardado.
 
-Comprobado en `test_cinturon`. Hecho en `dev`, sin commit.
+Comprobado en `test_cinturon`. Hecho en `dev`, commit `63bf953` (subido a `origin/dev`).
 
 **Motivo:** lo pidió el usuario en el segundo playtest del encendido (que la rueda funcione en las dos direcciones); leerla directamente evita que un `options.cfg` estropeado vuelva a romperla.
 

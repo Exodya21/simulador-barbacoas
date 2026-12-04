@@ -14,7 +14,7 @@ area: Diseño
 - Las brasas de la pala se apagan en 90 s.
 - Se ven trozos de carbón en la pala, que brillan según su fuego.
 
-Técnico: `scripts/fuego/pala_mano.gd`, `escenas/utensilios/pala_mano.tscn` y función nueva `RejillaCalor.sacar_carbon`. Comprobado en `test_fuego`. Empieza suelta, fuera del cinturón → [[2026-11-28 Pala y magiclick empiezan sueltos]]. Hecho en `dev`, sin commit.
+Técnico: `scripts/fuego/pala_mano.gd`, `escenas/utensilios/pala_mano.tscn` y función nueva `RejillaCalor.sacar_carbon`. Comprobado en `test_fuego`. Empieza suelta, fuera del cinturón → [[2026-11-28 Pala y magiclick empiezan sueltos]]. Hecho en `dev`, commit `63bf953` (subido a `origin/dev`).
 
 **Motivo:** lo pidió el usuario en el segundo playtest del encendido: una pala de mano para mover el carbón. Ya estaba en [[Mecánicas]] ("pasar brasas del brasero a la zona de la parrilla").
 

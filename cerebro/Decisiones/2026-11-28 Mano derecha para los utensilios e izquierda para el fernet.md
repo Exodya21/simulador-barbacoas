@@ -14,7 +14,7 @@ area: Arte
 - Sin utensilio, la mano derecha descansa abajo a la derecha.
 - La izquierda descansa abajo a la izquierda y tiene un `Marker3D` «Sujecion» para el futuro vaso de fernet.
 
-Técnico: `scripts/jugador/manos.gd` y `escenas/jugador/manos.tscn`, puestas en el patio de prueba y en la estancia. Herramienta nueva `herramientas/captura_manos.gd`, que saca capturas con cada utensilio en la mano. Hecho en `dev`, sin commit (el usuario no lo ha pedido).
+Técnico: `scripts/jugador/manos.gd` y `escenas/jugador/manos.tscn`, puestas en el patio de prueba y en la estancia. Herramienta nueva `herramientas/captura_manos.gd`, que saca capturas con cada utensilio en la mano. Hecho en `dev`, commit `63bf953` (subido a `origin/dev`).
 
 **Motivo:** lo pidió el usuario en el segundo playtest del encendido, tras probar el commit `d172f22`.
 

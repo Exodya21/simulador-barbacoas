@@ -14,7 +14,7 @@ area: Diseño
 - **Salero** (`scripts/preparacion/salero.gd`, `escenas/utensilios/salero.tscn`, id `salero`): utensilio del cinturón. Un clic sobre una pieza sala la cara de arriba, con partículas de sal y una sacudida. Para la otra cara hay que darle la vuelta con las pinzas (minijuego del clic derecho) y volver a salar.
 - `TipoAlimento.lleva_sal` está a true en el filete; el texto del jugador añade una línea: sin sal, una cara o salado por las dos caras. El shader pinta motas de sal en las caras saladas.
 
-Hecho en `dev`, sin commit, a falta del playtest del usuario.
+Hecho en `dev`, commit `4dce7bb` (subido a `origin/dev`), a falta del playtest del usuario.
 
 Palabras del usuario: «el del filete tiene que [ser] un trozo grande del lomo alto de la vaca y que el jugador tenga que cortar con un cuchillo un filete luego tiene que ponerle sal por las 2 caras».
 

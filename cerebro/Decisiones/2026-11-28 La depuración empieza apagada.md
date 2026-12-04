@@ -12,7 +12,7 @@ area: Herramientas
 
 **Decisión:** el autoload `Depuracion` empieza **siempre apagado**, también en las versiones de desarrollo. Los números de la carne (temperaturas y números de las caras) solo se ven al pulsar F3.
 
-Técnico: cambio en `scripts/depuracion.gd`. Antes empezaba encendido en las versiones de desarrollo, y por eso en el editor salían las temperaturas y los números de las caras. `test_cinturon` comprueba que empieza apagado. Hecho en `dev`, sin commit.
+Técnico: cambio en `scripts/depuracion.gd`. Antes empezaba encendido en las versiones de desarrollo, y por eso en el editor salían las temperaturas y los números de las caras. `test_cinturon` comprueba que empieza apagado. Hecho en `dev`, commit `63bf953` (subido a `origin/dev`).
 
 **Motivo:** lo pidió el usuario en el segundo playtest del encendido: que los números de la carne solo se vean con F3.
 

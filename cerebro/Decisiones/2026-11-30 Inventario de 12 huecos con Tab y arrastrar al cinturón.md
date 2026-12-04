@@ -15,7 +15,7 @@ area: Diseño
 - Con el inventario abierto se ve el ratón, el jugador no se mueve ni mira, los utensilios no responden al clic y las teclas 1–4, la rueda y la G no hacen nada. La barra del cinturón de abajo se esconde.
 - Recoger con F: si el cinturón está lleno, el utensilio va al inventario y avisa «Guardado en el inventario (Tab)». Si los dos están llenos, no se recoge y el aviso dice que el cinturón y el inventario están llenos.
 
-Hecho en `dev` (`BARBACOA-dev`), **sin commit**.
+Hecho en `dev` (`BARBACOA-dev`), commit `4dce7bb` (subido a `origin/dev`).
 
 **Motivo:** lo pidió el usuario: «crea un inventario con varios huecos, creo que ya hay uno si pulsas el tab y que con el ratón puedas arrastrar el objeto del inventario hacia un hueco espacio del cinturón». No contestó a si se ampliaba el cinturón; en su lugar pidió el inventario, así que el cinturón se queda en 4 huecos y el pendiente «¿se amplía el cinturón?» queda resuelto.
 

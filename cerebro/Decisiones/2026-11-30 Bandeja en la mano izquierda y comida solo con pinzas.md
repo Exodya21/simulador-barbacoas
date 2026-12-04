@@ -16,7 +16,7 @@ area: Diseño
 - En la bandeja, la comida va en la capa de física 6: no choca con el jugador, pero los rayos de las pinzas la ven. Las pinzas incluyen esa capa en sus rayos y `soltar()` acepta un punto opcional (para las pruebas).
 - Detalle técnico: el servidor de física reescribe la posición de los RigidBody aunque estén congelados, así que la bandeja recoloca cada pieza en su hueco en cada fotograma.
 
-Hecho en `dev`, sin commit, a falta del playtest del usuario.
+Hecho en `dev`, commit `4dce7bb` (subido a `origin/dev`), a falta del playtest del usuario.
 
 Palabras del usuario: «tendria que poner en una bandeja para llevar la comida a la parrilla, la bandeja debe de llevarla en la mano izquierda y para poner la comida en la parrilla debera con la pinza cojer la comida y ponerla en la parrilla».
 

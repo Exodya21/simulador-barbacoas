@@ -14,7 +14,7 @@ area: Diseño
 - La chimenea llena ya no se enciende con su propio clic: avisa de que hay que soltarla (G) y prenderla con el magiclick.
 - El saco llena la chimenea del cinturón o una suelta a menos de 2,5 m.
 
-Técnico: `scripts/fuego/magiclick.gd` y `escenas/utensilios/magiclick.tscn`; cambian `chimenea_encendido.gd` y `saco_carbon.gd`. Textos nuevos `CHIMENEA_falta_magiclick` y `MAGICLICK_*`, y cambia `CHIMENEA_ayuda_encender`. Comprobado en `test_fuego`. Empieza suelto, fuera del cinturón → [[2026-11-28 Pala y magiclick empiezan sueltos]]. Hecho en `dev`, sin commit.
+Técnico: `scripts/fuego/magiclick.gd` y `escenas/utensilios/magiclick.tscn`; cambian `chimenea_encendido.gd` y `saco_carbon.gd`. Textos nuevos `CHIMENEA_falta_magiclick` y `MAGICLICK_*`, y cambia `CHIMENEA_ayuda_encender`. Comprobado en `test_fuego`. Empieza suelto, fuera del cinturón → [[2026-11-28 Pala y magiclick empiezan sueltos]]. Hecho en `dev`, commit `63bf953` (subido a `origin/dev`).
 
 **Motivo:** lo pidió el usuario en el segundo playtest del encendido: un magiclick, obligatorio para prender el carbón de la chimenea.
 

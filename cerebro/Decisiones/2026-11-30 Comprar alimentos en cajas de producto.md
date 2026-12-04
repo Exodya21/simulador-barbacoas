@@ -14,7 +14,7 @@ Colocación:
 - **Estancia:** la tabla con el lomo, el cuchillo y el salero (sueltos) y la bandeja en la mesada de obra a la izquierda de la parrilla; las 4 cajas junto a la conservadora.
 - **Patio de prueba:** todo en la mesa (la pala y el magiclick se han movido un poco) y las cajas en el suelo al lado.
 
-Hecho en `dev`, sin commit, a falta del playtest del usuario.
+Hecho en `dev`, commit `4dce7bb` (subido a `origin/dev`), a falta del playtest del usuario.
 
 **Motivo:** mismo sistema que la conservadora ([[2026-11-27 Vender en bandeja y comprar en conservadora]]), para poder comprar los alimentos nuevos.
 

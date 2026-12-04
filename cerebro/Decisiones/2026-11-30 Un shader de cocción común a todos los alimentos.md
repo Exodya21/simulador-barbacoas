@@ -15,7 +15,7 @@ area: Técnico
 - `tumbado`, para piezas alargadas con la malla girada (chorizo, muslito, mazorca): pasa a coordenadas del cuerpo para saber qué cara es la de arriba.
 - Sal: motas blancas en las caras saladas, con los instance uniforms `sal_arriba` y `sal_abajo`.
 
-Hecho en `dev`, sin commit, a falta del playtest del usuario.
+Hecho en `dev`, commit `4dce7bb` (subido a `origin/dev`), a falta del playtest del usuario.
 
 **Motivo:** el usuario pidió empezar por los 5 alimentos y el shader de cocción; con un solo shader la lógica de las caras se escribe una vez.
 

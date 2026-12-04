@@ -13,7 +13,7 @@ area: Diseño
 - El maíz y el pimiento empiezan a 18 °C (no salen de la nevera).
 - La hamburguesa sigue igual.
 
-Se generaron con un script de Python temporal que no queda en el repositorio. Hecho en `dev`, sin commit, a falta del playtest del usuario.
+Se generaron con un script de Python temporal que no queda en el repositorio. Hecho en `dev`, commit `4dce7bb` (subido a `origin/dev`), a falta del playtest del usuario.
 
 **Motivo:** el usuario pidió empezar por los 5 alimentos del Roadmap. Las primitivas siguen la línea de [[2026-11-27 Escenario construido desde código con primitivas]].
 

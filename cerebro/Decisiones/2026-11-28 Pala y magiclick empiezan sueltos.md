@@ -10,7 +10,7 @@ area: Diseño
 
 **Decisión:** el cinturón sigue con 4 huecos y los 4 utensilios iniciales (pinzas, abanico, trapo, chimenea). La pala y el magiclick empiezan **sueltos**: en la mesa del patio de prueba y junto al saco en la estancia. Para usarlos hay que soltar algo con G, que es justo para lo que sirve soltar y colocar.
 
-Decidido por Claude. **Pendiente de que el usuario lo confirme.** Hecho en `dev`, sin commit.
+Decidido por Claude. **Pendiente de que el usuario lo confirme.** Hecho en `dev`, commit `63bf953` (subido a `origin/dev`).
 
 **Motivo:** el usuario dijo «de manera inicial 4 espacios», así que el cinturón no crece; y soltar y colocar da sentido a elegir qué llevas encima.
 
