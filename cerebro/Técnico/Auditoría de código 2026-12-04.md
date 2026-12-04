@@ -43,7 +43,7 @@ Se revisó el código nuestro de `dev` en el commit `dc9d38f` (unas 7.700 línea
 13. Paleta poco usada.
 
 ## Orden recomendado
-1. Primero 1 y 2 (hechos el 04-12-2026 en `dev`, sin commit).
+1. Primero 1 y 2 (hechos el 04-12-2026, commit `9dfa29c` subido a `origin/dev`).
 2. Después 4 y 5, que son baratos (hechos el 04-12-2026 en `dev`, sin commit).
 3. Lo demás poco a poco, y partir `estancia.gd` antes de añadir más zonas.
 

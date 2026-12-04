@@ -18,7 +18,7 @@ area: Técnico
 - **Protección de la partida del jugador:** `PruebaBase` pasa todas las pruebas a un archivo propio (`user://prueba_partida.cfg`) que empieza de cero y se borra al acabar. Se comprobó con md5 que la partida real del usuario no cambia al pasar todas las pruebas.
 - `test_cinturon` tiene 92 comprobaciones: guardar y cargar hueco a hueco, ids desconocidos, que no se pierde nada y que no se toca la partida real. Pasan las 12 pruebas (proyecto OK).
 
-Hecho en `dev`, sin commit.
+Hecho en `dev`, commit `9dfa29c` («F2: bandeja en su propia capa y cinturón guardado con la partida»), subido a `origin/dev`.
 
 **Motivo:** fallo de prioridad alta de la [[Auditoría de código 2026-12-04]]: el cinturón y el inventario no se guardaban, y lo tirado se perdía al salir.
 

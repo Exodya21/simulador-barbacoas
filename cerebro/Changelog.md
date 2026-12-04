@@ -8,6 +8,8 @@ actualizado: 2026-11-27 22:33
 Registro de todo lo que cambia en el proyecto, de lo más reciente a lo más antiguo. Lo escribe **el Documentador**, el agente de Claude definido en `.claude/agents/documentador.md`. Cada decisión tiene además su nota en `Decisiones/`.
 
 ## 2026-12-04
+- **20:58** · Documentación · Completado el motivo de usar clases estáticas y no el autoload `Avisos` (no guarda estado, no hay que registrarlo en `project.godot` ni en las tres ramas, y las pruebas no dependen del orden de carga) → [[2026-12-04 Capas y avisos al jugador en clases comunes]]
+- **20:58** · Técnico · Corrección: los puntos 1 y 2 de la auditoría (capa de la bandeja y guardado del cinturón) sí tienen commit, `9dfa29c`, subido a `origin/dev`; las entradas de las 20:48 decían «sin commit». Solo los puntos 4 y 5 siguen sin commit → [[2026-12-04]] · [[Auditoría de código 2026-12-04]]
 - **20:56** · Documentación · Auditoría con los puntos 4 y 5 hechos (3 y 6–13 siguen pendientes); Arquitectura al día con `Capas`, `Jugador` y `AvisoFlotante` → [[Auditoría de código 2026-12-04]] · [[Arquitectura]]
 - **20:56** · Técnico · Rama `dev` (sin commit), a petición del usuario («arregla ahora los puntos 4 y 5 de la auditoría»): fuera los `1 << n` de los scripts y las copias de los avisos; 17 archivos (86 líneas quitadas, 35 añadidas) más 3 clases nuevas; prueba nueva `test_ayudantes` (11); pasan las 13 pruebas; la partida real no cambia (md5) → [[2026-12-04]]
 - **20:56** · Decisión · Capas de física en la clase `Capas` y acceso al jugador y avisos en las clases estáticas `Jugador` y `AvisoFlotante` (puntos 4 y 5 de la auditoría) → [[2026-12-04 Capas y avisos al jugador en clases comunes]]

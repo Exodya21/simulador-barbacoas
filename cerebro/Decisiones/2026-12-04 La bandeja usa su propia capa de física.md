@@ -14,7 +14,7 @@ area: Técnico
 - Las pinzas y el salero usan la constante de `BandejaMano` en vez de repetir el número.
 - La prueba `test_preparacion` (53 comprobaciones) comprueba ahora de verdad que la capa de la comida y de la bandeja no está en la máscara del jugador ni en la de ningún cuerpo de la escena.
 
-Hecho en `dev`, sin commit.
+Hecho en `dev`, commit `9dfa29c` («F2: bandeja en su propia capa y cinturón guardado con la partida»), subido a `origin/dev`.
 
 **Motivo:** fallo de prioridad alta de la [[Auditoría de código 2026-12-04]]. La capa 6 es «NPC» y está en la máscara del jugador (33 = capas 1 y 6), así que la bandeja podía chocar con el jugador y con los futuros invitados. La prueba anterior solo miraba el número de capa, no las máscaras.
 
