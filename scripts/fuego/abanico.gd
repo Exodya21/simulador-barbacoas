@@ -6,8 +6,6 @@ extends UtensilioMano
 ## apuntas a la parrilla, las brasas de ese sitio suben de fuego (y gastan
 ## carbón antes).
 
-signal abanicando(rejilla: RejillaCalor)
-
 const CAPAS := Capas.MIRA
 
 ## Abanicadas por segundo (vaivén del modelo).
@@ -53,5 +51,4 @@ func abanicar(delta: float, punto: Vector3) -> RejillaCalor:
 	var rejilla := rejilla_en(punto)
 	if rejilla:
 		rejilla.avivar(punto, delta, radio)
-		abanicando.emit(rejilla)
 	return rejilla

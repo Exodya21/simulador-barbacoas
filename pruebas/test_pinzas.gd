@@ -15,7 +15,7 @@ func _ejecutar() -> void:
 	change_scene_to_file("res://escenas/patio_prueba.tscn")
 	await process_frame
 	await process_frame
-	await _esperar_fisica(0.5)
+	await esperar_fisica(0.5)
 	# Sin tipos de clase propios que usen Cogito: este script se compila antes que sus autoloads.
 	pinzas = get_first_node_in_group("pinzas")
 	comprobar(pinzas != null, "hay pinzas en el patio")
@@ -39,9 +39,9 @@ func _ejecutar() -> void:
 func _apuntar_a(punto_global: Vector3) -> void:
 	var jugador := get_first_node_in_group("Player") as Node3D
 	jugador.global_position = rejilla.global_position + Vector3(0, -0.15, 0.95)
-	await _esperar_fisica(0.2)
+	await esperar_fisica(0.2)
 	camara.look_at(punto_global)
-	await _esperar_fisica(0.05)
+	await esperar_fisica(0.05)
 
 
 func _poner_en_parrilla(nombre: String, local: Vector3) -> RigidBody3D:
@@ -49,7 +49,7 @@ func _poner_en_parrilla(nombre: String, local: Vector3) -> RigidBody3D:
 	h.global_basis = Basis()
 	h.global_position = rejilla.to_global(local + Vector3(0, 0.02, 0))
 	h.linear_velocity = Vector3.ZERO
-	await _esperar_fisica(0.6)
+	await esperar_fisica(0.6)
 	return h
 
 
@@ -62,12 +62,12 @@ func _colocar_donde_apuntas() -> void:
 	# Apuntar a una casilla interior de la parrilla (lejos del borde).
 	var destino := rejilla.to_global(Vector3(-0.2, 0, -0.25))
 	camara.look_at(destino)
-	await _esperar_fisica(0.6)
+	await esperar_fisica(0.6)
 	comprobar(pinzas.sostenido == h, "mientras se mantiene el clic, sigue cogida")
 	var flotando := Vector2(h.global_position.x - destino.x, h.global_position.z - destino.z).length()
 	comprobar(flotando < 0.05, "la hamburguesa cogida va al punto al que apuntas (a %.3f m)" % flotando)
 	Input.action_release("action_primary")
-	await _esperar_fisica(0.8)
+	await esperar_fisica(0.8)
 	comprobar(pinzas.sostenido == null and not h.freeze, "al soltar el clic se suelta y vuelve a tener física")
 	var celda: Vector2i = rejilla.celda_en(h.global_position)
 	var celda_destino: Vector2i = rejilla.celda_en(destino)
@@ -129,7 +129,7 @@ func _flujo_con_clics() -> void:
 	comprobar(alto_salto > 0.1, "sube en el aire (%.2f m)" % alto_salto)
 	comprobar(not resultado.is_empty(), "la animación termina en menos de 1 s")
 	comprobar(h.global_basis.y.y < -0.99, "parada en la zona perfecta, cae dada la vuelta")
-	await _esperar_fisica(0.5)
+	await esperar_fisica(0.5)
 	comprobar(rejilla.celda_en(h.global_position) != Vector2i(-1, -1), "cae en la parrilla, no fuera")
 
 
@@ -172,10 +172,5 @@ func _vuelta_mal() -> void:
 	comprobar(r[0] == R.MAL, "parar lejos de la zona da mal")
 	var horizontal := Vector2(h.linear_velocity.x, h.linear_velocity.z).length()
 	comprobar(horizontal > 1.5, "con mal sale despedida (%.1f m/s)" % horizontal)
-	await _esperar_fisica(2.0)
+	await esperar_fisica(2.0)
 	comprobar(h.global_position.y < 0.3, "con mal acaba en el suelo (cae en %s)" % h.global_position)
-
-
-func _esperar_fisica(segundos: float) -> void:
-	for i in int(segundos * Engine.physics_ticks_per_second):
-		await physics_frame

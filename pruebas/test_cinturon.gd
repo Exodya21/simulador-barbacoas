@@ -75,13 +75,13 @@ func _ejecutar() -> void:
 	comprobar(trapo.soltar_al_suelo(), "G suelta el trapo")
 	comprobar(cinturon.huecos[2] == &"" and cinturon.en_mano() == &"", "su hueco queda libre y la mano vacía")
 	comprobar(trapo.suelto and trapo.visible and not trapo.activo and trapo.cuerpo_suelto != null, "el trapo queda en el mundo como objeto")
-	await _frames_fisica(30)
+	await frames_fisica(30)
 	comprobar(trapo.cuerpo_suelto.global_position.y < camara.global_position.y - 0.5, "y cae")
 	# Con F se recoge, como cualquier objeto de Cogito.
 	var pic: Node = get_first_node_in_group("Player").player_interaction_component
 	var ojos := camara.get_parent() as Node3D
 	ojos.look_at(trapo.cuerpo_suelto.global_position)
-	await _frames_fisica(10)
+	await frames_fisica(10)
 	comprobar(pic.interactable == trapo.cuerpo_suelto, "mirando el trapo tirado, Cogito lo ve")
 	comprobar(pic.interactable.interaction_nodes.size() == 1, "con su acción de guardar (F)")
 	var tecla_f := InputEventAction.new()
@@ -92,11 +92,11 @@ func _ejecutar() -> void:
 	comprobar(not trapo.suelto and cinturon.huecos[2] == &"trapo" and trapo.activo, "F lo recoge al cinturón y a la mano")
 	ojos.rotation = Vector3.ZERO
 	trapo.soltar_al_suelo()
-	await _frames_fisica(30)
+	await frames_fisica(30)
 	# Con el cinturón lleno, F lo mete en el inventario.
 	cinturon.huecos[2] = &"relleno"
 	ojos.look_at(trapo.cuerpo_suelto.global_position)
-	await _frames_fisica(10)
+	await frames_fisica(10)
 	pic.on_input(tecla_f)
 	await process_frame
 	comprobar(not trapo.suelto and cinturon.inventario.has(&"trapo"), "con el cinturón lleno, F lo mete en el inventario")
@@ -106,7 +106,7 @@ func _ejecutar() -> void:
 	cinturon.huecos[2] = &"trapo"
 	cinturon.sacar(&"trapo")
 	trapo.soltar_al_suelo()
-	await _frames_fisica(30)
+	await frames_fisica(30)
 	var i_pala: int = cinturon.inventario.find(&"pala")
 	comprobar(cinturon.intercambiar(&"inventario", i_pala, &"cinturon", 2), "la pala se arrastra del inventario al hueco libre")
 	comprobar(cinturon.huecos[2] == &"pala" and cinturon.inventario[i_pala] == &"", "y su hueco del inventario queda vacío")
@@ -179,15 +179,15 @@ func _ejecutar() -> void:
 	# Texto de la comida: solo al mirarla, con el término y sin números.
 	var coccion: Node = h.get_node("Coccion")
 	var etiqueta: Label3D = coccion.get_node("Termometro")
-	await _frames_fisica(3)
+	await frames_fisica(3)
 	comprobar(not etiqueta.visible, "sin mirar la comida no se ve su texto")
 	Input.action_press("action_primary")  # las pinzas sueltan al soltar el clic
 	pinzas.coger(h)
-	await _frames_fisica(3)
+	await frames_fisica(3)
 	comprobar(etiqueta.visible, "llevándola con las pinzas se ve su texto")
 	if depuracion.activa:
 		depuracion.alternar()
-	await _frames_fisica(3)
+	await frames_fisica(3)
 	var texto := etiqueta.text
 	comprobar(not texto.contains("°") and not texto.contains("(") and not texto.contains("Interior"), "sin depuración no hay temperaturas ni números: «%s»" % texto.replace("\n", " / "))
 	comprobar(texto.begins_with("Crudo"), "enseña el término: «%s»" % texto.get_slice("\n", 0))
@@ -236,8 +236,3 @@ func _solo_uno_activo(utensilios: Dictionary, id: StringName) -> void:
 			continue
 		var debe: bool = otro == id
 		comprobar(u.activo == debe and u.visible == debe, "%s %s" % [otro, "en la mano" if debe else "guardado"])
-
-
-func _frames_fisica(n: int) -> void:
-	for i in n:
-		await physics_frame

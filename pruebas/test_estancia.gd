@@ -82,7 +82,9 @@ func _ejecutar() -> void:
 	comprobar(bandeja.precio(hecha) < p, "quemada por debajo vale menos")
 	estado.grado[1] = 2.0
 	var dinero_antes: int = h.dinero
+	var ventas := contar_senal(bandeja.vendida)
 	bandeja.intentar_vender(hecha)
+	comprobar(ventas[0] == 1, "vender emite la señal vendida")
 	comprobar(h.dinero == dinero_antes + 1500, "venderla suma 1.500 $ (%d)" % (h.dinero - dinero_antes))
 	await process_frame
 	comprobar(not is_instance_valid(hecha), "la hamburguesa vendida desaparece")

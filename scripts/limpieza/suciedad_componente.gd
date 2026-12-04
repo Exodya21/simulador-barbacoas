@@ -13,6 +13,8 @@ const MANCHA := preload("res://escenas/limpieza/mancha_grasa.tscn")
 ## No se crea otra mancha a menos de esta distancia (m) de la última.
 const DISTANCIA_ENTRE_MANCHAS := 0.35
 
+## Evento de juego, para el sonido y la puntuación (aún nadie lo escucha):
+## cuando la comida cae al suelo y se ensucia.
 signal ensuciada
 
 @export var malla: GeometryInstance3D

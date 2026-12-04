@@ -12,9 +12,6 @@ extends CogitoObject
 ##   encima de la bandeja se queda sujeta en ella (y viaja con la bandeja);
 ##   al cogerla con las pinzas se suelta de la bandeja.
 
-signal comida_puesta(cuerpo: RigidBody3D)
-signal comida_quitada(cuerpo: RigidBody3D)
-
 const GRUPO := "bandeja_mano"
 ## Capa de física de la bandeja en la mano y de lo que lleva (ver Capas):
 ## no choca con el jugador ni con nada; solo la ven los rayos de las pinzas y
@@ -181,7 +178,6 @@ func recibir(cuerpo: RigidBody3D, punto := Vector3.INF) -> bool:
 	cuerpo.basis = (global_basis.inverse() * base).orthonormalized()
 	cuerpo.position = Vector3(hueco.x, _media_altura(cuerpo), hueco.y)
 	cuerpo.set_meta("en_bandeja", cuerpo.transform)
-	comida_puesta.emit(cuerpo)
 	return true
 
 
@@ -196,7 +192,6 @@ func quitar(cuerpo: RigidBody3D) -> void:
 	cuerpo.remove_meta("capa_original")
 	cuerpo.remove_meta("mascara_original")
 	cuerpo.remove_meta("en_bandeja")
-	comida_quitada.emit(cuerpo)
 
 
 ## Transformación de la mano izquierda que la sujeta (coordenadas de la

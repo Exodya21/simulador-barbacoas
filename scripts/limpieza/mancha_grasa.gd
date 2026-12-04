@@ -19,6 +19,8 @@ const PAUSA_SOLTADO := 0.15
 ## Vueltas por segundo al frotar.
 const VUELTAS_POR_SEGUNDO := 1.6
 
+## Evento de juego, para el sonido y la puntuación (aún nadie lo escucha):
+## al acabar de limpiar la mancha.
 signal limpiada
 
 var utensilio: UtensilioLimpieza

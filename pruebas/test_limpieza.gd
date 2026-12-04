@@ -7,7 +7,7 @@ func _ejecutar() -> void:
 	change_scene_to_file("res://escenas/patio_prueba.tscn")
 	await process_frame
 	await process_frame
-	await _esperar_fisica(0.5)
+	await esperar_fisica(0.5)
 	comprobar(get_nodes_in_group("mancha_grasa").is_empty(), "al empezar no hay manchas")
 
 	# En la parrilla y en la mesa no se ensucia.
@@ -17,21 +17,23 @@ func _ejecutar() -> void:
 	# Cruda (sin pasar por la parrilla) se ensucia, pero no mancha el suelo.
 	var cruda := current_scene.get_node("Hamburguesa2") as RigidBody3D
 	cruda.global_position = Vector3(-2.0, 0.6, -1.0)
-	await _esperar_fisica(1.5)
+	await esperar_fisica(1.5)
 	comprobar(cruda.get_node("Suciedad").sucia, "la comida cruda que cae al suelo se ensucia")
 	comprobar(get_nodes_in_group("mancha_grasa").is_empty(), "la comida cruda que cae no mancha el suelo")
 	cruda.global_position = Vector3(6, 0.5, 6)
 
 	# Pasa por la parrilla encendida, cae al suelo: se ensucia y deja una mancha.
 	var h := current_scene.get_node("Hamburguesa1") as RigidBody3D
+	var ensuciadas := contar_senal(h.get_node("Suciedad").ensuciada)
 	var rejilla: Node3D = current_scene.get_node("Parrilla/RejillaCalor")
 	rejilla.encender_dos_zonas()  # el patio empieza frío
 	h.global_position = rejilla.to_global(Vector3(-0.6, 0.03, 0))
-	await _esperar_fisica(1.0)
+	await esperar_fisica(1.0)
 	comprobar(h.get_node("Coccion").paso_por_parrilla, "al apoyarla en la parrilla encendida queda marcada")
 	h.global_position = Vector3(-2.0, 0.6, 1.0)
-	await _esperar_fisica(1.5)
+	await esperar_fisica(1.5)
 	comprobar(h.get_node("Suciedad").sucia, "al caer al suelo la comida se ensucia")
+	comprobar(ensuciadas[0] == 1, "ensuciarse emite la señal ensuciada")
 	var manchas := get_nodes_in_group("mancha_grasa")
 	comprobar(manchas.size() == 1, "deja una mancha de grasa (%d)" % manchas.size())
 	if manchas.is_empty():
@@ -40,17 +42,17 @@ func _ejecutar() -> void:
 	comprobar(mancha.global_position.distance_to(Vector3(-2.0, 0.0, 1.0)) < 0.3, "la mancha queda donde cayó, en el suelo")
 
 	# La mancha no se va sola.
-	await _esperar_fisica(2.0)
+	await esperar_fisica(2.0)
 	comprobar(is_instance_valid(mancha), "la mancha sigue ahí con el tiempo")
 
 	# Resbala: el jugador pierde agarre al pisarla y lo recupera al salir.
 	var jugador := get_first_node_in_group("Player")
 	var agarre: float = jugador.LERP_SPEED
 	jugador.global_position = mancha.global_position + Vector3.UP * 0.1
-	await _esperar_fisica(0.3)
+	await esperar_fisica(0.3)
 	comprobar(jugador.LERP_SPEED < agarre * 0.5, "sobre la mancha el jugador resbala (agarre %.1f → %.1f)" % [agarre, jugador.LERP_SPEED])
 	jugador.global_position = mancha.global_position + Vector3(2.5, 0.1, 0)
-	await _esperar_fisica(0.3)
+	await esperar_fisica(0.3)
 	comprobar(is_equal_approx(jugador.LERP_SPEED, agarre), "fuera de la mancha recupera el agarre")
 
 	# Por defecto se limpia con el trapo viejo: lento (4 s).
@@ -71,7 +73,7 @@ func _ejecutar() -> void:
 	comprobar(trapo.visible, "al mantener, el trapo aparece frotando")
 	comprobar(posiciones[0].distance_to(posiciones[15]) > 0.03, "el trapo se mueve en círculos")
 	comprobar(mancha.get_node("Malla").material_override.albedo_color.a < 0.9, "la mancha se va desvaneciendo")
-	await _esperar_fisica(0.3)
+	await esperar_fisica(0.3)
 	comprobar(not trapo.visible and is_equal_approx(mancha.get_node("Malla").material_override.albedo_color.a, 1.0), "si se suelta antes de tiempo, la mancha vuelve entera")
 
 	# Ruta de mejora: un utensilio mejor (p. ej. un mocho) limpia más rápido.
@@ -85,8 +87,10 @@ func _ejecutar() -> void:
 
 	# Al terminar, la mancha desaparece (lo que hace la HoldInteraction al acabar).
 	jugador.global_position = mancha.global_position + Vector3.UP * 0.1
-	await _esperar_fisica(0.3)
+	await esperar_fisica(0.3)
+	var limpiadas := contar_senal(mancha.limpiada)
 	mancha.interact(null)
+	comprobar(limpiadas[0] == 1, "limpiar emite la señal limpiada")
 	await process_frame
 	comprobar(not is_instance_valid(mancha), "al limpiarla desaparece")
 	comprobar(is_equal_approx(jugador.LERP_SPEED, agarre), "al limpiarla bajo los pies, el jugador deja de resbalar")
@@ -94,12 +98,9 @@ func _ejecutar() -> void:
 
 	# La comida sucia se tira a la basura.
 	var basura := current_scene.get_node("Basura") as Node3D
+	var tiradas := contar_senal(basura.comida_tirada)
 	h.global_position = basura.global_position + Vector3(0, 1.1, 0)
 	h.linear_velocity = Vector3.ZERO
-	await _esperar_fisica(1.0)
+	await esperar_fisica(1.0)
 	comprobar(not is_instance_valid(h), "la comida sucia tirada a la basura desaparece")
-
-
-func _esperar_fisica(segundos: float) -> void:
-	for i in int(segundos * Engine.physics_ticks_per_second):
-		await physics_frame
+	comprobar(tiradas[0] == 1, "tirarla emite la señal comida_tirada")

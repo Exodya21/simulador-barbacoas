@@ -6,6 +6,8 @@ extends UtensilioMano
 ## comida sala la cara que mira hacia arriba. Para la otra cara hay que darle
 ## la vuelta (con las pinzas: clic derecho) y volver a salar.
 
+## Evento de juego, para el sonido y la puntuación (aún nadie lo escucha):
+## al salar una cara.
 signal salada(cuerpo: RigidBody3D)
 
 const CAPAS := Capas.MIRA | Capas.BANDEJA_MANO

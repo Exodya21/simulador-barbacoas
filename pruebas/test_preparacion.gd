@@ -49,24 +49,28 @@ func _patio() -> void:
 
 	# Cortar un filete del lomo.
 	var lomo: Node3D = get_first_node_in_group("lomo_alto")
-	var cuchillo := _utensilio(&"cuchillo")
-	var salero := _utensilio(&"salero")
+	var cuchillo := utensilio(&"cuchillo")
+	var salero := utensilio(&"salero")
 	comprobar(lomo != null and cuchillo != null and salero != null, "en el patio están el lomo, el cuchillo y el salero")
 	var antes: int = lomo.filetes
+	var cortes := contar_senal(lomo.cortado)
 	comprobar(cuchillo.cortar_un_poco(lomo, 0.3) == null, "hay que mantener el clic un rato para cortar")
 	var filete: RigidBody3D = cuchillo.cortar_un_poco(lomo, 1.0)
 	comprobar(filete != null and lomo.filetes == antes - 1, "el cuchillo corta un filete y el lomo mengua (%d)" % lomo.filetes)
-	await _frames_fisica(30)
+	await frames_fisica(30)
 	var coccion: Node = filete.get_node("Coccion")
 	comprobar(coccion.tipo.lleva_sal, "el filete hay que salarlo")
 	comprobar(coccion.texto_sal() == tr("SAL_ninguna"), "recién cortado no tiene sal")
 
 	# Salar las dos caras, dándole la vuelta.
+	comprobar(cortes[0] == 1, "cortar un filete emite la señal cortado")
+	var saladas := contar_senal(salero.salada)
 	comprobar(salero.salar(filete), "el salero sala la cara de arriba")
 	comprobar(not salero.salar(filete), "la misma cara no se sala dos veces")
 	comprobar(not coccion.salada_entera() and coccion.texto_sal() == tr("SAL_una_cara"), "falta la otra cara")
 	filete.global_basis = Basis(Vector3.RIGHT, PI) * filete.global_basis
 	comprobar(salero.salar(filete) and coccion.salada_entera(), "dándole la vuelta se sala la otra cara")
+	comprobar(saladas[0] == 2, "cada cara salada emite la señal salada (%d)" % saladas[0])
 	var malla := filete.get_node("Malla") as MeshInstance3D
 	comprobar(malla.get_instance_shader_parameter("sal_abajo") == 1.0, "la sal se ve en el shader")
 	comprobar(not salero.salar(null), "sin apuntar a comida no sala nada")
@@ -80,10 +84,13 @@ func _patio() -> void:
 	comprobar(manos.izquierda.transform.origin.distance_to(bandeja.transform_mano().origin) < 0.01, "la mano izquierda la sujeta")
 
 	# Las pinzas ponen el filete en la bandeja apuntándole.
-	var pinzas: Node3D = _utensilio(&"pinzas")
+	var pinzas: Node3D = utensilio(&"pinzas")
 	cinturon.sacar(&"pinzas")
+	var cogidas := contar_senal(pinzas.cogido)
+	var soltadas := contar_senal(pinzas.soltado)
 	pinzas.coger(filete)
 	pinzas.soltar(bandeja.to_global(Vector3(0.05, 0.04, 0.03)))
+	comprobar(cogidas[0] == 1 and soltadas[0] == 1, "las pinzas emiten cogido y soltado")
 	comprobar(filete.get_parent().get_parent() == bandeja and filete.freeze, "soltándolo encima, el filete se queda en la bandeja")
 	var jugador := get_first_node_in_group("Player") as CollisionObject3D
 	comprobar(filete.collision_layer & jugador.collision_mask == 0, "en la bandeja, la comida no choca con el jugador (capa %d, máscara %d)" % [filete.collision_layer, jugador.collision_mask])
@@ -103,7 +110,7 @@ func _patio() -> void:
 	rejilla.encender_dos_zonas()
 	pinzas.soltar(rejilla.to_global(Vector3(-0.5, 0.04, 0)))
 	comprobar(not filete.freeze and filete.get_parent() == current_scene, "en la parrilla queda suelto")
-	await _frames_fisica(60)
+	await frames_fisica(60)
 	comprobar(coccion.cara_apoyada >= 0, "y se apoya en la rejilla para cocinarse")
 	Input.action_release("action_primary")
 
@@ -124,15 +131,3 @@ func _nadie_choca_con(capa: int) -> bool:
 			printerr("  choca: %s" % nodo.get_path())
 			return false
 	return true
-
-
-func _utensilio(id: StringName) -> Node3D:
-	for u in get_nodes_in_group("utensilio_mano"):
-		if u.id == id:
-			return u
-	return null
-
-
-func _frames_fisica(n: int) -> void:
-	for i in n:
-		await physics_frame

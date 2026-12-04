@@ -20,6 +20,8 @@ extends UtensilioMano
 ## No hacen nada si no pueden usarse (UtensilioMano.puede_usarse: inventario
 ## abierto o algo cogido con E, porque Cogito usa el clic para lanzarlo). Al guardarlas sueltan lo que llevaran.
 
+## Evento de juego, para el sonido y la puntuación (aún nadie lo escucha):
+## al coger y al soltar una pieza.
 signal cogido(cuerpo: RigidBody3D)
 signal soltado(cuerpo: RigidBody3D)
 ## Al acabar la animación de dar la vuelta (la comida ya está suelta).

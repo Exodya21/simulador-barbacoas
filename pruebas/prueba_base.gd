@@ -42,3 +42,38 @@ func _partida_de_prueba() -> void:
 	if herencia:
 		herencia.ruta_guardado = RUTA_PARTIDA_PRUEBA
 		herencia.reiniciar()
+
+
+# --- Ayudantes comunes de las pruebas ---
+
+## Espera `segundos` de física (pasos de física, no tiempo real).
+func esperar_fisica(segundos: float) -> void:
+	for i in int(segundos * Engine.physics_ticks_per_second):
+		await physics_frame
+
+
+## Espera `n` pasos de física.
+func frames_fisica(n: int) -> void:
+	for i in n:
+		await physics_frame
+
+
+## El utensilio de mano (UtensilioMano) con ese id, o null.
+func utensilio(id: StringName) -> Node3D:
+	for u in get_nodes_in_group("utensilio_mano"):
+		if u.id == id:
+			return u
+	return null
+
+
+## Cuenta las veces que se emite `senal`: devuelve un array cuyo elemento 0
+## va subiendo. Ej.: `var cortes := contar_senal(lomo.cortado)` … `cortes[0]`.
+func contar_senal(senal: Signal) -> Array[int]:
+	var cuenta: Array[int] = [0]
+	var argumentos := 0
+	for info in senal.get_object().get_signal_list():
+		if info.name == senal.get_name():
+			argumentos = info.args.size()
+	senal.connect((func() -> void: cuenta[0] += 1).unbind(argumentos))
+	return cuenta
+

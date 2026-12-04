@@ -10,9 +10,6 @@ extends UtensilioMano
 ##   El carbón crudo echado sobre brasas las enfría un poco (RejillaCalor).
 ## Las brasas de la pala se van apagando poco a poco.
 
-signal cargada(carbon: float, fuego: float)
-signal vaciada(rejilla: RejillaCalor, carbon: float)
-
 const CAPAS := Capas.MIRA
 
 ## Carbón que cabe en la pala, en celdas llenas de la rejilla.
@@ -78,7 +75,6 @@ func usar(punto: Vector3, objeto: Object = null) -> void:
 		carga = maxf(0.0, carga - cabido)
 		if carga < 0.02:
 			carga = 0.0
-		vaciada.emit(rejilla, cabido)
 		_pintar()
 	else:
 		avisar("PALA_lleva_parrilla")
@@ -87,7 +83,6 @@ func usar(punto: Vector3, objeto: Object = null) -> void:
 func _cargar(cantidad: float, fuego: float) -> void:
 	carga = cantidad
 	fuego_carga = fuego
-	cargada.emit(carga, fuego_carga)
 	_pintar()
 
 

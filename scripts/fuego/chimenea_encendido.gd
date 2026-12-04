@@ -12,7 +12,8 @@ extends UtensilioMano
 ## 4. **Lista** → apuntando a la parrilla, vuelca las brasas donde apuntas y
 ##    vuelve a quedar vacía.
 
-signal estado_cambiado(estado: Estado)
+## Evento de juego, para el sonido y la puntuación (aún nadie lo escucha):
+## al volcar las brasas en la parrilla.
 signal volcada(rejilla: RejillaCalor, carbon: float)
 
 enum Estado { VACIA, LLENA, PRENDIENDO, LISTA }
@@ -144,7 +145,6 @@ func saco_cercano() -> Node3D:
 func _poner_estado(nuevo: Estado) -> void:
 	estado = nuevo
 	_pintar()
-	estado_cambiado.emit(estado)
 
 
 func _pintar() -> void:

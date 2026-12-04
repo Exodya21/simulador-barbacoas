@@ -17,6 +17,8 @@ const POR_PUNTO := {
 	"muy hecho": 0.5,
 }
 
+## Evento de juego, para el sonido y la puntuación (aún nadie lo escucha):
+## al vender una pieza (con su precio).
 signal vendida(comida: RigidBody3D, precio: int)
 
 var _esperando := {}

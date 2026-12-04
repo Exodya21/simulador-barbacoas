@@ -141,7 +141,7 @@ func _patio_chimenea_y_abanico() -> void:
 	comprobar(chimenea.estado == 1, "sin magiclick la chimenea llena no se enciende")
 
 	# Magiclick: soltar la chimenea, coger el magiclick y prenderla.
-	var magiclick: Node3D = _utensilio(&"magiclick")
+	var magiclick: Node3D = utensilio(&"magiclick")
 	await process_frame
 	comprobar(not magiclick.suelto and cinturon.inventario.has(&"magiclick"), "el magiclick empieza en el inventario")
 	chimenea.soltar_al_suelo()
@@ -150,20 +150,24 @@ func _patio_chimenea_y_abanico() -> void:
 	comprobar(cinturon.en_mano() == &"magiclick", "el magiclick se arrastra del inventario al hueco libre y queda en la mano")
 	comprobar(cinturon.hueco_de(&"magiclick") == 3, "en el hueco 4")
 	comprobar(not magiclick.prender(null), "sin apuntar a la chimenea no prende nada")
+	var prendidas := contar_senal(magiclick.prendida)
 	comprobar(magiclick.prender(chimenea) and chimenea.estado == 2, "el magiclick prende la chimenea llena")
+	comprobar(prendidas[0] == 1, "prender emite la señal prendida")
 	cinturon.sacar(&"magiclick")
 	magiclick.soltar_al_suelo()
-	await _esperar_fisica(1.0)
+	await esperar_fisica(1.0)
 	comprobar(chimenea.estado == 3, "en el suelo sigue prendiendo y se pone al rojo")
 	comprobar(chimenea.recoger() and cinturon.en_mano() == &"chimenea", "con F se recoge la chimenea a la mano")
 
 	chimenea.usar(Vector3(0, 0.3, 4))
 	comprobar(chimenea.estado == 3 and rejilla.carbon_total() == 0.0, "apuntando fuera de la parrilla no vuelca")
 	var punto: Vector3 = rejilla.to_global(Vector3(-0.4, 0, 0))
+	var volcadas := contar_senal(chimenea.volcada)
 	chimenea.usar(punto)
 	comprobar(chimenea.estado == 0, "apuntando a la parrilla vuelca y queda vacía")
+	comprobar(volcadas[0] == 1, "volcar emite la señal volcada")
 	comprobar(rejilla.carbon_total() > 5.0, "las brasas caen en la rejilla (%.1f)" % rejilla.carbon_total())
-	await _esperar_fisica(12.0)
+	await esperar_fisica(12.0)
 	var t: float = rejilla.temperatura_en(punto)
 	comprobar(t > 150.0, "la rejilla se calienta donde se volcó (%.0f °C)" % t)
 	comprobar(rejilla.temperatura_en(rejilla.to_global(Vector3(0.75, 0, 0.35))) < 60.0, "la otra punta sigue fría: zona indirecta")
@@ -181,7 +185,7 @@ func _patio_chimenea_y_abanico() -> void:
 	comprobar(fuego > 0.9, "abanicar apuntando a la parrilla aviva las brasas (%.2f)" % fuego)
 
 	# Pala: coge brasas de un sitio y las echa en otro; en el saco coge carbón crudo.
-	var pala: Node3D = _utensilio(&"pala")
+	var pala: Node3D = utensilio(&"pala")
 	var otro: Vector3 = rejilla.to_global(Vector3(0.6, 0, 0.2))
 	var celda_otro: Vector2i = rejilla.celda_en(otro)
 	var i_otro := celda_otro.y * 8 + celda_otro.x
@@ -194,15 +198,3 @@ func _patio_chimenea_y_abanico() -> void:
 	comprobar(pala.carga > 1.0 and pala.fuego_carga == 0.0, "en el saco coge carbón crudo")
 	pala.usar(Vector3(0, 0.3, 4))
 	comprobar(pala.carga > 1.0, "fuera de la parrilla no lo tira")
-
-
-func _utensilio(id: StringName) -> Node3D:
-	for u in get_nodes_in_group("utensilio_mano"):
-		if u.id == id:
-			return u
-	return null
-
-
-func _esperar_fisica(segundos: float) -> void:
-	for i in int(segundos * Engine.physics_ticks_per_second):
-		await physics_frame

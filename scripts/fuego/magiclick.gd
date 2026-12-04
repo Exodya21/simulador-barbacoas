@@ -7,6 +7,8 @@ extends UtensilioMano
 ## hacer clic apuntando a la chimenea llena (suelta en el suelo o la mesa), la
 ## prende.
 
+## Evento de juego, para el sonido y la puntuación (aún nadie lo escucha):
+## al prender la chimenea.
 signal prendida(chimenea: ChimeneaEncendido)
 
 const CAPAS := Capas.MIRA

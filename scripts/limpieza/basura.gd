@@ -2,6 +2,8 @@ extends StaticBody3D
 ## Cubo de basura: la comida que entra por arriba desaparece.
 ## Así se elimina la comida sucia (la que ha caído al suelo).
 
+## Evento de juego, para el sonido y la puntuación (aún nadie lo escucha):
+## al tirar comida a la basura.
 signal comida_tirada(cuerpo: RigidBody3D, estaba_sucia: bool)
 
 @onready var _boca: Area3D = $Boca

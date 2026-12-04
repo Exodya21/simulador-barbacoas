@@ -5,6 +5,8 @@ extends CogitoObject
 ## derecho, tumbado sobre la tabla, y el lomo se acorta.
 ## Va en el StaticBody3D «Lomo» de escenas/preparacion/tabla_lomo.tscn.
 
+## Evento de juego, para el sonido y la puntuación (aún nadie lo escucha):
+## al cortar un filete.
 signal cortado(filete: RigidBody3D)
 
 const GRUPO := "lomo_alto"
