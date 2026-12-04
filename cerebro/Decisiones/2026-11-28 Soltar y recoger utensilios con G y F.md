@@ -18,7 +18,7 @@ Técnico: el utensilio suelto es un `RigidBody3D` con el script nuevo `scripts/u
 
 **Arreglo (30-11-2026):** F no recogía los utensilios soltados: la `BasicInteraction` creada por código en `UtensilioMano._dejar_en_mundo()` no tenía `owner` y Cogito no la encontraba. Arreglado con `interaccion.owner = cuerpo` (commit `dc9d38f` en `dev`, subido a `origin/dev`). Ahora F lleva el utensilio al hueco elegido, al primero libre o, con el cinturón lleno, al inventario → [[2026-11-30]] · [[Arquitectura]]
 
-**Ajuste (04-12-2026):** el utensilio tirado ya es una escena, `escenas/utensilios/utensilio_suelto.tscn`, con su `BasicInteraction` «Recoger» dentro (su dueño es el objeto sin poner `owner` a mano), en lugar de un `set_script` sobre `RigidBody3D.new()`. En `dev`, sin commit todavía → [[2026-12-04 Clases grandes partidas por responsabilidad]]
+**Ajuste (04-12-2026):** el utensilio tirado ya es una escena, `escenas/utensilios/utensilio_suelto.tscn`, con su `BasicInteraction` «Recoger» dentro (su dueño es el objeto sin poner `owner` a mano), en lugar de un `set_script` sobre `RigidBody3D.new()`. En `dev`, commit `82df5fd` (subido a `origin/dev`) → [[2026-12-04 Clases grandes partidas por responsabilidad]]
 
 **Motivo:** lo pidió el usuario en el segundo playtest del encendido: poder soltar las cosas del cinturón y colocarlas como quiera.
 

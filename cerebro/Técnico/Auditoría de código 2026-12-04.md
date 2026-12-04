@@ -27,7 +27,7 @@ Se revisó el código nuestro de `dev` en el commit `dc9d38f` (unas 7.700 línea
    - `rejilla_calor.gd` (510): separar la simulación de lo que pinta.
    - `utensilio_mano.gd` (256): el estado «suelto» debería ser una escena `.tscn` y no un `set_script` sobre `RigidBody3D.new()`.
    - `pinzas.gd` (320).
-   - → **Hecho** (04-12-2026, en `dev`, sin commit todavía): `estancia.gd` 126 líneas (con `PlanoEstancia`, `EstanciaPiezas` y un archivo por zona en `scripts/estancia/zonas/`), `rejilla_calor.gd` 363 (lo que se ve va a `RejillaDibujo`), `utensilio_mano.gd` 194 (escena `utensilio_suelto.tscn`) y `pinzas.gd` 264 (`VueltaEnElAire` y `BarraMinijuego.mostrar_resultado_de()`) → [[2026-12-04 Clases grandes partidas por responsabilidad]]
+   - → **Hecho** (04-12-2026, commit `82df5fd` subido a `origin/dev`): `estancia.gd` 126 líneas (con `PlanoEstancia`, `EstanciaPiezas` y un archivo por zona en `scripts/estancia/zonas/`), `rejilla_calor.gd` 363 (lo que se ve va a `RejillaDibujo`), `utensilio_mano.gd` 194 (escena `utensilio_suelto.tscn`) y `pinzas.gd` 264 (`VueltaEnElAire` y `BarraMinijuego.mostrar_resultado_de()`) → [[2026-12-04 Clases grandes partidas por responsabilidad]]
 4. Los números de capa están repetidos en 7 archivos: hay que crear una clase de constantes `Capas`. → **Hecho** (04-12-2026, commit `a966417` subido a `origin/dev`): clase `Capas` → [[2026-12-04 Capas y avisos al jugador en clases comunes]]
 5. Los avisos al jugador (`Player → player_interaction_component → send_hint`) están copiados en 9 sitios, con 27 accesos con `get`/`has_method`/`set`: hace falta una función común (un autoload `Avisos`). → **Hecho** (04-12-2026, commit `a966417` subido a `origin/dev`): en vez del autoload, clases estáticas `Jugador` y `AvisoFlotante` → [[2026-12-04 Capas y avisos al jugador en clases comunes]]
 6. Los autoloads se buscan por texto con `get_node_or_null("/root/…")` 13 veces para `Cinturon` y más para `Herencia` y `Depuracion`: mejor un acceso tipado.
@@ -40,13 +40,13 @@ Se revisó el código nuestro de `dev` en el commit `dc9d38f` (unas 7.700 línea
 9. Ayudantes repetidos en las pruebas (`_esperar_fisica` en 6 archivos, `_utensilio`, `_frames_fisica`): pasarlos a `PruebaBase`.
 10. `test_pinzas` falla de vez en cuando (1 de cada 8): fijar la semilla o comprobar «fuera de la parrilla».
 11. Las pruebas dependen de posiciones del patio.
-12. `rayo_mira` está duplicado entre `utensilio_mano.gd` y `pinzas.gd`. → **Hecho** (04-12-2026, en `dev`, sin commit todavía): las pinzas usan el `rayo_mira` de `UtensilioMano` → [[2026-12-04 Clases grandes partidas por responsabilidad]]
+12. `rayo_mira` está duplicado entre `utensilio_mano.gd` y `pinzas.gd`. → **Hecho** (04-12-2026, commit `82df5fd` subido a `origin/dev`): las pinzas usan el `rayo_mira` de `UtensilioMano` → [[2026-12-04 Clases grandes partidas por responsabilidad]]
 13. Paleta poco usada.
 
 ## Orden recomendado
 1. Primero 1 y 2 (hechos el 04-12-2026, commit `9dfa29c` subido a `origin/dev`).
 2. Después 4 y 5, que son baratos (hechos el 04-12-2026, commit `a966417` subido a `origin/dev`).
-3. Lo demás poco a poco, y partir `estancia.gd` antes de añadir más zonas (3 y 12 hechos el 04-12-2026, en `dev`, sin commit todavía).
+3. Lo demás poco a poco, y partir `estancia.gd` antes de añadir más zonas (3 y 12 hechos el 04-12-2026, commit `82df5fd` subido a `origin/dev`).
 
 **Quedan pendientes:** 6, 7, 8, 9, 10, 11 y 13.
 

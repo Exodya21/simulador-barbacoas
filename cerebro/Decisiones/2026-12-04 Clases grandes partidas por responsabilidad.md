@@ -26,8 +26,11 @@ area: Técnico
 - Herramienta nueva `herramientas/huella_estancia.gd`: calcula una huella de la estancia construida (cada nodo, posición, malla, color, forma de colisión, luz y texto), en ruinas y reformada. En ruinas sale idéntica con el código de antes (`a966417`) y con el nuevo. Reformada alterna entre dos valores de una ejecución a otra por algo que cambia con el tiempo, pero igual en las dos versiones: las dos dan siempre los mismos valores.
 - Capturas antes y después: la parrilla sale idéntica píxel a píxel (0,000 %); en la estancia las diferencias son iguales al ruido entre dos capturas del mismo código (pasto con viento, humo y fuego).
 
-**Alternativas descartadas:** (pendiente de confirmar)
+**Alternativas descartadas:**
+- Dejarlas como estaban: cuanto más crecieran, más difícil sería tocarlas.
+- Pasar la estancia a escenas `.tscn` hechas en el editor: es mucho más trabajo y se pierde lo de construir el escenario desde código, decidido el 27-11 ([[2026-11-27 Escenario construido desde código con primitivas]]).
+- Reescribir las zonas a mano: más riesgo de cambiar algo sin querer. Por eso se movió el código tal cual con un script y se comprobó con la huella.
 
-Hecho en `dev`, **sin commit todavía**.
+Hecho en `dev`, commit `82df5fd` («Auditoría: partir las clases grandes (punto 3) y quitar el rayo duplicado»), subido a `origin/dev` a petición del usuario.
 
 Relacionado: [[Auditoría de código 2026-12-04]] · [[Arquitectura]] · [[2026-11-27 Escenario construido desde código con primitivas]] · [[2026-11-28 Soltar y recoger utensilios con G y F]] · [[2026-12-04]]
