@@ -5,10 +5,10 @@ extends PanelContainer
 ## (Cinturon.intercambiar).
 
 const TAM := Vector2(110, 62)
-const COLOR_FONDO := Color(0.17, 0.165, 0.18, 0.9)    # Paleta: Carbón
-const COLOR_BORDE := Color(0.604, 0.580, 0.549, 0.9)  # Paleta: Ceniza
-const COLOR_MANO := Color(0.910, 0.467, 0.180, 1.0)   # Paleta: Brasa
-const COLOR_ENCIMA := Color(0.961, 0.753, 0.290, 1.0) # Paleta: Llama
+const COLOR_FONDO := Color(Paleta.CARBON, 0.9)
+const COLOR_BORDE := Color(Paleta.CENIZA, 0.9)
+const COLOR_MANO := Paleta.BRASA
+const COLOR_ENCIMA := Paleta.LLAMA
 
 var zona: StringName
 var indice := 0

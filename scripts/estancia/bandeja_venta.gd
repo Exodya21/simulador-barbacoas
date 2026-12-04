@@ -33,18 +33,18 @@ func _ready() -> void:
 
 
 func _construir() -> void:
-	Geo.caja(self, Vector3(0.7, 0.03, 0.5), Vector3(0, 0.015, 0), Color("8a5a3b"), Vector3.ZERO, false)
+	Geo.caja(self, Vector3(0.7, 0.03, 0.5), Vector3(0, 0.015, 0), Paleta.MADERA, Vector3.ZERO, false)
 	for lado in [-1.0, 1.0]:
-		Geo.caja(self, Vector3(0.7, 0.05, 0.03), Vector3(0, 0.04, lado * 0.25), Color("5e3b25"), Vector3.ZERO, false)
-		Geo.caja(self, Vector3(0.03, 0.05, 0.5), Vector3(lado * 0.35, 0.04, 0), Color("5e3b25"), Vector3.ZERO, false)
+		Geo.caja(self, Vector3(0.7, 0.05, 0.03), Vector3(0, 0.04, lado * 0.25), EstanciaPiezas.C_MADERA_OSCURA, Vector3.ZERO, false)
+		Geo.caja(self, Vector3(0.03, 0.05, 0.5), Vector3(lado * 0.35, 0.04, 0), EstanciaPiezas.C_MADERA_OSCURA, Vector3.ZERO, false)
 	# Pizarrita con "Venta".
-	var pizarra := Geo.caja(self, Vector3(0.45, 0.3, 0.03), Vector3(0.6, 0.2, -0.15), Color("2b2a2e"), Vector3(0, -20, 0), false)
+	var pizarra := Geo.caja(self, Vector3(0.45, 0.3, 0.03), Vector3(0.6, 0.2, -0.15), Paleta.CARBON, Vector3(0, -20, 0), false)
 	var l := Label3D.new()
 	l.text = tr("VENTA_pizarra")
 	l.font_size = 40
 	l.pixel_size = 0.002
 	l.outline_size = 0
-	l.modulate = Color("f3e6cf")
+	l.modulate = Paleta.MANTEL
 	l.double_sided = false
 	l.position = Vector3(0, 0, 0.02)
 	pizarra.add_child(l)

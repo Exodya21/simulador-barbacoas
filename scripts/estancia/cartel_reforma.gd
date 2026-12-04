@@ -6,7 +6,7 @@ extends CogitoObject
 ## del suelo), porque Cogito corta el "mantener" si el origen queda lejos.
 
 const C_TABLA := Color("e9d8a6")
-const C_TEXTO := Color("2b2a2e")
+const C_TEXTO := Paleta.CARBON
 const C_AVISO := Color("b3472f")
 
 ## Reforma que paga (datos/estancia/<id>.tres). Se pone antes de añadirlo.
@@ -34,11 +34,11 @@ func _herencia() -> EstadoHerencia:
 
 func _construir() -> void:
 	for x in [-0.55, 0.55]:
-		Geo.caja(self, Vector3(0.09, 1.7, 0.09), Vector3(x, -0.4, -0.05), Color("6e6152"), Vector3.ZERO, false)
+		Geo.caja(self, Vector3(0.09, 1.7, 0.09), Vector3(x, -0.4, -0.05), EstanciaPiezas.C_MADERA_VIEJA, Vector3.ZERO, false)
 	Geo.caja(self, Vector3(1.35, 0.95, 0.05), Vector3(0, 0, 0), C_TABLA, Vector3.ZERO, false)
 	# Franjas de obra arriba del cartel.
 	for i in 5:
-		var franja := Geo.caja(self, Vector3(0.2, 0.12, 0.052), Vector3(-0.54 + i * 0.27, 0.41, 0), Color("e8772e") if i % 2 == 0 else Color("2b2a2e"), Vector3.ZERO, false)
+		var franja := Geo.caja(self, Vector3(0.2, 0.12, 0.052), Vector3(-0.54 + i * 0.27, 0.41, 0), Paleta.BRASA if i % 2 == 0 else Paleta.CARBON, Vector3.ZERO, false)
 		franja.rotation_degrees.z = 25
 	_texto = _etiqueta(Vector3(0, 0.03, 0.03), 30, C_TEXTO)
 	_aviso = _etiqueta(Vector3(0, 0.75, 0.03), 34, C_AVISO)

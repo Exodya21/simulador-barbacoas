@@ -39,7 +39,7 @@ static func construir(pz: EstanciaPiezas, p: Node3D) -> void:
 		var dist := rng.randf_range(170.0, 190.0)
 		Geo.bola(p, rng.randf_range(35.0, 60.0), Vector3(cos(ang) * dist, -8.0, sin(ang) * dist), EstanciaPiezas.C_CERRO.lerp(EstanciaPiezas.C_HOJA_OSCURA, rng.randf() * 0.5), Vector3(1.8, 0.35, 1.2), 0.08, 700 + i, 10)
 	# Pasto de fuera del cerco (dentro lo pone el desbroce).
-	Geo.pasto(p, Rect2(-70, -55, 140, 125), 1.6, 0.35, Color("5d8c3c"), Color("8a9a4a"), [Rect2(-3, PlanoEstancia.TRANQUERA_Z, 6, 40)], 11, Rect2(-PlanoEstancia.MITAD.x, -PlanoEstancia.MITAD.y, PlanoEstancia.MITAD.x * 2, PlanoEstancia.MITAD.y * 2))
+	Geo.pasto(p, Rect2(-70, -55, 140, 125), 1.6, 0.35, EstanciaPiezas.C_PASTO_CAMPO, EstanciaPiezas.C_PASTO_CAMPO_PUNTA, [Rect2(-3, PlanoEstancia.TRANQUERA_Z, 6, 40)], 11, Rect2(-PlanoEstancia.MITAD.x, -PlanoEstancia.MITAD.y, PlanoEstancia.MITAD.x * 2, PlanoEstancia.MITAD.y * 2))
 	_ombu(pz, p)
 
 
@@ -77,16 +77,16 @@ static func _cerco(pz: EstanciaPiezas, p: Node3D) -> void:
 ## Ombú: el árbol del abuelo. Siempre en pie, con raíces enormes.
 static func _ombu(pz: EstanciaPiezas, p: Node3D) -> void:
 	var o := PlanoEstancia.OMBU
-	Geo.cilindro(p, 1.5, 0.9, 3.4, o + Vector3(0, 1.7, 0), Color("6b4a2e"), 9)
+	Geo.cilindro(p, 1.5, 0.9, 3.4, o + Vector3(0, 1.7, 0), EstanciaPiezas.C_CORTEZA_OMBU, 9)
 	for i in 6:
 		var ang := TAU * i / 6.0 + 0.4
 		var dir := Vector3(cos(ang), 0, sin(ang))
-		var raiz := Geo.caja(p, Vector3(0.5, 0.45, 2.6), o + dir * 1.9 + Vector3(0, 0.12, 0), Color("6b4a2e"), Vector3(0, rad_to_deg(-ang) + 90.0, 0), false)
+		var raiz := Geo.caja(p, Vector3(0.5, 0.45, 2.6), o + dir * 1.9 + Vector3(0, 0.12, 0), EstanciaPiezas.C_CORTEZA_OMBU, Vector3(0, rad_to_deg(-ang) + 90.0, 0), false)
 		raiz.rotate_object_local(Vector3.RIGHT, deg_to_rad(-9))
 	for i in 4:
 		var ang := TAU * i / 4.0
 		var dir := Vector3(cos(ang), 0, sin(ang))
-		Geo.barra(p, o + Vector3(0, 3.0, 0), o + dir * 3.2 + Vector3(0, 5.2, 0), 0.45, Color("6b4a2e"))
+		Geo.barra(p, o + Vector3(0, 3.0, 0), o + dir * 3.2 + Vector3(0, 5.2, 0), 0.45, EstanciaPiezas.C_CORTEZA_OMBU)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 42
 	for i in 8:

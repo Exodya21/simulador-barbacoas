@@ -4,12 +4,12 @@ extends Control
 ## zona PERFECTA y la línea que sube y baja, y enseña el resultado un momento.
 ## Solo pinta: la lógica está en MinijuegoVuelta y la maneja Pinzas.
 
-const COLOR_FONDO := Color(0.17, 0.16, 0.18, 0.85)      # Paleta.CARBON
-const COLOR_BIEN := Color(0.96, 0.75, 0.29, 0.9)        # Paleta.LLAMA
-const COLOR_PERFECTO := Color(0.44, 0.64, 0.29, 1.0)    # Paleta.CESPED
+const COLOR_FONDO := Color(Paleta.CARBON, 0.85)
+const COLOR_BIEN := Color(Paleta.LLAMA, 0.9)
+const COLOR_PERFECTO := Paleta.CESPED
 const COLOR_LINEA := Color(1, 1, 1, 1)
 const COLOR_MAL := Color(1.0, 0.35, 0.3)
-const COLOR_BORDE := Color(0.95, 0.9, 0.81, 1.0)        # Paleta.MANTEL
+const COLOR_BORDE := Paleta.MANTEL
 
 var minijuego: MinijuegoVuelta
 

@@ -23,7 +23,7 @@ static func construir(pz: EstanciaPiezas, z: Node3D, hecha: bool) -> void:
 		pz.caja(z, Vector3(16.6, 0.12, 3.4), Vector3(c.x, 2.98, frente + 1.6), EstanciaPiezas.C_TEJA, Vector3(8, 0, 0), false)
 		# Fachada: puerta, ventanas con reja y postigos verdes abiertos.
 		pz.caja(z, Vector3(1.3, 2.3, 0.08), Vector3(c.x, 1.15 + 0.35, frente + 0.03), Paleta.MADERA, Vector3.ZERO, false)
-		Geo.bola(z, 0.05, Vector3(c.x + 0.45, 1.45, frente + 0.1), Color("d4a93c"), Vector3.ONE, 0.0, 0, 5)
+		Geo.bola(z, 0.05, Vector3(c.x + 0.45, 1.45, frente + 0.1), EstanciaPiezas.C_LATON, Vector3.ONE, 0.0, 0, 5)
 		for x in [-4.6, 4.6]:
 			pz.ventana(z, Vector3(c.x + x, 1.75, frente), EstanciaPiezas.C_MADERA_OSCURA, true)
 			for lado in [-1.0, 1.0]:
@@ -33,13 +33,13 @@ static func construir(pz: EstanciaPiezas, z: Node3D, hecha: bool) -> void:
 		for i in range(puntos.size() - 1):
 			Geo.barra(z, puntos[i], puntos[i + 1], 0.09, EstanciaPiezas.C_HAMACA)
 		for i in range(2, puntos.size() - 2, 2):
-			Geo.barra(z, puntos[i], puntos[i] + Vector3(0, -0.3, 0), 0.02, Color("e67e22"))
+			Geo.barra(z, puntos[i], puntos[i] + Vector3(0, -0.3, 0), 0.02, EstanciaPiezas.C_FLECOS)
 		# Dos sillones con una mesita y un cactus.
 		for x in [2.6, 5.6]:
-			pz.caja(z, Vector3(0.9, 0.45, 0.8), Vector3(c.x + x, 0.38, frente + 1.3), Color("c8a06a"))
-			pz.caja(z, Vector3(0.9, 0.8, 0.12), Vector3(c.x + x, 0.75, frente + 0.95), Color("c8a06a"), Vector3(-8, 0, 0), false)
+			pz.caja(z, Vector3(0.9, 0.45, 0.8), Vector3(c.x + x, 0.38, frente + 1.3), EstanciaPiezas.C_MIMBRE)
+			pz.caja(z, Vector3(0.9, 0.8, 0.12), Vector3(c.x + x, 0.75, frente + 0.95), EstanciaPiezas.C_MIMBRE, Vector3(-8, 0, 0), false)
 		pz.caja(z, Vector3(0.6, 0.4, 0.5), Vector3(c.x + 4.1, 0.35, frente + 1.35), EstanciaPiezas.C_MADERA_OSCURA)
-		Geo.cilindro(z, 0.07, 0.07, 0.25, Vector3(c.x + 4.1, 0.68, frente + 1.35), Color("6a994e"), 6, Vector3.ZERO, false)
+		Geo.cilindro(z, 0.07, 0.07, 0.25, Vector3(c.x + 4.1, 0.68, frente + 1.35), EstanciaPiezas.C_CACTUS, 6, Vector3.ZERO, false)
 		# Santa Rita trepando por el último poste.
 		Geo.barra(z, Vector3(c.x + 7.75, 0.15, frente + 2.75), Vector3(c.x + 7.7, 2.85, frente + 2.7), 0.06, EstanciaPiezas.C_HOJA_OSCURA)
 		var rng := RandomNumberGenerator.new()

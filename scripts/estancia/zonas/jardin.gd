@@ -21,13 +21,13 @@ static func construir(pz: EstanciaPiezas, z: Node3D, hecha: bool) -> void:
 				for k in 3:
 					var pos := Vector3(x + rng.randf_range(-0.2, 0.2), 0.25, zz + rng.randf_range(-0.3, 0.3))
 					flores.append(Transform3D(Basis().scaled(Vector3(0.22, 0.32, 0.22)), pos))
-					colores.append(EstanciaPiezas.C_LAVANDA.lerp(Color("6e4f99"), rng.randf()))
+					colores.append(EstanciaPiezas.C_LAVANDA.lerp(EstanciaPiezas.C_LAVANDA_OSCURA, rng.randf()))
 			zz -= 1.4
 		# Canteros con flores delante de la galería.
 		for i in 28:
 			var pos := Vector3(-27.5 + i * 0.55, 0.18, -7.0 + rng.randf_range(-0.15, 0.15))
 			flores.append(Transform3D(Basis().scaled(Vector3(0.16, 0.2, 0.16)), pos))
-			colores.append([EstanciaPiezas.C_SANTA_RITA, Color("e9c46a"), Color("f4f1ea")][i % 3])
+			colores.append([EstanciaPiezas.C_SANTA_RITA, EstanciaPiezas.C_FLOR_AMARILLA, EstanciaPiezas.C_BLANCO_ROTO][i % 3])
 		var sm := SphereMesh.new()
 		sm.radius = 1.0
 		sm.height = 2.0
@@ -41,7 +41,7 @@ static func construir(pz: EstanciaPiezas, z: Node3D, hecha: bool) -> void:
 			pz.caja(z, Vector3(0.42, 0.06, 0.42), pos + Vector3(0, 3.39, 0), EstanciaPiezas.C_HIERRO, Vector3.ZERO, false)
 			pz.poner_luz(z, pos + Vector3(0, 3.0, 0), 1.3, 9.0)
 		# Limonero con limones.
-		pz.arbol(z, PlanoEstancia.LIMONERO, 4.2, 81, Color("4a8a32"))
+		pz.arbol(z, PlanoEstancia.LIMONERO, 4.2, 81, EstanciaPiezas.C_HOJA_LIMONERO)
 		for i in 14:
 			var ang := TAU * i / 14.0
 			Geo.bola(z, 0.09, PlanoEstancia.LIMONERO + Vector3(cos(ang) * 1.05, 2.9 + sin(i * 1.7) * 0.4, sin(ang) * 1.05), EstanciaPiezas.C_LIMON, Vector3.ONE, 0.0, 0, 5)

@@ -95,5 +95,5 @@ func _pintar() -> void:
 		(_carbon.get_child(i) as Node3D).visible = i < ceili(carga / capacidad * n)
 	var f := clampf((fuego_carga - 0.15) / 0.85, 0.0, 1.0)
 	_material_carbon.emission_enabled = true
-	_material_carbon.emission = Color(0.91, 0.467, 0.18).lerp(Color(0.96, 0.75, 0.29), f * 0.5)
+	_material_carbon.emission = Paleta.BRASA.lerp(Paleta.LLAMA, f * 0.5)
 	_material_carbon.emission_energy_multiplier = 2.2 * f * f

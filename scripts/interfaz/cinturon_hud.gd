@@ -6,9 +6,9 @@ extends CanvasLayer
 ## Crea también la pantalla del inventario (InventarioHud, con Tab).
 
 const TAM_HUECO := Vector2(110, 62)
-const COLOR_FONDO := Color(0.17, 0.165, 0.18, 0.72)   # Paleta: Carbón
-const COLOR_BORDE := Color(0.604, 0.580, 0.549, 0.9)  # Paleta: Ceniza
-const COLOR_MANO := Color(0.910, 0.467, 0.180, 1.0)   # Paleta: Brasa
+const COLOR_FONDO := Color(Paleta.CARBON, 0.72)
+const COLOR_BORDE := Color(Paleta.CENIZA, 0.9)
+const COLOR_MANO := Paleta.BRASA
 const NOMBRES := {
 	&"pinzas": "CINTURON_pinzas",
 	&"abanico": "CINTURON_abanico",

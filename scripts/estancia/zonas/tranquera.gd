@@ -20,10 +20,10 @@ static func construir(pz: EstanciaPiezas, z: Node3D, hecha: bool) -> void:
 		for i in 12:
 			Geo.barra(z, puntos[i], puntos[i + 1], 0.09, EstanciaPiezas.C_HIERRO)
 			Geo.barra(z, puntos[i] + Vector3(0, -0.25, 0) * sin(i / 12.0 * PI), puntos[i + 1] + Vector3(0, -0.25, 0) * sin((i + 1) / 12.0 * PI), 0.04, EstanciaPiezas.C_HIERRO)
-		pz.caja(z, Vector3(3.5, 0.72, 0.08), Vector3(0, 4.62, tz), Color("2a2a2a"), Vector3.ZERO, false)
+		pz.caja(z, Vector3(3.5, 0.72, 0.08), Vector3(0, 4.62, tz), EstanciaPiezas.C_CARTEL, Vector3.ZERO, false)
 		var texto := "El fogón de los sueños"
-		pz.letrero(z, texto, Vector3(0, 4.62, tz + 0.05), 0.0, 60, Color("f3e6cf"))
-		pz.letrero(z, texto, Vector3(0, 4.62, tz - 0.05), 180.0, 60, Color("f3e6cf"))
+		pz.letrero(z, texto, Vector3(0, 4.62, tz + 0.05), 0.0, 60, Paleta.MANTEL)
+		pz.letrero(z, texto, Vector3(0, 4.62, tz - 0.05), 180.0, 60, Paleta.MANTEL)
 	else:
 		# Una hoja tirada en el suelo y la otra colgando torcida; el arco roto
 		# y el cartel caído contra el poste, casi sin letras.
@@ -37,8 +37,8 @@ static func construir(pz: EstanciaPiezas, z: Node3D, hecha: bool) -> void:
 		cartel.position = Vector3(4.3, 0.75, tz + 0.5)
 		cartel.rotation_degrees = Vector3(0, -15, 78)
 		z.add_child(cartel)
-		pz.caja(cartel, Vector3(3.5, 0.72, 0.08), Vector3.ZERO, Color("3a3734"), Vector3.ZERO, false)
-		pz.letrero(cartel, "El fog n de l s  ueños", Vector3(0, 0, 0.05), 0.0, 60, Color("8a8378"))
+		pz.caja(cartel, Vector3(3.5, 0.72, 0.08), Vector3.ZERO, EstanciaPiezas.C_CARTEL_VIEJO, Vector3.ZERO, false)
+		pz.letrero(cartel, "El fog n de l s  ueños", Vector3(0, 0, 0.05), 0.0, 60, EstanciaPiezas.C_LETRAS_GASTADAS)
 		pz.escombro(z, Vector3(-3.6, 0, tz + 0.8), 0.4, 41, EstanciaPiezas.C_OXIDO)
 
 

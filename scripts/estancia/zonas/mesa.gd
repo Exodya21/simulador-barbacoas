@@ -22,10 +22,10 @@ static func construir(pz: EstanciaPiezas, z: Node3D, hecha: bool) -> void:
 		for i in 15:
 			var x := -6.0 + i * (12.0 / 14.0)
 			for lado in [-0.32, 0.32]:
-				Geo.cilindro(z, 0.14, 0.12, 0.025, m + Vector3(x, 0.825, lado), Color("f4f1ea"), 10, Vector3.ZERO, false)
-				Geo.cilindro(z, 0.035, 0.03, 0.1, m + Vector3(x + 0.22, 0.86, lado * 0.7), Color("dfe8ea"), 6, Vector3.ZERO, false)
+				Geo.cilindro(z, 0.14, 0.12, 0.025, m + Vector3(x, 0.825, lado), EstanciaPiezas.C_BLANCO_ROTO, 10, Vector3.ZERO, false)
+				Geo.cilindro(z, 0.035, 0.03, 0.1, m + Vector3(x + 0.22, 0.86, lado * 0.7), EstanciaPiezas.C_VIDRIO, 6, Vector3.ZERO, false)
 		for x in [-4.5, -1.0, 2.5, 5.5]:
-			Geo.cilindro(z, 0.045, 0.045, 0.3, m + Vector3(x, 0.96, 0), Color("2d4a2a"), 6, Vector3.ZERO, false)
+			Geo.cilindro(z, 0.045, 0.045, 0.3, m + Vector3(x, 0.96, 0), EstanciaPiezas.C_BOTELLA, 6, Vector3.ZERO, false)
 		# Pérgola con guirnaldas de luces.
 		var esquinas := [Vector3(-7.5, 0, -3.5), Vector3(7.5, 0, -3.5), Vector3(-7.5, 0, 3.5), Vector3(7.5, 0, 3.5)]
 		for e in esquinas:

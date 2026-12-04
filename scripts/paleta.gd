@@ -2,6 +2,11 @@ class_name Paleta
 extends RefCounted
 ## Paleta low-poly del juego (propuesta F0, pendiente de aprobar en el GDD).
 ## Colores planos: el estilo se apoya en la forma y la luz, no en texturas.
+##
+## Regla: ningún color se escribe suelto en el código («Color("…")» en medio
+## de una función). Se usa uno de aquí, o una constante con nombre (los del
+## escenario van en EstanciaPiezas). Para la interfaz con transparencia:
+## Color(Paleta.CARBON, 0.8). Lo vigila pruebas/test_ayudantes.gd.
 
 # Fuego y brasas
 const BRASA := Color("e8772e")

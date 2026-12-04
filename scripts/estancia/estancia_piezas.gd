@@ -42,7 +42,67 @@ const C_LIMON := Color("e8d23a")
 const C_SANTA_RITA := Color("d6336f")
 const C_HAMACA := Color("c0392b")
 const C_LUZ := Color("ffd27a")
+## Luz anaranjada de las llamas.
+const C_LUZ_FUEGO := Color("ff9a3c")
 const C_CERRO := Color("587f3c")
+
+# Colores de detalles de cada zona.
+## Soga del aljibe.
+const C_SOGA := Color("b9a27a")
+## Balde de madera del aljibe.
+const C_BALDE := Color("6f5a3a")
+## Barricas del bodegón.
+const C_BARRICA := Color("7a4e2d")
+## Picaporte de la casa.
+const C_LATON := Color("d4a93c")
+## Flecos de la hamaca.
+const C_FLECOS := Color("e67e22")
+## Sillones de mimbre de la galería.
+const C_MIMBRE := Color("c8a06a")
+## Cactus de la mesita.
+const C_CACTUS := Color("6a994e")
+## Pasto cortado (desbroce hecho): base…
+const C_PASTO_CORTADO := Color("5f9a3c")
+## …y punta de las briznas.
+const C_PASTO_CORTADO_PUNTA := Color("8fbf55")
+## Pasto seco y maleza (sin desbrozar): base…
+const C_MALEZA := Color("7d7f3e")
+## …y punta.
+const C_MALEZA_PUNTA := Color("b3a25c")
+## Yuyos: del verde oscuro…
+const C_YUYO := Color("3e4a22")
+## …al marrón seco.
+const C_YUYO_SECO := Color("5c4a2c")
+## Neumáticos tirados.
+const C_NEUMATICO := Color("222222")
+## Pasto de fuera del cerco: base…
+const C_PASTO_CAMPO := Color("5d8c3c")
+## …y punta.
+const C_PASTO_CAMPO_PUNTA := Color("8a9a4a")
+## Tronco y raíces del ombú.
+const C_CORTEZA_OMBU := Color("6b4a2e")
+## Lavanda en sombra.
+const C_LAVANDA_OSCURA := Color("6e4f99")
+## Flores amarillas del jardín.
+const C_FLOR_AMARILLA := Color("e9c46a")
+## Blanco roto: flores, platos y la tapa de la conservadora.
+const C_BLANCO_ROTO := Color("f4f1ea")
+## Hojas del limonero.
+const C_HOJA_LIMONERO := Color("4a8a32")
+## Vasos de la mesa.
+const C_VIDRIO := Color("dfe8ea")
+## Botellas de vino de la mesa.
+const C_BOTELLA := Color("2d4a2a")
+## Cordero en la cruz del asador.
+const C_CORDERO := Color("a0522d")
+## Cartel de la tranquera, reformado…
+const C_CARTEL := Color("2a2a2a")
+## …y caído.
+const C_CARTEL_VIEJO := Color("3a3734")
+## Letras casi borradas del cartel caído.
+const C_LETRAS_GASTADAS := Color("8a8378")
+## Conservadora azul.
+const C_CONSERVADORA := Color("2f6fa3")
 
 ## Luces de fuego que parpadean (las mueve Estancia._process).
 var luces_fuego: Array[OmniLight3D] = []
@@ -114,7 +174,7 @@ func poner_fuego(p: Node3D, pos: Vector3, tam := 1.0) -> void:
 		cm.rings = 1
 		var mi := Geo.malla(p, cm, pos + off + Vector3(0, alto * 0.5, 0), color, Vector3.ZERO, Geo.material(color, 0.6, 3.0))
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	poner_luz(p, pos + Vector3(0, 0.6, 0.3), 2.5 * tam, 7.0, Color("ff9a3c"), true, true)
+	poner_luz(p, pos + Vector3(0, 0.6, 0.3), 2.5 * tam, 7.0, C_LUZ_FUEGO, true, true)
 
 ## Humo que sube de una chimenea.
 func poner_humo(p: Node3D, pos: Vector3) -> void:

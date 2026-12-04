@@ -11,7 +11,7 @@ extends CanvasLayer
 
 const COLUMNAS := 4
 const COLOR_VELO := Color(0.0, 0.0, 0.0, 0.45)
-const COLOR_PANEL := Color(0.17, 0.165, 0.18, 0.92)  # Paleta: Carbón
+const COLOR_PANEL := Color(Paleta.CARBON, 0.92)
 const COLOR_TEXTO := Color(0.95, 0.93, 0.89)
 
 var abierto := false

@@ -12,6 +12,7 @@ func _ejecutar() -> void:
 	comprobar(Globales.herencia() is EstadoHerencia and Globales.depuracion() is EstadoDepuracion and Globales.equipo() is EstadoEquipo, "y la herencia, la depuración y el equipo")
 	comprobar(Globales.input_router() != null, "y el InputRouter de Cogito")
 	comprobar(Globales.depurando() == Globales.depuracion().activa, "depurando() dice si F3 está activa")
+	_sin_colores_sueltos()
 	comprobar(Jugador.interaccion(self) == null and not Jugador.lleva_algo(self), "sin jugador no falla")
 	Jugador.avisar(self, "BANDEJA_ayuda")
 
@@ -34,3 +35,29 @@ func _ejecutar() -> void:
 	AvisoFlotante.mostrar(etiqueta, "dos", 0.3)
 	await create_timer(0.2).timeout
 	comprobar(etiqueta.visible and etiqueta.text == "dos", "un aviso viejo no esconde uno nuevo")
+
+
+## Ningún color hex suelto en los scripts: o de Paleta, o una constante con
+## nombre (ver la regla en scripts/paleta.gd).
+func _sin_colores_sueltos() -> void:
+	var sueltos := PackedStringArray()
+	var patron := RegEx.create_from_string(r'Color\("#?[0-9a-fA-F]{6}"\)')
+	for ruta in _scripts("res://scripts"):
+		var n := 0
+		for linea in FileAccess.get_file_as_string(ruta).split("
+"):
+			n += 1
+			if not linea.begins_with("const ") and patron.search(linea):
+				sueltos.append("%s:%d" % [ruta.get_file(), n])
+	comprobar(sueltos.is_empty(), "no hay colores escritos sueltos en el código (%s)" % ", ".join(sueltos))
+
+
+func _scripts(carpeta: String) -> PackedStringArray:
+	var lista := PackedStringArray()
+	for archivo in DirAccess.get_files_at(carpeta):
+		if archivo.ends_with(".gd"):
+			lista.append(carpeta.path_join(archivo))
+	for sub in DirAccess.get_directories_at(carpeta):
+		lista.append_array(_scripts(carpeta.path_join(sub)))
+	return lista
+

@@ -7,7 +7,7 @@ extends CogitoObject
 
 @export var alimento: PackedScene
 @export var tipo: TipoAlimento
-@export var color_caja := Color("8a5a3b")
+@export var color_caja := Paleta.MADERA
 
 @onready var _comprar: Node = $Comprar
 

@@ -2,7 +2,7 @@ extends CanvasLayer
 ## HUD de la estancia: el dinero arriba a la derecha, los avisos (ventas,
 ## reformas) abajo y, la primera vez, la carta del abuelo.
 
-const C_PAPEL := Color("f3e6cf")
+const C_PAPEL := Paleta.MANTEL
 const C_TINTA := Color("3b2a1e")
 
 var _dinero: Label
@@ -33,7 +33,7 @@ func _ready() -> void:
 	_aviso.offset_bottom = -200
 	_aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_aviso.add_theme_font_size_override("font_size", 30)
-	_aviso.add_theme_color_override("font_color", Color("ffd27a"))
+	_aviso.add_theme_color_override("font_color", EstanciaPiezas.C_LUZ)
 	_aviso.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
 	_aviso.add_theme_constant_override("outline_size", 8)
 	_aviso.modulate.a = 0.0
@@ -67,7 +67,7 @@ func _mostrar_carta() -> void:
 	_carta = PanelContainer.new()
 	var estilo := StyleBoxFlat.new()
 	estilo.bg_color = C_PAPEL
-	estilo.border_color = Color("8a5a3b")
+	estilo.border_color = Paleta.MADERA
 	estilo.set_border_width_all(4)
 	estilo.set_corner_radius_all(6)
 	estilo.set_content_margin_all(40)
@@ -91,7 +91,7 @@ func _mostrar_carta() -> void:
 	pie.text = tr("CARTA_cerrar")
 	pie.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	pie.add_theme_font_size_override("font_size", 20)
-	pie.add_theme_color_override("font_color", Color("8a5a3b"))
+	pie.add_theme_color_override("font_color", Paleta.MADERA)
 	caja.add_child(pie)
 	add_child(_carta)
 

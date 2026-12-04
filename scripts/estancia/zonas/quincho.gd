@@ -54,7 +54,7 @@ static func construir(pz: EstanciaPiezas, z: Node3D, hecha: bool) -> void:
 		# Asador criollo (la cruz) clavado junto al brasero.
 		Geo.barra(z, Vector3(25.6, 0.0, -16.6), Vector3(25.2, 2.3, -17.2), 0.09, EstanciaPiezas.C_HIERRO)
 		Geo.barra(z, Vector3(24.7, 1.5, -16.9), Vector3(25.9, 1.6, -16.9), 0.07, EstanciaPiezas.C_HIERRO)
-		Geo.bola(z, 0.45, Vector3(25.36, 1.35, -16.88), Color("a0522d"), Vector3(1.0, 1.5, 0.35), 0.15, 77, 6)
+		Geo.bola(z, 0.45, Vector3(25.36, 1.35, -16.88), EstanciaPiezas.C_CORDERO, Vector3(1.0, 1.5, 0.35), 0.15, 77, 6)
 		# Mostrador de venta, de cara a la mesa.
 		pz.caja(z, Vector3(3.0, 0.96, 0.7), Vector3(18, 0.48 + 0.15, -10.8), Paleta.MADERA)
 		pz.caja(z, Vector3(3.2, 0.06, 0.8), Vector3(18, 1.14, -10.8), EstanciaPiezas.C_MADERA_OSCURA, Vector3.ZERO, false)

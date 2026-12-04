@@ -26,7 +26,7 @@ static func construir(pz: EstanciaPiezas, z: Node3D, hecha: bool) -> void:
 		pz.caja(z, Vector3(2.6, 0.5, 0.06), Vector3(b.x, 3.3, frente + 0.06), EstanciaPiezas.C_MADERA_OSCURA, Vector3.ZERO, false)
 		pz.letrero(z, "BODEGÓN", Vector3(b.x, 3.3, frente + 0.1), 0.0, 70, Paleta.MANTEL)
 		for x in [-5.2, 5.2]:
-			Geo.cilindro(z, 0.38, 0.38, 0.95, Vector3(b.x + x, 0.47, frente + 0.8), Color("7a4e2d"), 10)
+			Geo.cilindro(z, 0.38, 0.38, 0.95, Vector3(b.x + x, 0.47, frente + 0.8), EstanciaPiezas.C_BARRICA, 10)
 			Geo.cilindro(z, 0.4, 0.4, 0.05, Vector3(b.x + x, 0.75, frente + 0.8), EstanciaPiezas.C_HIERRO, 10, Vector3.ZERO, false)
 		# Pérgola con enredadera entre el bodegón y la casa.
 		for pos in [Vector3(-11.6, 0, -17.2), Vector3(-6.4, 0, -17.2), Vector3(-11.6, 0, -12.8), Vector3(-6.4, 0, -12.8)]:

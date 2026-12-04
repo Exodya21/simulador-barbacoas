@@ -14,9 +14,9 @@ static func construir(pz: EstanciaPiezas, z: Node3D, hecha: bool) -> void:
 	entrada.size = Vector2(4.0, 6.0)
 	Geo.malla(z, entrada, Vector3(0, 0.014, PlanoEstancia.TRANQUERA_Z - 3.0), EstanciaPiezas.C_TIERRA)
 	if hecha:
-		Geo.pasto(z, area, 9.0, 0.13, Color("5f9a3c"), Color("8fbf55"), PlanoEstancia.sin_pasto(), 21)
+		Geo.pasto(z, area, 9.0, 0.13, EstanciaPiezas.C_PASTO_CORTADO, EstanciaPiezas.C_PASTO_CORTADO_PUNTA, PlanoEstancia.sin_pasto(), 21)
 		return
-	Geo.pasto(z, area, 7.0, 0.6, Color("7d7f3e"), Color("b3a25c"), PlanoEstancia.sin_pasto(), 22)
+	Geo.pasto(z, area, 7.0, 0.6, EstanciaPiezas.C_MALEZA, EstanciaPiezas.C_MALEZA_PUNTA, PlanoEstancia.sin_pasto(), 22)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 23
 	# Matas y cardos.
@@ -35,7 +35,7 @@ static func construir(pz: EstanciaPiezas, z: Node3D, hecha: bool) -> void:
 		var esc := rng.randf_range(0.35, 1.0)
 		var bas := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(esc, esc * rng.randf_range(0.35, 0.6), esc))
 		matas.append(Transform3D(bas, Vector3(p2.x, esc * 0.12, p2.y)))
-		colores.append(Color("3e4a22").lerp(Color("5c4a2c"), rng.randf()))
+		colores.append(EstanciaPiezas.C_YUYO.lerp(EstanciaPiezas.C_YUYO_SECO, rng.randf()))
 	var sm := SphereMesh.new()
 	sm.radius = 0.6
 	sm.height = 1.0
@@ -50,7 +50,7 @@ static func construir(pz: EstanciaPiezas, z: Node3D, hecha: bool) -> void:
 		tor.rings = 8
 		tor.ring_segments = 5
 		var pos := Vector3(rng.randf_range(-30, 30), 0.1, rng.randf_range(-6, 20))
-		Geo.malla(z, tor, pos, Color("222222"), Vector3(rng.randf_range(-10, 10), 0, rng.randf_range(-10, 10)))
+		Geo.malla(z, tor, pos, EstanciaPiezas.C_NEUMATICO, Vector3(rng.randf_range(-10, 10), 0, rng.randf_range(-10, 10)))
 	for i in 12:
 		var pos := Vector3(rng.randf_range(-32, 32), 0.05, rng.randf_range(-8, 21))
 		pz.caja(z, Vector3(rng.randf_range(1.2, 2.4), 0.05, 0.2), pos, EstanciaPiezas.C_MADERA_VIEJA, Vector3(rng.randf_range(-5, 5), rng.randf() * 180.0, 0), false)

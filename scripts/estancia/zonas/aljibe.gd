@@ -20,8 +20,8 @@ static func construir(pz: EstanciaPiezas, z: Node3D, hecha: bool) -> void:
 		for i in 8:
 			Geo.barra(z, puntos[i], puntos[i + 1], 0.06, EstanciaPiezas.C_HIERRO)
 		Geo.cilindro(z, 0.12, 0.12, 0.06, a + Vector3(0, 2.7, 0), EstanciaPiezas.C_HIERRO, 8, Vector3(90, 0, 0), false)
-		Geo.barra(z, a + Vector3(0, 2.62, 0), a + Vector3(0, 1.55, 0), 0.015, Color("b9a27a"))
-		Geo.cilindro(z, 0.13, 0.1, 0.22, a + Vector3(0, 1.45, 0), Color("6f5a3a"), 8, Vector3.ZERO, false)
+		Geo.barra(z, a + Vector3(0, 2.62, 0), a + Vector3(0, 1.55, 0), 0.015, EstanciaPiezas.C_SOGA)
+		Geo.cilindro(z, 0.13, 0.1, 0.22, a + Vector3(0, 1.45, 0), EstanciaPiezas.C_BALDE, 8, Vector3.ZERO, false)
 	else:
 		Geo.cilindro(z, 1.0, 1.0, 0.6, a + Vector3(0, 0.3, 0), EstanciaPiezas.C_LADRILLO_VIEJO, 14)
 		pz.caja(z, Vector3(2.4, 0.05, 0.25), a + Vector3(0, 0.63, -0.3), EstanciaPiezas.C_MADERA_VIEJA, Vector3(0, 10, 0), false)

@@ -12,9 +12,9 @@ var _aviso: Label3D
 
 func _ready() -> void:
 	super()
-	Geo.caja(self, Vector3(0.75, 0.42, 0.46), Vector3(0, 0.21, 0), Color("2f6fa3"), Vector3.ZERO, false)
-	Geo.caja(self, Vector3(0.78, 0.09, 0.49), Vector3(0, 0.46, 0), Color("f4f1ea"), Vector3.ZERO, false)
-	Geo.caja(self, Vector3(0.4, 0.04, 0.06), Vector3(0, 0.53, 0), Color("f4f1ea"), Vector3.ZERO, false)
+	Geo.caja(self, Vector3(0.75, 0.42, 0.46), Vector3(0, 0.21, 0), EstanciaPiezas.C_CONSERVADORA, Vector3.ZERO, false)
+	Geo.caja(self, Vector3(0.78, 0.09, 0.49), Vector3(0, 0.46, 0), EstanciaPiezas.C_BLANCO_ROTO, Vector3.ZERO, false)
+	Geo.caja(self, Vector3(0.4, 0.04, 0.06), Vector3(0, 0.53, 0), EstanciaPiezas.C_BLANCO_ROTO, Vector3.ZERO, false)
 	_aviso = Label3D.new()
 	_aviso.position = Vector3(0, 0.9, 0)
 	_aviso.billboard = BaseMaterial3D.BILLBOARD_ENABLED
