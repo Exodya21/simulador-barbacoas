@@ -8,7 +8,7 @@ area: Técnico
 
 # Acceso tipado a los autoloads con Globales
 
-**Decisión:** los autoloads nuestros tienen nombre de clase (`EstadoCinturon` para `Cinturon`, `EstadoHerencia` para `Herencia`, `EstadoDepuracion` para `Depuracion` y `EstadoEquipo` para `Equipo`; no puede ser el mismo nombre que el autoload) y se piden a la clase estática nueva `Globales` (`scripts/globales.gd`): `cinturon()`, `herencia()`, `depuracion()`, `equipo()`, `depurando()` (si F3 está activa) e `input_router()` (el de Cogito, sin tipo). Devuelven el autoload con su clase, o `null`, y funcionan también antes de entrar en el árbol (usan `Engine.get_main_loop()`), así que valen para pruebas y herramientas. Es el punto 6 de la [[Auditoría de código 2026-12-04]].
+**Decisión:** los autoloads nuestros tienen nombre de clase (`EstadoCinturon` para `Cinturon`, `EstadoHerencia` para `Herencia`, `EstadoDepuracion` para `Depuracion` y `EstadoEquipo` para `Equipo`; no puede ser el mismo nombre que el autoload) y se piden a la clase estática nueva `Globales` (`scripts/globales.gd`): `cinturon()`, `herencia()`, `depuracion()`, `equipo()`, `depurando()` (si F3 está activa) e `input_router()` (el de Cogito, sin tipo). Devuelven el autoload con su clase, o `null`, y funcionan también antes de entrar en el árbol (usan `Engine.get_main_loop()`), así que valen para pruebas y herramientas. Es el punto 6 de la [[Auditoría de código 2026-12-04]]. Commit `4471b8e`, subido a `origin/dev`.
 
 **Motivo:** los autoloads se buscaban por texto con `get_node_or_null("/root/…")` en muchos sitios (24 accesos en 14 archivos), sin tipo y repitiendo la ruta.
 

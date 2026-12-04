@@ -8,7 +8,7 @@ area: Técnico
 
 # Seleccionar y alternar separados en el cinturón
 
-**Decisión:** API más clara en el cinturón y los utensilios (punto 7 de la [[Auditoría de código 2026-12-04]]):
+**Decisión:** API más clara en el cinturón y los utensilios (punto 7 de la [[Auditoría de código 2026-12-04]]; commit `4471b8e`, subido a `origin/dev`):
 - `Cinturon.seleccionar(i)` siempre saca a la mano el del hueco `i`; ya no lo guarda si ya estaba en la mano.
 - Nuevo `Cinturon.alternar(i)`, que es lo que hacen las teclas 1–4: si ya lo llevas, lo guarda. Para el jugador no cambia nada.
 - Nuevo `Cinturon.manos_libres()`, y `sacar(id)` se simplifica.
