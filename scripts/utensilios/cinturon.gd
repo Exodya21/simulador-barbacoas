@@ -223,3 +223,40 @@ func intercambiar(zona_a: StringName, a: int, zona_b: StringName, b: int) -> boo
 
 func _lista(zona: StringName) -> Array[StringName]:
 	return huecos if zona == ZONA_CINTURON else inventario
+
+
+## Todos los utensilios que existen (los del cinturón y los del inventario
+## al empezar).
+func todos() -> Array[StringName]:
+	var lista: Array[StringName] = []
+	lista.append_array(INICIALES)
+	lista.append_array(INICIALES_INVENTARIO)
+	return lista
+
+
+## Vuelve a poner lo guardado en la partida (Herencia.cargar). Ignora ids
+## que no existen o repetidos, y lo que falte (lo que estaba tirado en el
+## suelo al salir) vuelve al inventario: no se pierde ningún utensilio.
+func restaurar(guardado_huecos: PackedStringArray, guardado_inventario: PackedStringArray) -> void:
+	var conocidos := todos()
+	var puestos: Array[StringName] = []
+	huecos.clear()
+	huecos.resize(HUECOS)
+	inventario.clear()
+	inventario.resize(HUECOS_INVENTARIO)
+	for zona in [[guardado_huecos, huecos], [guardado_inventario, inventario]]:
+		var origen: PackedStringArray = zona[0]
+		var destino: Array[StringName] = zona[1]
+		for i in mini(origen.size(), destino.size()):
+			var id := StringName(origen[i])
+			if id in conocidos and not id in puestos:
+				destino[i] = id
+				puestos.append(id)
+	for id in conocidos:
+		if not id in puestos:
+			var libre := inventario.find(&"")
+			if libre == NINGUNO:
+				break
+			inventario[libre] = id
+	seleccionado = 0 if huecos[0] != &"" else NINGUNO
+	cambiado.emit(seleccionado)

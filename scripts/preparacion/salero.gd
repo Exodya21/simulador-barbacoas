@@ -8,7 +8,7 @@ extends UtensilioMano
 
 signal salada(cuerpo: RigidBody3D)
 
-const CAPAS := (1 << 0) | (1 << 1) | (1 << 5)
+const CAPAS := (1 << 0) | (1 << 1) | BandejaMano.CAPA_EN_MANO
 
 ## Distancia máxima (m) desde la cámara.
 @export var alcance := 1.6

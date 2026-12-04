@@ -7,8 +7,14 @@ var fallos := 0
 var comprobaciones := 0
 
 
+## Las pruebas guardan aquí, nunca en la partida del jugador.
+const RUTA_PARTIDA_PRUEBA := "user://prueba_partida.cfg"
+
+
 func _initialize() -> void:
+	_partida_de_prueba()
 	await _ejecutar()
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(RUTA_PARTIDA_PRUEBA))
 	var nombre: String = get_script().resource_path.get_file()
 	if fallos > 0:
 		printerr("PRUEBA FALLA: %s · %d de %d comprobaciones fallidas" % [nombre, fallos, comprobaciones])
@@ -27,3 +33,12 @@ func comprobar(condicion: bool, mensaje: String) -> void:
 	if not condicion:
 		fallos += 1
 		printerr("  ✗ " + mensaje)
+
+
+## Cambia la partida a un archivo de prueba y empieza de cero (dinero,
+## reformas, cinturón e inventario), sea cual sea la partida del jugador.
+func _partida_de_prueba() -> void:
+	var herencia := root.get_node_or_null("Herencia")
+	if herencia:
+		herencia.ruta_guardado = RUTA_PARTIDA_PRUEBA
+		herencia.reiniciar()

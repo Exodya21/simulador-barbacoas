@@ -16,9 +16,11 @@ signal comida_puesta(cuerpo: RigidBody3D)
 signal comida_quitada(cuerpo: RigidBody3D)
 
 const GRUPO := "bandeja_mano"
-## Capa de física de la bandeja en la mano y de lo que lleva: no choca con
-## el jugador ni con el resto, pero la ven los rayos de las pinzas.
-const CAPA_EN_MANO := 1 << 5
+## Capa de física de la bandeja en la mano y de lo que lleva (capa 8,
+## «BandejaMano»): ningún cuerpo la tiene en su máscara, así que no choca con
+## el jugador (máscara 1 y 6) ni con nada; solo la ven los rayos de las pinzas
+## y del salero, que la piden a propósito.
+const CAPA_EN_MANO := 1 << 7
 const CAPA_MUNDO := 1 << 1
 ## Medio tamaño de la superficie de la bandeja (m).
 const MEDIDA := Vector2(0.19, 0.14)

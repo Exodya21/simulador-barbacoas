@@ -1,7 +1,8 @@
 extends Node
 ## Autoload Herencia: la estancia que te dejó el abuelo y el dinero para
 ## arreglarla. Lleva el dinero, qué reformas están hechas y la carta del
-## abuelo, y lo guarda en user://estancia.cfg.
+## abuelo, y lo guarda en user://estancia.cfg junto con el cinturón y el
+## inventario (autoload Cinturon), que se guardan cada vez que cambian.
 ##
 ## El dinero entra vendiendo comida (bandeja de venta) y sale comprando carne
 ## (conservadora) y pagando reformas (carteles de obra).
@@ -32,10 +33,24 @@ var hechas: Array[StringName] = []
 var carta_leida := false
 ## Se cambia en las pruebas para no pisar la partida del jugador.
 var ruta_guardado := RUTA_GUARDADO
+## True mientras se carga: lo que cambia al cargar no se vuelve a guardar.
+var _cargando := false
 
 
 func _ready() -> void:
 	cargar()
+	var cinturon := _cinturon()
+	if cinturon:
+		cinturon.cambiado.connect(func(_i: int) -> void: guardar())
+
+
+func _cinturon() -> Node:
+	return get_node_or_null("/root/Cinturon")
+
+
+func _notification(que: int) -> void:
+	if que == NOTIFICATION_WM_CLOSE_REQUEST:
+		guardar()
 
 
 func _unhandled_input(evento: InputEvent) -> void:
@@ -132,15 +147,24 @@ func reiniciar() -> void:
 	dinero = DINERO_INICIAL
 	hechas.clear()
 	carta_leida = false
+	var cinturon := _cinturon()
+	if cinturon:
+		cinturon.reiniciar()
 	guardar()
 	dinero_cambiado.emit(dinero)
 
 
 func guardar() -> void:
+	if _cargando:
+		return
 	var cfg := ConfigFile.new()
 	cfg.set_value("estancia", "dinero", dinero)
 	cfg.set_value("estancia", "hechas", PackedStringArray(hechas))
 	cfg.set_value("estancia", "carta_leida", carta_leida)
+	var cinturon := _cinturon()
+	if cinturon:
+		cfg.set_value("cinturon", "huecos", PackedStringArray(cinturon.huecos))
+		cfg.set_value("cinturon", "inventario", PackedStringArray(cinturon.inventario))
 	cfg.save(ruta_guardado)
 
 
@@ -157,6 +181,12 @@ func cargar() -> void:
 		if reforma(StringName(id)):
 			hechas.append(StringName(id))
 	carta_leida = cfg.get_value("estancia", "carta_leida", false)
+	var cinturon := _cinturon()
+	if cinturon and cfg.has_section("cinturon"):
+		_cargando = true
+		cinturon.restaurar(cfg.get_value("cinturon", "huecos", PackedStringArray()),
+			cfg.get_value("cinturon", "inventario", PackedStringArray()))
+		_cargando = false
 
 
 ## 20000 → "$ 20.000" (pesos, con punto de miles como en Argentina).

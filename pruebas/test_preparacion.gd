@@ -85,7 +85,10 @@ func _patio() -> void:
 	pinzas.coger(filete)
 	pinzas.soltar(bandeja.to_global(Vector3(0.05, 0.04, 0.03)))
 	comprobar(filete.get_parent().get_parent() == bandeja and filete.freeze, "soltándolo encima, el filete se queda en la bandeja")
-	comprobar(filete.collision_layer == 1 << 5, "en la bandeja no choca con el jugador")
+	var jugador := get_first_node_in_group("Player") as CollisionObject3D
+	comprobar(filete.collision_layer & jugador.collision_mask == 0, "en la bandeja, la comida no choca con el jugador (capa %d, máscara %d)" % [filete.collision_layer, jugador.collision_mask])
+	comprobar(bandeja.collision_layer & jugador.collision_mask == 0, "ni la bandeja en la mano")
+	comprobar(_nadie_choca_con(bandeja.collision_layer), "ningún cuerpo de la escena tiene esa capa en su máscara")
 	comprobar(bandeja.contiene_punto(bandeja.to_global(Vector3(0.1, 0.03, 0.05))), "la bandeja reconoce lo que cae encima")
 	# Al moverse la bandeja la comida va con ella.
 	var pos_antes := filete.global_position
@@ -113,6 +116,14 @@ func _patio() -> void:
 		var caja: Node3D = current_scene.get_node(nombre)
 		var pieza: RigidBody3D = caja.comprar()
 		comprobar(pieza.get_node("Coccion").tipo == caja.tipo, "%s da su producto" % nombre)
+
+
+func _nadie_choca_con(capa: int) -> bool:
+	for nodo in current_scene.find_children("*", "CollisionObject3D", true, false):
+		if (nodo as CollisionObject3D).collision_mask & capa != 0:
+			printerr("  choca: %s" % nodo.get_path())
+			return false
+	return true
 
 
 func _utensilio(id: StringName) -> Node3D:

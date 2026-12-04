@@ -4,6 +4,15 @@ extends PruebaBase
 ## de la comida solo sale al mirarla y sin números.
 
 
+var _partida_real := ""
+
+
+func _initialize() -> void:
+	if FileAccess.file_exists("user://estancia.cfg"):
+		_partida_real = FileAccess.get_file_as_string("user://estancia.cfg")
+	super()
+
+
 func _ejecutar() -> void:
 	change_scene_to_file("res://escenas/patio_prueba.tscn")
 	await process_frame
@@ -182,6 +191,33 @@ func _ejecutar() -> void:
 	comprobar(texto.begins_with("Crudo"), "enseña el término: «%s»" % texto.get_slice("\n", 0))
 	pinzas.soltar()
 	Input.action_release("action_primary")
+
+	# Se guarda con la partida y se recupera al cargar.
+	var herencia: Node = root.get_node("Herencia")
+	cinturon.reiniciar()
+	cinturon.intercambiar(&"inventario", cinturon.inventario.find(&"pala"), &"cinturon", 1)
+	cinturon.intercambiar(&"inventario", cinturon.inventario.find(&"salero"), &"inventario", 9)
+	var huecos_antes: Array[StringName] = cinturon.huecos.duplicate()
+	var inventario_antes: Array[StringName] = cinturon.inventario.duplicate()
+	var cfg := ConfigFile.new()
+	cfg.load(herencia.ruta_guardado)
+	comprobar(Array(cfg.get_value("cinturon", "huecos", PackedStringArray())) == Array(PackedStringArray(huecos_antes)), "cada cambio del cinturón se guarda en la partida")
+	# Se vacía sin avisar (sin guardar) y se carga la partida.
+	cinturon.huecos.fill(&"")
+	cinturon.inventario.fill(&"")
+	herencia.cargar()
+	comprobar(cinturon.huecos == huecos_antes, "al cargar, el cinturón queda como estaba: %s" % [cinturon.huecos])
+	comprobar(cinturon.inventario == inventario_antes, "y el inventario también, hueco a hueco")
+	# Lo que estaba tirado al salir vuelve al inventario; lo desconocido se ignora.
+	cinturon.restaurar(PackedStringArray(["pinzas", "nada", "pinzas", ""]), PackedStringArray(["pala"]))
+	comprobar(cinturon.huecos == [&"pinzas", &"", &"", &""], "se ignoran ids desconocidos y repetidos")
+	var cuantos := 0
+	for id in cinturon.todos():
+		if cinturon.tiene(id):
+			cuantos += 1
+	comprobar(cuantos == cinturon.todos().size(), "ningún utensilio se pierde: los que faltan van al inventario")
+	comprobar(not FileAccess.file_exists("user://estancia.cfg") or FileAccess.get_file_as_string("user://estancia.cfg") == _partida_real, "las pruebas no tocan la partida del jugador")
+	cinturon.reiniciar()
 
 
 func _rueda(boton: MouseButton) -> InputEventMouseButton:
