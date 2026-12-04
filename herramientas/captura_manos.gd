@@ -3,6 +3,7 @@ extends SceneTree
 ## derecha (y una con las manos libres), para revisar las manos y los agarres.
 ##   CAPTURA_DIR=/ruta godot --path . --script res://herramientas/captura_manos.gd
 func _initialize() -> void:
+	PartidaCaptura.usar(self)
 	root.size = Vector2i(1280, 720)
 	change_scene_to_file("res://escenas/patio_prueba.tscn")
 	for i in 20:
@@ -36,4 +37,5 @@ func _initialize() -> void:
 		root.get_texture().get_image().save_png("%s/mano_%s.png" % [dir, par[1]])
 	Input.action_release("action_primary")
 	print("CAPTURA OK")
+	PartidaCaptura.borrar()
 	quit()

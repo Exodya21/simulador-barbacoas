@@ -4,6 +4,7 @@ extends SceneTree
 ##   CAPTURA=/tmp/parrilla.png xvfb-run -a godot --rendering-driver opengl3 \
 ##     --path . --script res://herramientas/captura.gd
 func _initialize() -> void:
+	PartidaCaptura.usar(self)
 	root.size = Vector2i(1280, 720)
 	change_scene_to_file("res://escenas/patio_prueba.tscn")
 	await process_frame
@@ -30,4 +31,5 @@ func _initialize() -> void:
 	var img := root.get_texture().get_image()
 	img.save_png(OS.get_environment("CAPTURA"))
 	print("CAPTURA OK")
+	PartidaCaptura.borrar()
 	quit()

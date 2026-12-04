@@ -16,6 +16,9 @@ extends Node3D
 ##
 ## El origen del nodo es el centro de la superficie de la rejilla (donde se
 ## apoya la comida). X es el ancho y Z el fondo.
+##
+## Aquí solo va la simulación. Lo que se ve (barras, brasas, luz y la
+## depuración con F3) lo hace el hijo RejillaDibujo, que se crea al empezar.
 
 const GRUPO := "rejilla_calor"
 const BRASAS_POR_CELDA := 6
@@ -73,20 +76,14 @@ var fuego: PackedFloat32Array
 var _temperaturas: PackedFloat32Array
 ## Lo avivada que está cada celda ahora mismo (baja sola al dejar de abanicar).
 var _avivado: PackedFloat32Array
-var _malla_depuracion: MultiMeshInstance3D
-var _malla_brasas: MultiMeshInstance3D
-var _reloj_depuracion := 0.0
-var _reloj_brasas := 0.0
+var dibujo: RejillaDibujo
 
 
 func _ready() -> void:
 	add_to_group(GRUPO)
 	_asegurar_datos()
-	if crear_barras:
-		_crear_barras()
-	if not Engine.is_editor_hint():
-		_crear_brasas()
-		_crear_depuracion()
+	dibujo = RejillaDibujo.new(self)
+	add_child(dibujo)
 
 
 ## Prepara los datos si aún no lo están (también fuera del árbol).
@@ -118,14 +115,6 @@ func _physics_process(delta: float) -> void:
 	for i in _temperaturas.size():
 		var objetivo := _temperatura_objetivo(i % celdas.x, i / celdas.x)
 		_temperaturas[i] += (objetivo - _temperaturas[i]) * mezcla
-	_reloj_brasas -= delta
-	if _reloj_brasas <= 0.0:
-		_reloj_brasas = 0.1
-		_pintar_brasas()
-	_reloj_depuracion -= delta
-	if _malla_depuracion and _malla_depuracion.visible and _reloj_depuracion <= 0.0:
-		_reloj_depuracion = 0.2
-		_pintar_depuracion()
 
 
 # --- Simulación de las brasas ---
@@ -365,142 +354,6 @@ func _brasas_repartidas(x: int, z: int) -> float:
 			suma += brasas[v.y * celdas.x + v.x] * 0.1
 			peso += 0.1
 	return suma / peso
-
-
-# --- Barras de la rejilla: de delante a atrás, con un marco alrededor ---
-
-func _crear_barras() -> void:
-	var material := StandardMaterial3D.new()
-	material.albedo_color = Color("#5A5F66")
-	material.metallic = 0.6
-	material.roughness = 0.5
-	var barra := BoxMesh.new()
-	barra.size = Vector3(0.012, 0.012, tamano.y)
-	barra.material = material
-	var marco := BoxMesh.new()
-	marco.size = Vector3(tamano.x, 0.016, 0.016)
-	marco.material = material
-	var num := maxi(2, int(tamano.x / separacion_barras))
-	var multi := MultiMesh.new()
-	multi.transform_format = MultiMesh.TRANSFORM_3D
-	multi.mesh = barra
-	multi.instance_count = num
-	for k in num:
-		var x := -tamano.x * 0.5 + tamano.x * (k + 0.5) / num
-		multi.set_instance_transform(k, Transform3D(Basis(), Vector3(x, -0.008, 0)))
-	var barras := MultiMeshInstance3D.new()
-	barras.name = "Barras"
-	barras.multimesh = multi
-	add_child(barras)
-	for signo in [-1.0, 1.0]:
-		var lado := MeshInstance3D.new()
-		lado.name = "Marco"
-		lado.mesh = marco
-		lado.position = Vector3(0, -0.008, signo * tamano.y * 0.5)
-		add_child(lado)
-
-
-# --- Brasas visibles: trozos de carbón low-poly bajo la rejilla ---
-
-func _crear_brasas() -> void:
-	var trozo := SphereMesh.new()
-	trozo.radius = 0.035
-	trozo.height = 0.05
-	trozo.radial_segments = 5
-	trozo.rings = 2
-	var material := ShaderMaterial.new()
-	material.shader = preload("res://shaders/brasas.gdshader")
-	trozo.material = material
-	var multi := MultiMesh.new()
-	multi.transform_format = MultiMesh.TRANSFORM_3D
-	multi.use_colors = true
-	multi.mesh = trozo
-	multi.instance_count = celdas.x * celdas.y * BRASAS_POR_CELDA
-	_malla_brasas = MultiMeshInstance3D.new()
-	_malla_brasas.name = "Brasas"
-	_malla_brasas.multimesh = multi
-	_malla_brasas.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(_malla_brasas)
-	_pintar_brasas()
-
-
-## Cada celda muestra tantos trozos como carbón le queda; brillan según el
-## fuego y se vuelven grises de ceniza cuando se acaban.
-func _pintar_brasas() -> void:
-	if _malla_brasas == null:
-		return
-	var multi := _malla_brasas.multimesh
-	var tam_celda := Vector2(tamano.x / celdas.x, tamano.y / celdas.y)
-	var azar := RandomNumberGenerator.new()
-	var fondo := -altura - 0.03
-	for celda in carbon.size():
-		var x := celda % celdas.x
-		var z := celda / celdas.x
-		var visibles := ceili(carbon[celda] * BRASAS_POR_CELDA)
-		azar.seed = celda * 7919 + 17
-		for k in BRASAS_POR_CELDA:
-			var i := celda * BRASAS_POR_CELDA + k
-			var desplazamiento := Vector3(
-				azar.randf_range(-0.45, 0.45) * tam_celda.x, azar.randf_range(0.0, 0.02),
-				azar.randf_range(-0.45, 0.45) * tam_celda.y)
-			var giro := Basis.from_euler(Vector3(azar.randf() * TAU, azar.randf() * TAU, azar.randf() * TAU))
-			var escala := azar.randf_range(0.8, 1.3) * (0.6 + 0.4 * clampf(carbon[celda] * 2.0, 0.0, 1.0))
-			if k >= visibles:
-				escala = 0.0
-			var centro := Vector3(-tamano.x * 0.5 + (x + 0.5) * tam_celda.x, fondo, -tamano.y * 0.5 + (z + 0.5) * tam_celda.y)
-			multi.set_instance_transform(i, Transform3D(giro.scaled(Vector3.ONE * escala), centro + desplazamiento))
-			# r = fuego, g = ceniza, b = fase del parpadeo.
-			var ceniza := clampf(1.0 - carbon[celda] * 2.5, 0.0, 0.8)
-			multi.set_instance_color(i, Color(fuego[celda], ceniza, azar.randf(), 1.0))
-	if luz:
-		luz.light_energy = energia_luz_maxima * calor_medio()
-		luz.visible = luz.light_energy > 0.02
-
-
-# --- Depuración: un cuadro de color por celda (azul frío → rojo caliente) ---
-
-func _crear_depuracion() -> void:
-	var tam_celda := Vector2(tamano.x / celdas.x, tamano.y / celdas.y)
-	var plano := PlaneMesh.new()
-	plano.size = tam_celda * 0.9
-	var material := StandardMaterial3D.new()
-	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	material.vertex_color_use_as_albedo = true
-	material.no_depth_test = false
-	plano.material = material
-	var multi := MultiMesh.new()
-	multi.transform_format = MultiMesh.TRANSFORM_3D
-	multi.use_colors = true
-	multi.mesh = plano
-	multi.instance_count = celdas.x * celdas.y
-	for z in celdas.y:
-		for x in celdas.x:
-			var centro := Vector3(
-				-tamano.x * 0.5 + (x + 0.5) * tam_celda.x, 0.005,
-				-tamano.y * 0.5 + (z + 0.5) * tam_celda.y)
-			multi.set_instance_transform(z * celdas.x + x, Transform3D(Basis(), centro))
-	_malla_depuracion = MultiMeshInstance3D.new()
-	_malla_depuracion.name = "DepuracionCalor"
-	_malla_depuracion.multimesh = multi
-	_malla_depuracion.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(_malla_depuracion)
-	var dep := get_node_or_null("/root/Depuracion")
-	_malla_depuracion.visible = dep.activa if dep else false
-	if dep:
-		dep.cambiado.connect(func(activa: bool) -> void: _malla_depuracion.visible = activa)
-	_pintar_depuracion()
-
-
-func _pintar_depuracion() -> void:
-	var multi := _malla_depuracion.multimesh
-	for i in _temperaturas.size():
-		var t := inverse_lerp(temperatura_ambiente, temperatura_maxima, _temperaturas[i])
-		var color := Color(0.2, 0.4, 1.0).lerp(Color(1.0, 0.85, 0.1), clampf(t * 2.0, 0.0, 1.0))
-		if t > 0.5:
-			color = Color(1.0, 0.85, 0.1).lerp(Color(1.0, 0.1, 0.05), clampf((t - 0.5) * 2.0, 0.0, 1.0))
-		color.a = 0.45
-		multi.set_instance_color(i, color)
 
 
 ## Punto global en coordenadas de la rejilla (también fuera del árbol, en pruebas).

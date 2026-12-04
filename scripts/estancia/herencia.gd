@@ -44,8 +44,12 @@ func _ready() -> void:
 		cinturon.cambiado.connect(func(_i: int) -> void: guardar())
 
 
+## El autoload Cinturon. Se busca desde la raíz del árbol (no con una ruta
+## absoluta) para que funcione también antes de entrar en él, cuando las
+## pruebas y las herramientas cambian la partida en _initialize().
 func _cinturon() -> Node:
-	return get_node_or_null("/root/Cinturon")
+	var arbol := Engine.get_main_loop() as SceneTree
+	return arbol.root.get_node_or_null("Cinturon") if arbol else null
 
 
 func _notification(que: int) -> void:

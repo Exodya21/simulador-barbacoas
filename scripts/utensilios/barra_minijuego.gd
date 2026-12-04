@@ -8,6 +8,7 @@ const COLOR_FONDO := Color(0.17, 0.16, 0.18, 0.85)      # Paleta.CARBON
 const COLOR_BIEN := Color(0.96, 0.75, 0.29, 0.9)        # Paleta.LLAMA
 const COLOR_PERFECTO := Color(0.44, 0.64, 0.29, 1.0)    # Paleta.CESPED
 const COLOR_LINEA := Color(1, 1, 1, 1)
+const COLOR_MAL := Color(1.0, 0.35, 0.3)
 const COLOR_BORDE := Color(0.95, 0.9, 0.81, 1.0)        # Paleta.MANTEL
 
 var minijuego: MinijuegoVuelta
@@ -43,6 +44,18 @@ func mostrar_resultado(texto: String, color: Color, segundos := 1.2) -> void:
 	await get_tree().create_timer(segundos).timeout
 	if is_instance_valid(_resultado):
 		_resultado.visible = false
+
+
+## Enseña el mensaje de un resultado del minijuego, con su color.
+func mostrar_resultado_de(resultado: MinijuegoVuelta.Resultado, dada_la_vuelta: bool) -> void:
+	match resultado:
+		MinijuegoVuelta.Resultado.PERFECTO:
+			mostrar_resultado(tr("MINIJUEGO_perfecto"), COLOR_PERFECTO)
+		MinijuegoVuelta.Resultado.BIEN:
+			var clave := "MINIJUEGO_bien_vuelta" if dada_la_vuelta else "MINIJUEGO_bien_sin_vuelta"
+			mostrar_resultado(tr(clave), COLOR_BIEN)
+		MinijuegoVuelta.Resultado.MAL:
+			mostrar_resultado(tr("MINIJUEGO_mal"), COLOR_MAL)
 
 
 func _process(_delta: float) -> void:

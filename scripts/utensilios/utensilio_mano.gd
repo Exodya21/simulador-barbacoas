@@ -15,8 +15,8 @@ extends Node3D
 ## utensilio empieza en el mundo, donde esté colocado en la escena.
 
 const GRUPO_UTENSILIOS := "utensilio_mano"
-const ESCENA_INTERACCION := "res://addons/cogito/Components/Interactions/BasicInteraction.tscn"
-const SCRIPT_SUELTO := "res://scripts/utensilios/utensilio_suelto.gd"
+## Cuerpo en el que va el utensilio mientras está tirado en el mundo.
+const ESCENA_SUELTO := preload("res://escenas/utensilios/utensilio_suelto.tscn")
 
 ## Id del utensilio en el cinturón (Cinturon.huecos).
 @export var id: StringName
@@ -142,66 +142,11 @@ func _dejar_en_mundo(donde: Transform3D, empuje: Vector3) -> void:
 	var escena := get_tree().current_scene
 	if escena == null:
 		return
-	var cuerpo := RigidBody3D.new()
-	cuerpo.name = "%sSuelto" % String(id).capitalize()
-	cuerpo.set_script(load(SCRIPT_SUELTO))
-	cuerpo.set("utensilio", self)
-	cuerpo.set("display_name", "CINTURON_%s" % id)
-	cuerpo.collision_layer = Capas.INTERACTUABLES
-	cuerpo.collision_mask = Capas.MIRA
-	cuerpo.mass = 0.6
-	cuerpo.continuous_cd = true
-	var caja := _caja_modelo()
-	var forma := CollisionShape3D.new()
-	var shape := BoxShape3D.new()
-	shape.size = caja.size.max(Vector3.ONE * 0.04)
-	forma.shape = shape
-	forma.position = caja.get_center()
-	cuerpo.add_child(forma)
-	var interaccion: Node = load(ESCENA_INTERACCION).instantiate()
-	interaccion.set("interaction_text", "UTENSILIO_recoger")
-	cuerpo.add_child(interaccion)
-	# Cogito solo encuentra las interacciones cuyo dueño es el objeto
-	# (CogitoObject.find_interaction_nodes busca con owned = true).
-	interaccion.owner = cuerpo
+	var cuerpo := ESCENA_SUELTO.instantiate() as RigidBody3D
 	escena.add_child(cuerpo)
-	cuerpo.global_transform = donde.orthonormalized()
-	cuerpo.linear_velocity = empuje
+	cuerpo.envolver(self, donde, empuje)
 	cuerpo_suelto = cuerpo
 	_camara = null
-	if get_parent():
-		reparent(cuerpo, false)
-	else:
-		cuerpo.add_child(self)
-	transform = Transform3D.IDENTITY
-	visible = true
-
-
-## Caja que envuelve todas las mallas del utensilio, en sus coordenadas.
-func _caja_modelo() -> AABB:
-	var caja := AABB()
-	var primera := true
-	for malla in find_children("*", "MeshInstance3D", true, false):
-		var mi := malla as MeshInstance3D
-		if mi.mesh == null:
-			continue
-		var relativo := _relativo_a_mi(mi)
-		var trozo := relativo * mi.mesh.get_aabb()
-		caja = trozo if primera else caja.merge(trozo)
-		primera = false
-	if primera:
-		caja = AABB(Vector3(-0.05, -0.05, -0.05), Vector3(0.1, 0.1, 0.1))
-	return caja
-
-
-func _relativo_a_mi(nodo: Node3D) -> Transform3D:
-	var t := Transform3D.IDENTITY
-	var n: Node = nodo
-	while n != null and n != self:
-		if n is Node3D:
-			t = (n as Node3D).transform * t
-		n = n.get_parent()
-	return t
 
 
 func _camara_actual() -> Camera3D:

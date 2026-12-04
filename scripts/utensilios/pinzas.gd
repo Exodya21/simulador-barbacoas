@@ -54,6 +54,8 @@ const RADIO_PILA := 0.1
 var sostenido: RigidBody3D
 var minijuego: MinijuegoVuelta
 var rng := RandomNumberGenerator.new()
+## Animación de dar la vuelta (VueltaEnElAire), con los valores de arriba.
+var vuelta: VueltaEnElAire
 ## Cuerpos que están dando la vuelta en el aire (animación en curso).
 var en_el_aire: Array[RigidBody3D] = []
 
@@ -69,6 +71,10 @@ func _ready() -> void:
 		id = &"pinzas"
 	add_to_group(GRUPO)
 	rng.randomize()
+	vuelta = VueltaEnElAire.new(rng)
+	vuelta.duracion = duracion_vuelta
+	vuelta.altura = altura_vuelta
+	vuelta.impulso_fallo = impulso_fallo
 	_poner_apertura(apertura_abierta)
 	super()
 
@@ -109,7 +115,7 @@ func _leer_controles() -> void:
 
 ## Alimento (cuerpo con cocción) bajo la mira, o null.
 func alimento_apuntado() -> RigidBody3D:
-	var golpe := _rayo_mira(CAPA_INTERACTUABLES | CAPA_BANDEJA, [])
+	var golpe := rayo_mira(alcance, CAPA_INTERACTUABLES | CAPA_BANDEJA)
 	var cuerpo := golpe.get("collider") as RigidBody3D
 	if cuerpo and cuerpo.has_node("Coccion") and not cuerpo in en_el_aire:
 		return cuerpo
@@ -126,7 +132,7 @@ func punto_de_colocacion() -> Vector3:
 		# abajo intentaría subir a través de la de arriba.
 		for encima in apiladas_encima(sostenido):
 			excluir.append(encima.get_rid())
-	var golpe := _rayo_mira(CAPA_ENTORNO | CAPA_INTERACTUABLES | CAPA_BANDEJA, excluir)
+	var golpe := rayo_mira(alcance, CAPA_ENTORNO | CAPA_INTERACTUABLES | CAPA_BANDEJA, excluir)
 	if not golpe.is_empty():
 		return golpe.position + Vector3.UP * altura_sobre_superficie
 	return _punta.global_position
@@ -143,16 +149,6 @@ func apiladas_encima(cuerpo: RigidBody3D) -> Array[RigidBody3D]:
 		if Vector2(d.x, d.z).length() < RADIO_PILA and d.y > -0.005:
 			resultado.append(otro)
 	return resultado
-
-
-func _rayo_mira(mascara: int, excluir: Array[RID]) -> Dictionary:
-	var camara := _camara_actual()
-	if camara == null:
-		return {}
-	var origen := camara.global_position
-	var consulta := PhysicsRayQueryParameters3D.create(origen, origen - camara.global_basis.z * alcance, mascara)
-	consulta.exclude = excluir
-	return get_world_3d().direct_space_state.intersect_ray(consulta)
 
 
 func intentar_coger() -> bool:
@@ -223,57 +219,20 @@ func terminar_minijuego() -> MinijuegoVuelta.Resultado:
 	sostenido = null
 	_cerrar_minijuego()
 	_poner_apertura(apertura_abierta)
-	_avisar(resultado, dada_la_vuelta)
+	if _barra:
+		_barra.mostrar_resultado_de(resultado, dada_la_vuelta)
 	_animar_vuelta(cuerpo, resultado, dada_la_vuelta)
 	return resultado
 
 
-## Salto con un par de vueltas en el aire; cae como diga el minijuego.
+## Salto con un par de vueltas en el aire (VueltaEnElAire); mientras dura,
+## la pieza no se puede coger. La comida queda suelta al acabar.
 func _animar_vuelta(cuerpo: RigidBody3D, resultado: MinijuegoVuelta.Resultado, dada_la_vuelta: bool) -> void:
 	en_el_aire.append(cuerpo)
-	var eje := Voltear.eje_horizontal(_camara_actual())
-	var base := cuerpo.global_position
-	var giro_inicial := cuerpo.global_basis
-	# Dos vueltas enteras, más media si acaba dada la vuelta.
-	var angulo_total := TAU * 2.0 + (PI if dada_la_vuelta else 0.0)
-	var mal := resultado == MinijuegoVuelta.Resultado.MAL
-	# Con MAL se escapa a mitad del salto.
-	var hasta := 0.45 if mal else 1.0
-	var tween := create_tween()
-	tween.tween_method(func(t: float) -> void:
-		if not is_instance_valid(cuerpo):
-			return
-		cuerpo.global_position = base + Vector3.UP * altura_vuelta * 4.0 * t * (1.0 - t)
-		cuerpo.global_basis = Basis(eje, angulo_total * t) * giro_inicial,
-		0.0, hasta, duracion_vuelta * hasta)
-	await tween.finished
+	await vuelta.animar(self, cuerpo, resultado, dada_la_vuelta, _camara_actual())
 	en_el_aire.erase(cuerpo)
-	if not is_instance_valid(cuerpo):
-		return
-	if not mal:
-		cuerpo.global_position = base
-		cuerpo.global_basis = (Basis(eje, angulo_total) * giro_inicial).orthonormalized()
-	_liberar(cuerpo)
-	match resultado:
-		MinijuegoVuelta.Resultado.BIEN:
-			# Se escurre de las pinzas: cae con un pequeño bamboleo.
-			cuerpo.angular_velocity = eje * rng.randf_range(-2.0, 2.0)
-		MinijuegoVuelta.Resultado.MAL:
-			_lanzar_al_suelo(cuerpo, eje)
-	vuelta_terminada.emit(cuerpo, resultado, dada_la_vuelta)
-
-
-## La comida sale despedida hacia un lado y cae al suelo.
-func _lanzar_al_suelo(cuerpo: RigidBody3D, eje: Vector3) -> void:
-	var lado := eje if rng.randf() < 0.5 else -eje
-	var hacia_jugador := Vector3.ZERO
-	var camara := _camara_actual()
-	if camara:
-		hacia_jugador = camara.global_basis.z
-		hacia_jugador.y = 0.0
-		hacia_jugador = hacia_jugador.normalized()
-	cuerpo.linear_velocity = (lado + hacia_jugador * 0.6).normalized() * impulso_fallo + Vector3.UP * 1.2
-	cuerpo.angular_velocity = Vector3(rng.randf_range(-12, 12), rng.randf_range(-6, 6), rng.randf_range(-12, 12))
+	if is_instance_valid(cuerpo):
+		vuelta_terminada.emit(cuerpo, resultado, dada_la_vuelta)
 
 
 ## Mientras se lleva o vuela, la comida no tiene física propia (la mueven las
@@ -286,22 +245,7 @@ func _congelar(cuerpo: RigidBody3D) -> void:
 
 ## Devuelve la física, sin velocidad (no sale disparada).
 func _liberar(cuerpo: RigidBody3D) -> void:
-	cuerpo.freeze = false
-	cuerpo.linear_velocity = Vector3.ZERO
-	cuerpo.angular_velocity = Vector3.ZERO
-
-
-func _avisar(resultado: MinijuegoVuelta.Resultado, dada_la_vuelta: bool) -> void:
-	if _barra == null:
-		return
-	match resultado:
-		MinijuegoVuelta.Resultado.PERFECTO:
-			_barra.mostrar_resultado(tr("MINIJUEGO_perfecto"), BarraMinijuego.COLOR_PERFECTO)
-		MinijuegoVuelta.Resultado.BIEN:
-			var clave := "MINIJUEGO_bien_vuelta" if dada_la_vuelta else "MINIJUEGO_bien_sin_vuelta"
-			_barra.mostrar_resultado(tr(clave), BarraMinijuego.COLOR_BIEN)
-		MinijuegoVuelta.Resultado.MAL:
-			_barra.mostrar_resultado(tr("MINIJUEGO_mal"), Color(1.0, 0.35, 0.3))
+	VueltaEnElAire.liberar(cuerpo)
 
 
 func _cerrar_minijuego() -> void:

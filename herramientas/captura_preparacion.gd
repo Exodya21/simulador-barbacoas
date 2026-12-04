@@ -7,6 +7,7 @@ const ALIMENTOS := ["filete", "chorizo", "pollo", "maiz", "pimiento"]
 
 
 func _initialize() -> void:
+	PartidaCaptura.usar(self)
 	root.size = Vector2i(1280, 720)
 	change_scene_to_file("res://escenas/patio_prueba.tscn")
 	for i in 10:
@@ -64,4 +65,5 @@ func _initialize() -> void:
 		await process_frame
 	root.get_texture().get_image().save_png(dir + "/prep_bandeja_abajo.png")
 	print("CAPTURA OK ", jugador != null)
+	PartidaCaptura.borrar()
 	quit()

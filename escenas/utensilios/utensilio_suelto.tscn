@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/utensilios/utensilio_suelto.gd" id="1_suelto"]
+[ext_resource type="PackedScene" path="res://addons/cogito/Components/Interactions/BasicInteraction.tscn" id="2_accion"]
+
+[node name="UtensilioSuelto" type="RigidBody3D"]
+collision_layer = 2
+collision_mask = 3
+mass = 0.6
+continuous_cd = true
+script = ExtResource("1_suelto")
+
+[node name="Colision" type="CollisionShape3D" parent="."]
+
+[node name="Recoger" parent="." instance=ExtResource("2_accion")]
+interaction_text = "UTENSILIO_recoger"
