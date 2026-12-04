@@ -18,7 +18,7 @@ signal volcada(rejilla: RejillaCalor, carbon: float)
 enum Estado { VACIA, LLENA, PRENDIENDO, LISTA }
 
 const GRUPO_CHIMENEA := "chimenea_encendido"
-const CAPAS := (1 << 0) | (1 << 1)
+const CAPAS := Capas.MIRA
 
 ## Carbón que cabe, en celdas llenas de la rejilla.
 @export var capacidad := 7.0

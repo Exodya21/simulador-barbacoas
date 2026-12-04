@@ -124,9 +124,7 @@ func nombre_punto(punto: String) -> String:
 
 ## True si el jugador mira este alimento o lo lleva con las pinzas.
 func _mirado() -> bool:
-	var jugador := get_tree().get_first_node_in_group("Player")
-	var pic = jugador.get("player_interaction_component") if jugador else null
-	if pic and is_instance_valid(pic) and pic.get("interactable") == _cuerpo:
+	if Jugador.mirado(get_tree()) == _cuerpo:
 		return true
 	for pinzas in get_tree().get_nodes_in_group("pinzas"):
 		if pinzas.get("sostenido") == _cuerpo:

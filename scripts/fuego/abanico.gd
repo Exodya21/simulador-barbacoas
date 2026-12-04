@@ -8,7 +8,7 @@ extends UtensilioMano
 
 signal abanicando(rejilla: RejillaCalor)
 
-const CAPAS := (1 << 0) | (1 << 1)
+const CAPAS := Capas.MIRA
 
 ## Abanicadas por segundo (vaivén del modelo).
 @export var vaivenes_por_segundo := 3.0

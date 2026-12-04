@@ -6,7 +6,7 @@ extends UtensilioMano
 ## alto lo va cortando (vaivén del cuchillo); al cabo de `segundos_corte` sale
 ## un filete. Para cortar otro hay que soltar el clic y volver a empezar.
 
-const CAPAS := (1 << 0) | (1 << 1)
+const CAPAS := Capas.MIRA
 
 ## Segundos que hay que mantener el clic para cortar un filete.
 @export var segundos_corte := 0.9

@@ -21,12 +21,4 @@ func _al_entrar(cuerpo: Node3D) -> void:
 	var estaba_sucia: bool = suciedad != null and suciedad.sucia
 	comida_tirada.emit(comida, estaba_sucia)
 	comida.queue_free()
-	_avisar()
-
-
-func _avisar() -> void:
-	_aviso.text = tr("BASURA_tirada")
-	_aviso.visible = true
-	await get_tree().create_timer(1.2).timeout
-	if is_instance_valid(_aviso):
-		_aviso.visible = false
+	AvisoFlotante.mostrar(_aviso, tr("BASURA_tirada"), 1.2)

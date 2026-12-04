@@ -16,7 +16,7 @@ func _ready() -> void:
 
 
 ## Llamado por la BasicInteraction (F): llena la chimenea si está vacía.
-func interact(player_interaction_component = null) -> void:
+func interact(_player_interaction_component = null) -> void:
 	var clave := "SACO_sin_chimenea"
 	for nodo in get_tree().get_nodes_in_group(ChimeneaEncendido.GRUPO_CHIMENEA):
 		var chimenea := nodo as ChimeneaEncendido
@@ -28,5 +28,4 @@ func interact(player_interaction_component = null) -> void:
 			chimenea.llenar()
 			return
 		clave = "SACO_chimenea_no_vacia"
-	if player_interaction_component and player_interaction_component.has_method("send_hint"):
-		player_interaction_component.send_hint(null, tr(clave))
+	Jugador.avisar(get_tree(), clave)

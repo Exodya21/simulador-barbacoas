@@ -91,11 +91,11 @@ func intentar_vender(comida: RigidBody3D) -> void:
 	var coccion := comida.get_node("Coccion")
 	var suciedad := comida.get_node_or_null("Suciedad")
 	if suciedad and suciedad.sucia:
-		_avisar(tr("VENTA_sucia"))
+		AvisoFlotante.mostrar(_aviso, tr("VENTA_sucia"), 1.6)
 		return
 	var p := precio(comida)
 	if p <= 0:
-		_avisar(tr("VENTA_cruda"))
+		AvisoFlotante.mostrar(_aviso, tr("VENTA_cruda"), 1.6)
 		return
 	var estado: EstadoCoccion = coccion.estado
 	var motivo := "%s %s" % [tr(estado.tipo.nombre), coccion.nombre_punto(estado.punto_interior())]
@@ -105,12 +105,4 @@ func intentar_vender(comida: RigidBody3D) -> void:
 	vendida.emit(comida, p)
 	_esperando.erase(comida)
 	comida.queue_free()
-	_avisar("+" + HERENCIA.formatear(p))
-
-
-func _avisar(texto: String) -> void:
-	_aviso.text = texto
-	_aviso.visible = true
-	await get_tree().create_timer(1.6).timeout
-	if is_instance_valid(_aviso):
-		_aviso.visible = false
+	AvisoFlotante.mostrar(_aviso, "+" + HERENCIA.formatear(p), 1.6)

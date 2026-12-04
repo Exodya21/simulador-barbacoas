@@ -34,7 +34,7 @@ func _ready() -> void:
 func interact(_player_interaction_component = null) -> void:
 	var h := get_node_or_null("/root/Herencia")
 	if h == null or not h.gastar(tipo.coste_compra):
-		_avisar(tr("AVISO_sin_dinero_carne"))
+		AvisoFlotante.mostrar(_aviso, tr("AVISO_sin_dinero_carne"), 1.6)
 		return
 	comprar()
 
@@ -45,11 +45,3 @@ func comprar() -> RigidBody3D:
 	get_parent().add_child(pieza)
 	pieza.global_position = global_position + Vector3(0, 0.75, 0)
 	return pieza
-
-
-func _avisar(texto: String) -> void:
-	_aviso.text = texto
-	_aviso.visible = true
-	await get_tree().create_timer(1.6).timeout
-	if is_instance_valid(_aviso):
-		_aviso.visible = false

@@ -13,7 +13,7 @@ extends UtensilioMano
 signal cargada(carbon: float, fuego: float)
 signal vaciada(rejilla: RejillaCalor, carbon: float)
 
-const CAPAS := (1 << 0) | (1 << 1)
+const CAPAS := Capas.MIRA
 
 ## Carbón que cabe en la pala, en celdas llenas de la rejilla.
 @export var capacidad := 1.2

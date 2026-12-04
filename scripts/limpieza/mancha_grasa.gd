@@ -63,9 +63,8 @@ func _actualizar_trapo() -> void:
 	var con_trapo: bool = cinturon == null or cinturon.tiene_en_mano(&"trapo")
 	_limpiar.is_disabled = not con_trapo
 	display_name = "MANCHA_grasa" if con_trapo else "MANCHA_grasa_sin_trapo"
-	var jugador := get_tree().get_first_node_in_group("Player")
-	var pic = jugador.get("player_interaction_component") if jugador else null
-	if pic and pic.get("interactable") == self and pic.has_method("_rebuild_interaction_prompts"):
+	var pic := Jugador.interaccion(get_tree())
+	if pic and Jugador.mirado(get_tree()) == self and pic.has_method("_rebuild_interaction_prompts"):
 		pic._rebuild_interaction_prompts()
 
 

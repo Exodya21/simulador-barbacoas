@@ -24,11 +24,10 @@ func _ready() -> void:
 
 
 ## Llamado por la BasicInteraction (F).
-func interact(player_interaction_component = null) -> void:
+func interact(_player_interaction_component = null) -> void:
 	var herencia := get_node_or_null("/root/Herencia")
 	if herencia and not herencia.gastar(tipo.coste_compra):
-		if player_interaction_component and player_interaction_component.has_method("send_hint"):
-			player_interaction_component.send_hint(null, tr("AVISO_sin_dinero_carne"))
+		Jugador.avisar(get_tree(), "AVISO_sin_dinero_carne")
 		return
 	comprar()
 

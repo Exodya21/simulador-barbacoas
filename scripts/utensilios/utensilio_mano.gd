@@ -147,8 +147,8 @@ func _dejar_en_mundo(donde: Transform3D, empuje: Vector3) -> void:
 	cuerpo.set_script(load(SCRIPT_SUELTO))
 	cuerpo.set("utensilio", self)
 	cuerpo.set("display_name", "CINTURON_%s" % id)
-	cuerpo.collision_layer = 1 << 1
-	cuerpo.collision_mask = (1 << 0) | (1 << 1)
+	cuerpo.collision_layer = Capas.INTERACTUABLES
+	cuerpo.collision_mask = Capas.MIRA
 	cuerpo.mass = 0.6
 	cuerpo.continuous_cd = true
 	var caja := _caja_modelo()
@@ -236,19 +236,12 @@ func jugador_lleva_algo() -> bool:
 		return true
 	if _camara == null:
 		return false
-	for nodo in get_tree().get_nodes_in_group("Player"):
-		var componente := nodo.find_child("PlayerInteractionComponent", true, false)
-		if componente and componente.get("is_carrying"):
-			return true
-	return false
+	return Jugador.lleva_algo(get_tree())
 
 
 ## Aviso abajo a la izquierda, como los de Cogito.
 func avisar(clave: String) -> void:
-	var jugador := get_tree().get_first_node_in_group("Player")
-	var pic = jugador.get("player_interaction_component") if jugador else null
-	if pic and pic.has_method("send_hint"):
-		pic.send_hint(null, tr(clave))
+	Jugador.avisar(get_tree(), clave)
 
 
 func _inventario_abierto() -> bool:

@@ -9,7 +9,7 @@ extends UtensilioMano
 
 signal prendida(chimenea: ChimeneaEncendido)
 
-const CAPAS := (1 << 0) | (1 << 1)
+const CAPAS := Capas.MIRA
 
 ## Distancia máxima (m) desde la cámara a la que llega la llama.
 @export var alcance := 1.6

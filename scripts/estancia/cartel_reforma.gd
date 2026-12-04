@@ -87,12 +87,4 @@ func interact(_player_interaction_component = null) -> void:
 		return
 	var motivo: String = h.motivo(reforma_id)
 	if not h.reformar(reforma_id):
-		_avisar(motivo)
-
-
-func _avisar(texto: String) -> void:
-	_aviso.text = texto
-	_aviso.visible = true
-	await get_tree().create_timer(2.5).timeout
-	if is_instance_valid(_aviso):
-		_aviso.visible = false
+		AvisoFlotante.mostrar(_aviso, motivo, 2.5)

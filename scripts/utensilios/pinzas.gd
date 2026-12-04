@@ -27,10 +27,10 @@ signal vuelta_terminada(cuerpo: RigidBody3D, resultado: MinijuegoVuelta.Resultad
 
 const GRUPO := "pinzas"
 ## Capas de física (Cogito): 1 entorno, 2 objetos con los que se interactúa.
-const CAPA_ENTORNO := 1 << 0
-const CAPA_INTERACTUABLES := 1 << 1
+const CAPA_ENTORNO := Capas.ENTORNO
+const CAPA_INTERACTUABLES := Capas.INTERACTUABLES
 ## La bandeja de la mano izquierda y lo que lleva.
-const CAPA_BANDEJA := BandejaMano.CAPA_EN_MANO
+const CAPA_BANDEJA := Capas.BANDEJA_MANO
 const GRUPO_COMIDA := "comida"
 ## Distancia horizontal (m) para considerar que una pieza está apilada sobre otra.
 const RADIO_PILA := 0.1

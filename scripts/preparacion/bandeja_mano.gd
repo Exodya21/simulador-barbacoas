@@ -16,12 +16,11 @@ signal comida_puesta(cuerpo: RigidBody3D)
 signal comida_quitada(cuerpo: RigidBody3D)
 
 const GRUPO := "bandeja_mano"
-## Capa de física de la bandeja en la mano y de lo que lleva (capa 8,
-## «BandejaMano»): ningún cuerpo la tiene en su máscara, así que no choca con
-## el jugador (máscara 1 y 6) ni con nada; solo la ven los rayos de las pinzas
-## y del salero, que la piden a propósito.
-const CAPA_EN_MANO := 1 << 7
-const CAPA_MUNDO := 1 << 1
+## Capa de física de la bandeja en la mano y de lo que lleva (ver Capas):
+## no choca con el jugador ni con nada; solo la ven los rayos de las pinzas y
+## del salero, que la piden a propósito.
+const CAPA_EN_MANO := Capas.BANDEJA_MANO
+const CAPA_MUNDO := Capas.INTERACTUABLES
 ## Medio tamaño de la superficie de la bandeja (m).
 const MEDIDA := Vector2(0.19, 0.14)
 ## Huecos para la comida, en coordenadas de la bandeja.
@@ -105,7 +104,7 @@ func coger() -> bool:
 	reparent(camara, false)
 	colocar_en_mano()
 	_coger.set("is_disabled", true)
-	_avisar("BANDEJA_ayuda")
+	Jugador.avisar(get_tree(), "BANDEJA_ayuda")
 	return true
 
 
@@ -117,12 +116,12 @@ func dejar() -> bool:
 	var espacio := get_world_3d().direct_space_state
 	var origen := camara.global_position
 	var delante := -camara.global_basis.z
-	var consulta := PhysicsRayQueryParameters3D.create(origen, origen + delante * alcance_dejar, 1 | CAPA_MUNDO)
+	var consulta := PhysicsRayQueryParameters3D.create(origen, origen + delante * alcance_dejar, Capas.MIRA)
 	consulta.exclude = _cuerpos_comida()
 	var golpe := espacio.intersect_ray(consulta)
 	if golpe.is_empty() or (golpe.normal as Vector3).y < 0.7:
 		var sitio := origen + Vector3(delante.x, 0, delante.z).normalized() * 0.7
-		var abajo := PhysicsRayQueryParameters3D.create(sitio, sitio + Vector3.DOWN * 3.0, 1 | CAPA_MUNDO)
+		var abajo := PhysicsRayQueryParameters3D.create(sitio, sitio + Vector3.DOWN * 3.0, Capas.MIRA)
 		abajo.exclude = consulta.exclude
 		golpe = espacio.intersect_ray(abajo)
 		if golpe.is_empty():
@@ -193,7 +192,7 @@ func quitar(cuerpo: RigidBody3D) -> void:
 		return
 	cuerpo.reparent(get_tree().current_scene, true)
 	cuerpo.collision_layer = cuerpo.get_meta("capa_original", CAPA_MUNDO)
-	cuerpo.collision_mask = cuerpo.get_meta("mascara_original", 3)
+	cuerpo.collision_mask = cuerpo.get_meta("mascara_original", Capas.MIRA)
 	cuerpo.remove_meta("capa_original")
 	cuerpo.remove_meta("mascara_original")
 	cuerpo.remove_meta("en_bandeja")
@@ -243,9 +242,3 @@ func _cuerpos_comida() -> Array[RID]:
 		rids.append(c.get_rid())
 	return rids
 
-
-func _avisar(clave: String) -> void:
-	var jugador := get_tree().get_first_node_in_group("Player")
-	var pic = jugador.get("player_interaction_component") if jugador else null
-	if pic and pic.has_method("send_hint"):
-		pic.send_hint(null, tr(clave))
