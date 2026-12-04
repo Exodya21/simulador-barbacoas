@@ -22,4 +22,6 @@ area: Arte
 
 Hecho en `dev`: commit `69fdde1`, subido a `origin/dev` (`d172f22..69fdde1`) el 27-11-2026. **Pendiente:** el playtest del usuario.
 
+**Ajuste (04-12-2026):** `estancia.gd` se parte en `PlanoEstancia`, `EstanciaPiezas` y un archivo por zona en `scripts/estancia/zonas/`, sin cambiar el escenario. En `dev`, sin commit todavía → [[2026-12-04 Clases grandes partidas por responsabilidad]]
+
 Relacionado: [[Modelos 3D]] · [[2026-11-23 Modelos propios con scripts de Blender]] · [[2026-11-27 Historia de la estancia heredada del abuelo]] · [[2026-11-27]]
