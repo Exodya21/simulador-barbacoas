@@ -16,7 +16,10 @@ area: Técnico
 
 **Motivo:** la auditoría las marcó como API engañosa: `seleccionar(i)` deseleccionaba si el hueco ya estaba elegido, y `jugador_lleva_algo()` ya significaba también «inventario abierto».
 
-**Alternativas descartadas:** (pendiente de confirmar)
+**Alternativas descartadas:**
+- Dejar `seleccionar(i)` como estaba y solo explicarlo mejor en el comentario: el nombre seguiría engañando (ya hizo fallar una prueba).
+- Un parámetro, `seleccionar(i, alternar := false)`: un booleano esconde en la llamada lo que hace; dos funciones con nombre propio se leen mejor.
+- Para `puede_usarse()`, mantener `jugador_lleva_algo()` y añadir aparte `inventario_abierto()`: habría que comprobar dos cosas en cada utensilio y es fácil olvidarse de una; una sola función con todas las condiciones es más segura.
 
 **Pruebas:** `test_cinturon` (93) tiene una comprobación nueva: seleccionar dos veces el mismo hueco lo deja en la mano.
 
