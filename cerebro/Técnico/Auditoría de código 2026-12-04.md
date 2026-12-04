@@ -30,10 +30,11 @@ Se revisó el código nuestro de `dev` en el commit `dc9d38f` (unas 7.700 línea
    - → **Hecho** (04-12-2026, commit `82df5fd` subido a `origin/dev`): `estancia.gd` 126 líneas (con `PlanoEstancia`, `EstanciaPiezas` y un archivo por zona en `scripts/estancia/zonas/`), `rejilla_calor.gd` 363 (lo que se ve va a `RejillaDibujo`), `utensilio_mano.gd` 194 (escena `utensilio_suelto.tscn`) y `pinzas.gd` 264 (`VueltaEnElAire` y `BarraMinijuego.mostrar_resultado_de()`) → [[2026-12-04 Clases grandes partidas por responsabilidad]]
 4. Los números de capa están repetidos en 7 archivos: hay que crear una clase de constantes `Capas`. → **Hecho** (04-12-2026, commit `a966417` subido a `origin/dev`): clase `Capas` → [[2026-12-04 Capas y avisos al jugador en clases comunes]]
 5. Los avisos al jugador (`Player → player_interaction_component → send_hint`) están copiados en 9 sitios, con 27 accesos con `get`/`has_method`/`set`: hace falta una función común (un autoload `Avisos`). → **Hecho** (04-12-2026, commit `a966417` subido a `origin/dev`): en vez del autoload, clases estáticas `Jugador` y `AvisoFlotante` → [[2026-12-04 Capas y avisos al jugador en clases comunes]]
-6. Los autoloads se buscan por texto con `get_node_or_null("/root/…")` 13 veces para `Cinturon` y más para `Herencia` y `Depuracion`: mejor un acceso tipado.
+6. Los autoloads se buscan por texto con `get_node_or_null("/root/…")` 13 veces para `Cinturon` y más para `Herencia` y `Depuracion`: mejor un acceso tipado. → **Hecho** (04-12-2026, en `dev`, sin commit todavía): clase estática `Globales` y nombres de clase `EstadoCinturon`, `EstadoHerencia`, `EstadoDepuracion` y `EstadoEquipo`; fuera los 24 accesos por texto de 14 archivos → [[2026-12-04 Acceso tipado a los autoloads con Globales]]
 7. API engañosa:
    - `Cinturon.seleccionar(i)` deselecciona si el hueco ya estaba elegido: separarlo en `seleccionar` y `alternar`.
    - `jugador_lleva_algo()` ya significa también «inventario abierto»: renombrarla a `puede_usarse()`.
+   - → **Hecho** (04-12-2026, en `dev`, sin commit todavía): `seleccionar`, `alternar` y `manos_libres` en `Cinturon`, y `puede_usarse()` en `UtensilioMano` → [[2026-12-04 Seleccionar y alternar separados en el cinturón]]
 8. Hay 16 señales que nadie conecta (`cortado`, `salada`, `vendida`, `volcada`…): decidir si se usan para el audio o la puntuación, o quitarlas.
 
 ## Prioridad baja (limpieza)
@@ -46,8 +47,8 @@ Se revisó el código nuestro de `dev` en el commit `dc9d38f` (unas 7.700 línea
 ## Orden recomendado
 1. Primero 1 y 2 (hechos el 04-12-2026, commit `9dfa29c` subido a `origin/dev`).
 2. Después 4 y 5, que son baratos (hechos el 04-12-2026, commit `a966417` subido a `origin/dev`).
-3. Lo demás poco a poco, y partir `estancia.gd` antes de añadir más zonas (3 y 12 hechos el 04-12-2026, commit `82df5fd` subido a `origin/dev`).
+3. Lo demás poco a poco, y partir `estancia.gd` antes de añadir más zonas (3 y 12 hechos el 04-12-2026, commit `82df5fd` subido a `origin/dev`; 6 y 7 hechos el 04-12-2026 en `dev`, sin commit todavía).
 
-**Quedan pendientes:** 6, 7, 8, 9, 10, 11 y 13.
+**Quedan pendientes:** 8, 9, 10, 11 y 13.
 
 Relacionado: [[Arquitectura]] · [[Roadmap]] · [[2026-12-04]]
