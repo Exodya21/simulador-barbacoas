@@ -44,7 +44,7 @@ Se revisó el código nuestro de `dev` en el commit `dc9d38f` (unas 7.700 línea
     - La prueba fija la semilla de las pinzas (`SEMILLA = 20261204`): el minijuego y el tiro salen igual en cada ejecución.
     - La comprobación es lo que significa «mal» en el juego: la pieza sale de la parrilla y deja de cocinarse (`cara_apoyada == -1`), caiga donde caiga.
     - 10 de 10 ejecuciones seguidas en verde.
-    - Queda una pregunta de diseño: [[Mecánicas]] dice que con «mal» la comida «cae al suelo», pero puede quedar encima de otra cosa. Si se quiere que siempre llegue al suelo, hay que cambiar el juego, no la prueba.
+    - Queda una pregunta de diseño: [[Mecánicas]] dice que con «mal» la comida «cae al suelo», pero puede quedar encima de otra cosa. Si se quiere que siempre llegue al suelo, hay que cambiar el juego, no la prueba. → Resuelta el 04-12-2026: se queda donde caiga, como ya está; no se cambia nada → [[2026-12-04 Con mal en las pinzas la comida se queda donde caiga]]
 11. Las pruebas dependen de posiciones del patio. → **Hecho** (04-12-2026, commit `509fed5` subido a `origin/dev`):
     - Marcador nuevo `ZonaLibre` (`Marker3D`) en `escenas/patio_prueba.tscn`, en (-2, 0, 1), un sitio del suelo despejado.
     - `PruebaBase.zona_libre(desplazamiento)` da posiciones relativas al marcador y `comprobar_despejado(punto, radio)` comprueba con una consulta de física que allí solo está el suelo; si alguien reordena el patio, la prueba dice qué estorba. Probado: con radio 1 m detecta la `CajaComida` de al lado.

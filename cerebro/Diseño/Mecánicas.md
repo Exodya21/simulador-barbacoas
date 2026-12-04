@@ -29,7 +29,7 @@ Lista de mecánicas, sacada de la [[Demo jardín con parrilla]]. Cada una se pue
 - Dar la vuelta → **minijuego de precisión** con las pinzas (hecho en la F1). Con la comida cogida (clic izquierdo mantenido), el clic derecho abre una barra con una línea que sube y baja, y una zona perfecta aleatoria. Al soltar el clic izquierdo, la línea se para:
   - Perfecto: vuelta perfecta en el sitio.
   - Bien: se escurre de las pinzas y cae del lado bueno con una probabilidad del 80 % junto a la zona perfecta al 30 % en el borde.
-  - Mal: sale despedida y **la comida cae al suelo**.
+  - Mal: sale despedida y **la comida cae al suelo**, o se queda donde caiga (encima de la obra de la parrilla o del saco de carbón): lo que cuenta es que sale de la parrilla y deja de cocinarse → [[2026-12-04 Con mal en las pinzas la comida se queda donde caiga]]
   - Al soltar, la comida da un **salto con dos vueltas** (0,65 s) y cae según el resultado → [[2026-11-23 Animación de salto al dar la vuelta]]
   - → [[2026-11-23 Minijuego de dar la vuelta]] · [[2026-11-23 Coger con clic mantenido]]
 - Mover con las pinzas: la comida va al punto al que apuntas (hasta 1,8 m) y se queda ahí al soltar → [[2026-11-23 Las pinzas colocan la comida donde apuntas]]
@@ -73,7 +73,7 @@ Ratón mirar · WASD caminar · Mayús correr · Clic o E usar · 1–5 cambiar 
 - [ ] Clima: el viento ya está en el sistema de fuego; ¿lluvia?
 - [ ] ¿Cómo encajan la manivela y los módulos de la demo con el core loop del tablero?
 - [x] ¿Qué pasa con la comida que cae al suelo (sucia, se tira, penaliza la nota)? → resuelto: [[2026-11-23 Comida caída al suelo sucia, mancha y basura]]
-- [ ] Con «mal» en el minijuego, ¿la comida tiene que llegar siempre al suelo? Ahora sale de la parrilla y deja de cocinarse, pero puede quedarse encima de la obra de la parrilla o del saco de carbón. Si tiene que llegar siempre al suelo, hay que cambiar el juego (pregunta para el usuario, salió del punto 10 de la [[Auditoría de código 2026-12-04]])
+- [x] Con «mal» en el minijuego, ¿la comida tiene que llegar siempre al suelo? Ahora sale de la parrilla y deja de cocinarse, pero puede quedarse encima de la obra de la parrilla o del saco de carbón. Si tiene que llegar siempre al suelo, hay que cambiar el juego (pregunta para el usuario, salió del punto 10 de la [[Auditoría de código 2026-12-04]]) → resuelto (04-12-2026): no, se queda donde caiga, como ya está → [[2026-12-04 Con mal en las pinzas la comida se queda donde caiga]]
 - [ ] ¿La velocidad de la línea del minijuego sube con la dificultad o con el tipo de comida? → [[Comida en el suelo y dificultad del minijuego]]
 - [ ] Perro callejero que se pasea, pilla comida al vuelo y roba si no le das (para más adelante) → [[Perro callejero]]
 - [ ] Escopeta de balines heredada del abuelo para cazar palomas (muslitos para la parrilla) y palomas que vienen a robar comida, a espantar o matar; sin decidir, toca la clasificación por violencia → [[Escopeta de balines y palomas]]
