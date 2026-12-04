@@ -1,7 +1,7 @@
 ---
 tipo: decision
 fecha: 2026-12-04
-hora: 21:36
+hora: 22:36
 estado: aceptada
 area: Técnico
 ---

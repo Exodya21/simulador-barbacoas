@@ -50,13 +50,18 @@ Se revisó el código nuestro de `dev` en el commit `dc9d38f` (unas 7.700 línea
     - `PruebaBase.zona_libre(desplazamiento)` da posiciones relativas al marcador y `comprobar_despejado(punto, radio)` comprueba con una consulta de física que allí solo está el suelo; si alguien reordena el patio, la prueba dice qué estorba. Probado: con radio 1 m detecta la `CajaComida` de al lado.
     - Sin coordenadas fijas del patio en `test_cinturon`, `test_jugador_comida`, `test_limpieza`, `test_parrilla` y `test_fuego`. Las pruebas unitarias de `RejillaCalor` siguen con coordenadas locales de la rejilla, que no dependen del patio.
 12. `rayo_mira` está duplicado entre `utensilio_mano.gd` y `pinzas.gd`. → **Hecho** (04-12-2026, commit `82df5fd` subido a `origin/dev`): las pinzas usan el `rayo_mira` de `UtensilioMano` → [[2026-12-04 Clases grandes partidas por responsabilidad]]
-13. Paleta poco usada.
+13. Paleta poco usada. → **Hecho** (04-12-2026, commit `9ca841c` subido a `origin/dev`):
+    - Regla nueva en `scripts/paleta.gd`: ningún color suelto en el código; se usa `Paleta` o una constante con nombre (los del escenario, en `EstanciaPiezas`), y para la interfaz con transparencia `Color(Paleta.CARBON, 0.8)`.
+    - Los colores de la paleta escritos a mano (bandeja de venta, cartel de obra, HUD de la estancia, caja de producto, tranquera, pala e interfaz) pasan a `Paleta`; en la interfaz el valor cambia menos de un 1 %.
+    - Los 28 colores sueltos de las zonas de la estancia y la conservadora pasan a constantes `C_*` en `EstanciaPiezas`.
+    - `test_ayudantes` (16) falla si encuentra un color hex suelto fuera de una constante, con el archivo y la línea.
+    - La huella de la estancia es idéntica; pasan las 13 pruebas; la partida real no cambia (md5) → [[2026-12-04 Ningún color suelto en el código]]
 
 ## Orden recomendado
 1. Primero 1 y 2 (hechos el 04-12-2026, commit `9dfa29c` subido a `origin/dev`).
 2. Después 4 y 5, que son baratos (hechos el 04-12-2026, commit `a966417` subido a `origin/dev`).
-3. Lo demás poco a poco, y partir `estancia.gd` antes de añadir más zonas (3 y 12 hechos el 04-12-2026, commit `82df5fd` subido a `origin/dev`; 6 y 7 hechos el 04-12-2026, commit `4471b8e` subido a `origin/dev`; 8 y 9 hechos el 04-12-2026, commit `2a14581` subido a `origin/dev`; 10 y 11 hechos el 04-12-2026, commit `509fed5` subido a `origin/dev`).
+3. Lo demás poco a poco, y partir `estancia.gd` antes de añadir más zonas (3 y 12 hechos el 04-12-2026, commit `82df5fd` subido a `origin/dev`; 6 y 7 hechos el 04-12-2026, commit `4471b8e` subido a `origin/dev`; 8 y 9 hechos el 04-12-2026, commit `2a14581` subido a `origin/dev`; 10 y 11 hechos el 04-12-2026, commit `509fed5` subido a `origin/dev`; 13 hecho el 04-12-2026, commit `9ca841c` subido a `origin/dev`).
 
-**Queda pendiente:** solo el 13 (la paleta de colores, que se usa poco).
+**Conclusión:** ya están hechos los 13 puntos de la auditoría. No queda nada pendiente.
 
 Relacionado: [[Arquitectura]] · [[Roadmap]] · [[2026-12-04]]
