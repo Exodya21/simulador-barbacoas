@@ -159,7 +159,7 @@ func _patio_chimenea_y_abanico() -> void:
 	comprobar(chimenea.estado == 3, "en el suelo sigue prendiendo y se pone al rojo")
 	comprobar(chimenea.recoger() and cinturon.en_mano() == &"chimenea", "con F se recoge la chimenea a la mano")
 
-	chimenea.usar(Vector3(0, 0.3, 4))
+	chimenea.usar(zona_libre(Vector3(2, 0.3, 3)))
 	comprobar(chimenea.estado == 3 and rejilla.carbon_total() == 0.0, "apuntando fuera de la parrilla no vuelca")
 	var punto: Vector3 = rejilla.to_global(Vector3(-0.4, 0, 0))
 	var volcadas := contar_senal(chimenea.volcada)
@@ -196,5 +196,5 @@ func _patio_chimenea_y_abanico() -> void:
 	comprobar(pala.carga == 0.0 and rejilla.carbon[i_otro] > 0.1, "y las echa donde apuntas (%.2f)" % rejilla.carbon[i_otro])
 	pala.usar(saco.global_position, saco)
 	comprobar(pala.carga > 1.0 and pala.fuego_carga == 0.0, "en el saco coge carbón crudo")
-	pala.usar(Vector3(0, 0.3, 4))
+	pala.usar(zona_libre(Vector3(2, 0.3, 3)))
 	comprobar(pala.carga > 1.0, "fuera de la parrilla no lo tira")

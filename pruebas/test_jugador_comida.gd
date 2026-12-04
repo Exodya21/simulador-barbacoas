@@ -16,9 +16,10 @@ func _ejecutar() -> void:
 	comprobar(h.collision_mask & h.collision_layer != 0, "la comida choca con otra comida")
 
 	# Andar hacia una hamburguesa en el suelo y pasar por encima.
-	jugador.global_position = Vector3(-2.0, 0.9, 2.0)
+	comprobar_despejado(zona_libre())
+	jugador.global_position = zona_libre(Vector3(0, 0.9, 1.0))
 	h.global_basis = Basis()
-	h.global_position = Vector3(-2.0, 0.05, 1.2)
+	h.global_position = zona_libre(Vector3(0, 0.05, 0.2))
 	await esperar_fisica(1.0)
 	var antes := h.global_position
 	Input.action_press("forward")

@@ -169,7 +169,8 @@ func _ejecutar() -> void:
 	# Manchas: solo con el trapo en la mano.
 	var mancha: Node = load("res://escenas/limpieza/mancha_grasa.tscn").instantiate()
 	current_scene.add_child(mancha)
-	mancha.global_position = Vector3(-2, 0, 1)
+	comprobar_despejado(zona_libre())
+	mancha.global_position = zona_libre()
 	var limpiar: Node = mancha.get_node("Limpiar")
 	comprobar(not limpiar.is_disabled, "con el trapo en la mano se puede limpiar")
 	cinturon.sacar(&"pinzas")

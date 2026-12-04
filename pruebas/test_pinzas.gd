@@ -5,6 +5,8 @@ extends PruebaBase
 ## resultado.
 
 const R := MinijuegoVuelta.Resultado
+## Semilla del azar de las pinzas en esta prueba.
+const SEMILLA := 20261204
 
 var pinzas: Node3D
 var camara: Camera3D
@@ -21,6 +23,8 @@ func _ejecutar() -> void:
 	comprobar(pinzas != null, "hay pinzas en el patio")
 	if pinzas == null:
 		return
+	# Azar fijo: el minijuego y el tiro de «mal» salen igual en cada ejecución.
+	pinzas.rng.seed = SEMILLA
 	camara = root.get_viewport().get_camera_3d()
 	rejilla = current_scene.get_node("Parrilla/RejillaCalor")
 	rejilla.encender_dos_zonas()  # el patio empieza frío
@@ -173,4 +177,7 @@ func _vuelta_mal() -> void:
 	var horizontal := Vector2(h.linear_velocity.x, h.linear_velocity.z).length()
 	comprobar(horizontal > 1.5, "con mal sale despedida (%.1f m/s)" % horizontal)
 	await esperar_fisica(2.0)
-	comprobar(h.global_position.y < 0.3, "con mal acaba en el suelo (cae en %s)" % h.global_position)
+	# Con «mal» la pieza se pierde: sale de la parrilla y deja de cocinarse
+	# (puede acabar en el suelo o encima de algo, según hacia dónde salga).
+	comprobar(not rejilla.esta_sobre(h.global_position, 0.05), "con mal sale de la parrilla (cae en %s)" % h.global_position)
+	comprobar(h.get_node("Coccion").cara_apoyada == -1, "y ya no se cocina")

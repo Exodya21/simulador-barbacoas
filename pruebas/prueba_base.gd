@@ -77,3 +77,32 @@ func contar_senal(senal: Signal) -> Array[int]:
 	senal.connect((func() -> void: cuenta[0] += 1).unbind(argumentos))
 	return cuenta
 
+
+## Punto del suelo despejado del patio de prueba (marcador «ZonaLibre») más
+## `desplazamiento`. Las pruebas que dejan caer cosas o colocan al jugador lo
+## usan en vez de coordenadas fijas: si se reordena el patio, basta con mover
+## el marcador a un sitio libre.
+func zona_libre(desplazamiento := Vector3.ZERO) -> Vector3:
+	var marca := current_scene.get_node_or_null("ZonaLibre") as Node3D
+	if marca == null:
+		comprobar(false, "el patio de prueba no tiene el marcador ZonaLibre")
+		return desplazamiento
+	return marca.global_position + desplazamiento
+
+
+## Comprueba que alrededor de `punto` (en el suelo) no hay nada más que el
+## suelo, para que un patio reordenado dé un fallo claro y no uno raro.
+func comprobar_despejado(punto: Vector3, radio := 0.5) -> void:
+	var esfera := SphereShape3D.new()
+	esfera.radius = radio
+	var consulta := PhysicsShapeQueryParameters3D.new()
+	consulta.shape = esfera
+	consulta.transform = Transform3D(Basis(), Vector3(punto.x, punto.y + radio + 0.05, punto.z))
+	consulta.collision_mask = Capas.MIRA
+	var estorbos := PackedStringArray()
+	for golpe in root.get_world_3d().direct_space_state.intersect_shape(consulta, 16):
+		var cuerpo: Node = golpe.collider
+		if cuerpo and not cuerpo.is_in_group("suelo"):
+			estorbos.append(String(cuerpo.name))
+	comprobar(estorbos.is_empty(), "el sitio de la prueba en %s está despejado (estorba: %s)" % [punto, ", ".join(estorbos)])
+

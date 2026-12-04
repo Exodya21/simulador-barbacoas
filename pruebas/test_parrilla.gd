@@ -36,6 +36,7 @@ func _ejecutar() -> void:
 	comprobar(coccion.cara_apoyada == C.ARRIBA, "tras dar la vuelta, toca la que era la cara de arriba (cara %d)" % coccion.cara_apoyada)
 
 	# Fuera de la parrilla deja de cocinarse.
-	hamburguesa.global_position = Vector3(0, 0.3, 4)
+	comprobar_despejado(zona_libre(Vector3(2, 0, 3)))
+	hamburguesa.global_position = zona_libre(Vector3(2, 0.3, 3))
 	await esperar_fisica(1.0)
 	comprobar(coccion.cara_apoyada == -1, "en el suelo no toca ninguna rejilla")

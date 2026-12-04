@@ -221,6 +221,9 @@ alimento = ExtResource("36_pimiento")
 tipo = ExtResource("37_pimiento")
 color_caja = Color(0.541, 0.353, 0.231, 1)
 
+[node name="ZonaLibre" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 1)
+
 [node name="CinturonHud" parent="." unique_id=1478316832 instance=ExtResource("12_cinturon")]
 
 [editable path="CajaComida"]

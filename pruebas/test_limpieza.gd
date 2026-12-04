@@ -16,11 +16,12 @@ func _ejecutar() -> void:
 
 	# Cruda (sin pasar por la parrilla) se ensucia, pero no mancha el suelo.
 	var cruda := current_scene.get_node("Hamburguesa2") as RigidBody3D
-	cruda.global_position = Vector3(-2.0, 0.6, -1.0)
+	comprobar_despejado(zona_libre(Vector3(0, 0, -2.0)))
+	cruda.global_position = zona_libre(Vector3(0, 0.6, -2.0))
 	await esperar_fisica(1.5)
 	comprobar(cruda.get_node("Suciedad").sucia, "la comida cruda que cae al suelo se ensucia")
 	comprobar(get_nodes_in_group("mancha_grasa").is_empty(), "la comida cruda que cae no mancha el suelo")
-	cruda.global_position = Vector3(6, 0.5, 6)
+	cruda.global_position = zona_libre(Vector3(8, 0.5, 5))
 
 	# Pasa por la parrilla encendida, cae al suelo: se ensucia y deja una mancha.
 	var h := current_scene.get_node("Hamburguesa1") as RigidBody3D
@@ -30,7 +31,8 @@ func _ejecutar() -> void:
 	h.global_position = rejilla.to_global(Vector3(-0.6, 0.03, 0))
 	await esperar_fisica(1.0)
 	comprobar(h.get_node("Coccion").paso_por_parrilla, "al apoyarla en la parrilla encendida queda marcada")
-	h.global_position = Vector3(-2.0, 0.6, 1.0)
+	comprobar_despejado(zona_libre())
+	h.global_position = zona_libre(Vector3(0, 0.6, 0))
 	await esperar_fisica(1.5)
 	comprobar(h.get_node("Suciedad").sucia, "al caer al suelo la comida se ensucia")
 	comprobar(ensuciadas[0] == 1, "ensuciarse emite la señal ensuciada")
@@ -39,7 +41,7 @@ func _ejecutar() -> void:
 	if manchas.is_empty():
 		return
 	var mancha := manchas[0] as Node3D
-	comprobar(mancha.global_position.distance_to(Vector3(-2.0, 0.0, 1.0)) < 0.3, "la mancha queda donde cayó, en el suelo")
+	comprobar(mancha.global_position.distance_to(zona_libre()) < 0.3, "la mancha queda donde cayó, en el suelo")
 
 	# La mancha no se va sola.
 	await esperar_fisica(2.0)
@@ -94,7 +96,7 @@ func _ejecutar() -> void:
 	await process_frame
 	comprobar(not is_instance_valid(mancha), "al limpiarla desaparece")
 	comprobar(is_equal_approx(jugador.LERP_SPEED, agarre), "al limpiarla bajo los pies, el jugador deja de resbalar")
-	jugador.global_position = Vector3(0, 0.9, 2)
+	jugador.global_position = zona_libre(Vector3(2, 0.9, 1))
 
 	# La comida sucia se tira a la basura.
 	var basura := current_scene.get_node("Basura") as Node3D
