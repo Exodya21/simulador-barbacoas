@@ -7,6 +7,13 @@ actualizado: 2026-11-27 22:33
 
 Registro de todo lo que cambia en el proyecto, de lo más reciente a lo más antiguo. Lo escribe **el Documentador**, el agente de Claude definido en `.claude/agents/documentador.md`. Cada decisión tiene además su nota en `Decisiones/`.
 
+## 2026-12-04
+- **20:48** · Documentación · Arquitectura al día con la capa 8 de la bandeja y el guardado del cinturón; ajuste anotado en [[2026-11-30 Bandeja en la mano izquierda y comida solo con pinzas]]; auditoría enlazada desde la portada → [[Arquitectura]] · [[00 Inicio]]
+- **20:48** · Técnico · Rama `dev` (sin commit): arreglados los dos fallos de la auditoría; `test_preparacion` (53) y `test_cinturon` (92); las pruebas usan `user://prueba_partida.cfg` y no tocan la partida real (comprobado con md5); pasan las 12 pruebas → [[2026-12-04]]
+- **20:48** · Decisión · El cinturón y el inventario se guardan en `user://estancia.cfg` (sección `[cinturon]`) y lo tirado al salir vuelve al inventario → [[2026-12-04 El cinturón y el inventario se guardan en la partida]]
+- **20:48** · Decisión · La bandeja y su comida pasan de la capa 6 («NPC», en la máscara del jugador) a la capa 8 «BandejaMano»; ajusta a [[2026-11-30 Bandeja en la mano izquierda y comida solo con pinzas]] → [[2026-12-04 La bandeja usa su propia capa de física]]
+- **20:48** · Técnico · Auditoría de código de `dev` (commit `dc9d38f`, unas 7.700 líneas sin Cogito) a petición del usuario: 2 fallos de prioridad alta (arreglados), 6 puntos de diseño y 5 de limpieza pendientes → [[Auditoría de código 2026-12-04]]
+
 ## 2026-11-30
 - **22:38** · Documentación · Regla nueva en Arquitectura: toda interacción de Cogito creada por código necesita `owner` = el `CogitoObject`, y las pruebas deben pasar por `interact`; arreglo anotado en [[2026-11-28 Soltar y recoger utensilios con G y F]] → [[Arquitectura]]
 - **22:38** · Técnico · Rama `dev` (sin commit): arreglado que F no recogía los utensilios soltados con G; la `BasicInteraction` creada en `UtensilioMano._dejar_en_mundo()` no tenía `owner` y Cogito no la encontraba. `test_cinturon` (86) recorre ahora el camino real con `interact`; pasan las 12 pruebas → [[2026-11-30]]

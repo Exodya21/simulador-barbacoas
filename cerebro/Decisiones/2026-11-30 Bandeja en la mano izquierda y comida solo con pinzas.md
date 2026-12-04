@@ -26,6 +26,8 @@ Palabras del usuario: «tendria que poner en una bandeja para llevar la comida a
 
 **Pendiente:** no se obliga a usar la bandeja; con las pinzas aún se puede llevar una pieza suelta. Queda abierto si se debe obligar.
 
+**Ajustada por:** [[2026-12-04 La bandeja usa su propia capa de física]] (la capa 6 es «NPC» y está en la máscara del jugador; ahora es la capa 8 «BandejaMano»).
+
 **Ajusta a:** [[2026-11-28 Mano derecha para los utensilios e izquierda para el fernet]] (la mano izquierda también lleva la bandeja).
 
 Relacionado: [[2026-11-30 Filete cortado del lomo alto y salado por las dos caras]] · [[2026-11-23 Las pinzas colocan la comida donde apuntas]] · [[2026-11-24 La comida no choca con el jugador]] · [[2026-11-27 Vender en bandeja y comprar en conservadora]] · [[Mecánicas]] · [[2026-11-30]]

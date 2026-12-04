@@ -29,6 +29,7 @@ Simulador de barbacoas 3D en **primera persona**, estilo **low-poly**, hecho con
 **Técnico**
 - [[Stack]]
 - [[Arquitectura]]
+- [[Auditoría de código 2026-12-04]]
 - [[Repositorio y ramas]]
 - [[Skills de Claude]]
 
