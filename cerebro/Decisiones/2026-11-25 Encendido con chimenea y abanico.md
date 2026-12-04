@@ -1,7 +1,7 @@
 ---
 tipo: decision
 fecha: 2026-11-25
-hora: 22:25
+hora: 23:25
 estado: aceptada
 area: Diseño
 ---
