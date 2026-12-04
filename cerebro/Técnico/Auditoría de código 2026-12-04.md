@@ -27,8 +27,8 @@ Se revisó el código nuestro de `dev` en el commit `dc9d38f` (unas 7.700 línea
    - `rejilla_calor.gd` (510): separar la simulación de lo que pinta.
    - `utensilio_mano.gd` (256): el estado «suelto» debería ser una escena `.tscn` y no un `set_script` sobre `RigidBody3D.new()`.
    - `pinzas.gd` (320).
-4. Los números de capa están repetidos en 7 archivos: hay que crear una clase de constantes `Capas`. → **Hecho** (04-12-2026, en `dev` sin commit): clase `Capas` → [[2026-12-04 Capas y avisos al jugador en clases comunes]]
-5. Los avisos al jugador (`Player → player_interaction_component → send_hint`) están copiados en 9 sitios, con 27 accesos con `get`/`has_method`/`set`: hace falta una función común (un autoload `Avisos`). → **Hecho** (04-12-2026, en `dev` sin commit): en vez del autoload, clases estáticas `Jugador` y `AvisoFlotante` → [[2026-12-04 Capas y avisos al jugador en clases comunes]]
+4. Los números de capa están repetidos en 7 archivos: hay que crear una clase de constantes `Capas`. → **Hecho** (04-12-2026, commit `a966417` subido a `origin/dev`): clase `Capas` → [[2026-12-04 Capas y avisos al jugador en clases comunes]]
+5. Los avisos al jugador (`Player → player_interaction_component → send_hint`) están copiados en 9 sitios, con 27 accesos con `get`/`has_method`/`set`: hace falta una función común (un autoload `Avisos`). → **Hecho** (04-12-2026, commit `a966417` subido a `origin/dev`): en vez del autoload, clases estáticas `Jugador` y `AvisoFlotante` → [[2026-12-04 Capas y avisos al jugador en clases comunes]]
 6. Los autoloads se buscan por texto con `get_node_or_null("/root/…")` 13 veces para `Cinturon` y más para `Herencia` y `Depuracion`: mejor un acceso tipado.
 7. API engañosa:
    - `Cinturon.seleccionar(i)` deselecciona si el hueco ya estaba elegido: separarlo en `seleccionar` y `alternar`.
@@ -44,7 +44,7 @@ Se revisó el código nuestro de `dev` en el commit `dc9d38f` (unas 7.700 línea
 
 ## Orden recomendado
 1. Primero 1 y 2 (hechos el 04-12-2026, commit `9dfa29c` subido a `origin/dev`).
-2. Después 4 y 5, que son baratos (hechos el 04-12-2026 en `dev`, sin commit).
+2. Después 4 y 5, que son baratos (hechos el 04-12-2026, commit `a966417` subido a `origin/dev`).
 3. Lo demás poco a poco, y partir `estancia.gd` antes de añadir más zonas.
 
 Relacionado: [[Arquitectura]] · [[Roadmap]] · [[2026-12-04]]

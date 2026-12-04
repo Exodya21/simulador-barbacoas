@@ -19,4 +19,6 @@ area: Técnico
 - El autoload `Avisos` que proponía la auditoría: no aportaba nada porque no hay estado que guardar, había que registrarlo en `project.godot` y en las tres ramas, y las pruebas dependerían del orden de carga de los autoloads.
 - Dejar las copias como estaban: cada una podía fallar por su lado; por ejemplo, dos avisos seguidos podían hacer que el primero escondiera el segundo antes de tiempo.
 
+Hecho en `dev`, commit `a966417` («Auditoría: capas de física y avisos al jugador en clases comunes»), subido a `origin/dev` a petición del usuario.
+
 Relacionado: [[Auditoría de código 2026-12-04]] · [[Arquitectura]] · [[2026-12-04 La bandeja usa su propia capa de física]] · [[2026-12-04]]
