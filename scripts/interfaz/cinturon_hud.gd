@@ -28,7 +28,7 @@ var _fila: HBoxContainer
 func _ready() -> void:
 	layer = 4
 	_construir()
-	var cinturon := get_node_or_null("/root/Cinturon")
+	var cinturon := Globales.cinturon()
 	if cinturon:
 		cinturon.cambiado.connect(func(_i: int) -> void: actualizar())
 		# Con el inventario abierto, el cinturón se ve dentro de él.
@@ -85,7 +85,7 @@ func _construir() -> void:
 
 
 func actualizar() -> void:
-	var cinturon := get_node_or_null("/root/Cinturon")
+	var cinturon := Globales.cinturon()
 	for i in _huecos.size():
 		var id: StringName = cinturon.huecos[i] if cinturon else &""
 		var en_mano: bool = cinturon != null and cinturon.seleccionado == i

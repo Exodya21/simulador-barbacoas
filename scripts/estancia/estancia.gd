@@ -80,8 +80,8 @@ func _process(delta: float) -> void:
 			luz.light_energy = base * (0.8 + 0.12 * sin(_tiempo * 13.0 + luz.position.x) + 0.08 * sin(_tiempo * 29.0))
 
 
-func _herencia() -> Node:
-	return get_node_or_null("/root/Herencia")
+func _herencia() -> EstadoHerencia:
+	return Globales.herencia()
 
 
 ## Levanta toda la estancia desde cero.

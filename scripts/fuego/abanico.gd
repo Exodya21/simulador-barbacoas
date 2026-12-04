@@ -35,7 +35,7 @@ func al_cambiar_mano(en_mano: bool) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	abanicando_ahora = activo and not jugador_lleva_algo() and Input.is_action_pressed("action_primary")
+	abanicando_ahora = puede_usarse() and Input.is_action_pressed("action_primary")
 	if abanicando_ahora:
 		var golpe := rayo_mira(alcance, CAPAS)
 		abanicar(delta, golpe.get("position", Vector3.INF))

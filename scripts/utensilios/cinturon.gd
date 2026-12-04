@@ -1,10 +1,11 @@
+class_name EstadoCinturon
 extends Node
 ## Autoload Cinturon: los utensilios que el jugador lleva colgados.
 ##
 ## Tiene `HUECOS` huecos; en cada uno va el id de un utensilio (o vacío). Solo
-## uno va en la mano: con las teclas 1–4 (acciones quickslot_1..4) se saca el
-## de ese hueco, y pulsando otra vez la del que ya llevas se guarda y quedas con
-## las manos libres. La rueda del ratón pasa al siguiente o al anterior.
+## uno va en la mano: con las teclas 1–4 (acciones quickslot_1..4, `alternar`)
+## se saca el de ese hueco, y pulsando otra vez la del que ya llevas se guarda
+## y quedas con las manos libres. La rueda del ratón pasa al siguiente o al anterior.
 ## Mayús + 1–4 mueve el de la mano a ese hueco (cambiándolo por el que hubiera).
 ## Con G se suelta el de la mano y su hueco queda libre; al recogerlo (F) va al
 ## hueco seleccionado si está libre, o al primero libre.
@@ -84,7 +85,7 @@ func _unhandled_input(evento: InputEvent) -> void:
 			if tecla and tecla.shift_pressed and seleccionado != NINGUNO:
 				mover(seleccionado, i)
 			else:
-				seleccionar(i)
+				alternar(i)
 			return
 	if evento.is_action_pressed("quickslot_next_wieldable"):
 		pasar(1)
@@ -92,11 +93,27 @@ func _unhandled_input(evento: InputEvent) -> void:
 		pasar(-1)
 
 
-## Saca el utensilio del hueco `i`. Si ya está en la mano, lo guarda.
+## Saca a la mano el utensilio del hueco `i` (si el hueco está vacío, quedan
+## las manos libres con ese hueco elegido). Si ya estaba en la mano, sigue.
 func seleccionar(i: int) -> void:
 	if i < 0 or i >= HUECOS:
 		return
-	seleccionado = NINGUNO if i == seleccionado else i
+	seleccionado = i
+	cambiado.emit(seleccionado)
+
+
+## Lo que hacen las teclas 1–4: saca el utensilio del hueco `i` y, si ya lo
+## llevabas en la mano, lo guarda (manos libres).
+func alternar(i: int) -> void:
+	if i == seleccionado:
+		manos_libres()
+	else:
+		seleccionar(i)
+
+
+## Guarda lo que lleva en la mano: ningún hueco elegido.
+func manos_libres() -> void:
+	seleccionado = NINGUNO
 	cambiado.emit(seleccionado)
 
 
@@ -130,7 +147,7 @@ func hueco_de(id: StringName) -> int:
 ## Saca a la mano un utensilio por su id (si está en el cinturón).
 func sacar(id: StringName) -> void:
 	var i := hueco_de(id)
-	if i != NINGUNO and i != seleccionado:
+	if i != NINGUNO:
 		seleccionar(i)
 
 

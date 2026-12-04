@@ -133,7 +133,7 @@ func _mirado() -> bool:
 
 
 func _depuracion_activa() -> bool:
-	var dep := get_node_or_null("/root/Depuracion")
+	var dep := Globales.depuracion()
 	return dep != null and dep.activa
 
 

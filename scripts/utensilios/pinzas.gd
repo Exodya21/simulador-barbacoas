@@ -17,8 +17,8 @@ extends UtensilioMano
 ## - Soltando la comida encima de la bandeja (BandejaMano) se queda en ella;
 ##   cogiéndola con las pinzas se quita de la bandeja.
 ## Van en el cinturón (UtensilioMano): solo funcionan cuando están en la mano.
-## No hacen nada mientras el jugador lleva algo cogido con E (Cogito usa el
-## clic para lanzarlo). Al guardarlas sueltan lo que llevaran.
+## No hacen nada si no pueden usarse (UtensilioMano.puede_usarse: inventario
+## abierto o algo cogido con E, porque Cogito usa el clic para lanzarlo). Al guardarlas sueltan lo que llevaran.
 
 signal cogido(cuerpo: RigidBody3D)
 signal soltado(cuerpo: RigidBody3D)
@@ -91,7 +91,7 @@ func _physics_process(delta: float) -> void:
 		_poner_apertura(apertura_abierta)
 	if not activo:
 		return
-	if not jugador_lleva_algo():
+	if puede_usarse():
 		_leer_controles()
 	if minijuego:
 		minijuego.avanzar(delta)

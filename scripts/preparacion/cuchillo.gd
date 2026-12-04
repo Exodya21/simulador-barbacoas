@@ -35,7 +35,7 @@ func al_cambiar_mano(en_mano: bool) -> void:
 func _physics_process(delta: float) -> void:
 	if not activo:
 		return
-	var apretado := not jugador_lleva_algo() and Input.is_action_pressed("action_primary")
+	var apretado := puede_usarse() and Input.is_action_pressed("action_primary")
 	if not apretado:
 		_cortado_este_clic = false
 		progreso = 0.0

@@ -1,3 +1,4 @@
+class_name EstadoDepuracion
 extends Node
 ## Autoload Depuracion: activa o desactiva los valores de depuración con F3.
 ## Empieza apagada: los números (temperaturas, caras de la comida, rejilla)

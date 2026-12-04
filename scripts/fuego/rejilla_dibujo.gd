@@ -176,7 +176,7 @@ func _crear_depuracion() -> void:
 	_malla_depuracion.multimesh = multi
 	_malla_depuracion.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(_malla_depuracion)
-	var dep := get_node_or_null("/root/Depuracion")
+	var dep := Globales.depuracion()
 	_malla_depuracion.visible = dep.activa if dep else false
 	if dep:
 		dep.cambiado.connect(func(activa: bool) -> void: _malla_depuracion.visible = activa)

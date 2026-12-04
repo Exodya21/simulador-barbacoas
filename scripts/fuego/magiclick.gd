@@ -34,9 +34,9 @@ func al_cambiar_mano(en_mano: bool) -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	var apretado := activo and not jugador_lleva_algo() and Input.is_action_pressed("action_primary")
+	var apretado := puede_usarse() and Input.is_action_pressed("action_primary")
 	_poner_llama(apretado)
-	if activo and not jugador_lleva_algo() and Input.is_action_just_pressed("action_primary"):
+	if puede_usarse() and Input.is_action_just_pressed("action_primary"):
 		prender(chimenea_apuntada())
 
 

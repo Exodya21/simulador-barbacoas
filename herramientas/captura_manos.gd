@@ -13,7 +13,7 @@ func _initialize() -> void:
 	var ids: Array = [&"", &"pinzas", &"abanico", &"trapo", &"chimenea"]
 	for id in ids:
 		if id == &"":
-			cinturon.seleccionar(cinturon.seleccionado)
+			cinturon.manos_libres()
 		else:
 			cinturon.sacar(id)
 		for i in 30:

@@ -1,12 +1,17 @@
 extends PruebaBase
-## Ayudantes comunes: las capas de física (Capas), hablar con el jugador de
-## Cogito (Jugador) y las etiquetas que se enseñan un rato (AvisoFlotante).
+## Ayudantes comunes: las capas de física (Capas), los autoloads (Globales),
+## hablar con el jugador de Cogito (Jugador) y las etiquetas que se enseñan un
+## rato (AvisoFlotante).
 
 
 func _ejecutar() -> void:
 	comprobar(Capas.MIRA == Capas.ENTORNO | Capas.INTERACTUABLES, "MIRA son el entorno y los objetos")
 	comprobar(ProjectSettings.get_setting("layer_names/3d_physics/layer_2") == "Interactables", "las capas coinciden con los nombres del proyecto")
 	comprobar(ProjectSettings.get_setting("layer_names/3d_physics/layer_8") == "BandejaMano", "la capa de la bandeja tiene nombre")
+	comprobar(Globales.cinturon() == root.get_node("Cinturon") and Globales.cinturon() is EstadoCinturon, "Globales da el cinturón con su clase")
+	comprobar(Globales.herencia() is EstadoHerencia and Globales.depuracion() is EstadoDepuracion and Globales.equipo() is EstadoEquipo, "y la herencia, la depuración y el equipo")
+	comprobar(Globales.input_router() != null, "y el InputRouter de Cogito")
+	comprobar(Globales.depurando() == Globales.depuracion().activa, "depurando() dice si F3 está activa")
 	comprobar(Jugador.interaccion(self) == null and not Jugador.lleva_algo(self), "sin jugador no falla")
 	Jugador.avisar(self, "BANDEJA_ayuda")
 

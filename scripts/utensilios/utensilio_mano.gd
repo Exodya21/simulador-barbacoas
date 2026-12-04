@@ -45,7 +45,7 @@ var _camara: Camera3D
 
 func _ready() -> void:
 	add_to_group(GRUPO_UTENSILIOS)
-	var cinturon := get_node_or_null("/root/Cinturon")
+	var cinturon := Globales.cinturon()
 	if cinturon:
 		cinturon.cambiado.connect(func(_i: int) -> void: _actualizar())
 	if empezar_suelto:
@@ -66,7 +66,7 @@ func _montar_en_camara() -> void:
 
 
 func _actualizar() -> void:
-	var cinturon := get_node_or_null("/root/Cinturon")
+	var cinturon := Globales.cinturon()
 	var ahora: bool = not suelto and (cinturon == null or cinturon.tiene_en_mano(id))
 	visible = ahora or suelto
 	if ahora != activo:
@@ -108,7 +108,7 @@ func soltar_al_suelo() -> bool:
 		donde.origin = camara.global_position - camara.global_basis.z * 0.55 + Vector3.DOWN * 0.15
 		empuje = -camara.global_basis.z * 1.2
 	suelto = true
-	var cinturon := get_node_or_null("/root/Cinturon")
+	var cinturon := Globales.cinturon()
 	if cinturon:
 		cinturon.quitar(id)
 	_actualizar()
@@ -121,7 +121,7 @@ func soltar_al_suelo() -> bool:
 func recoger() -> bool:
 	if not suelto:
 		return false
-	var cinturon := get_node_or_null("/root/Cinturon")
+	var cinturon := Globales.cinturon()
 	var donde: int = cinturon.guardar(id) if cinturon else 0
 	if cinturon and donde == cinturon.NINGUNO:
 		avisar("CINTURON_lleno")
@@ -173,15 +173,13 @@ func rejilla_en(punto: Vector3, margen := 0.15) -> RejillaCalor:
 	return null
 
 
-## True si el jugador lleva algo cogido con E (Cogito usa el clic para
-## lanzarlo) o tiene abierto el inventario: entonces el utensilio no responde
-## al clic.
-func jugador_lleva_algo() -> bool:
-	if _inventario_abierto():
-		return true
-	if _camara == null:
+## True si el utensilio puede responder al clic ahora: va en la mano, el
+## inventario está cerrado y el jugador no lleva nada cogido con E (Cogito usa
+## entonces el clic para lanzarlo).
+func puede_usarse() -> bool:
+	if not activo or _inventario_abierto():
 		return false
-	return Jugador.lleva_algo(get_tree())
+	return _camara == null or not Jugador.lleva_algo(get_tree())
 
 
 ## Aviso abajo a la izquierda, como los de Cogito.
@@ -190,5 +188,5 @@ func avisar(clave: String) -> void:
 
 
 func _inventario_abierto() -> bool:
-	var cinturon := get_node_or_null("/root/Cinturon")
+	var cinturon := Globales.cinturon()
 	return cinturon != null and cinturon.inventario_abierto

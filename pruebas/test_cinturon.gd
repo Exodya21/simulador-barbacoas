@@ -46,6 +46,8 @@ func _ejecutar() -> void:
 	cinturon.seleccionar(1)
 	_solo_uno_activo(utensilios, &"abanico")
 	cinturon.seleccionar(1)
+	comprobar(cinturon.en_mano() == &"abanico", "seleccionar otra vez el mismo hueco lo deja en la mano")
+	cinturon.alternar(1)
 	comprobar(cinturon.en_mano() == &"", "pulsar otra vez la tecla del que llevas lo guarda")
 	_solo_uno_activo(utensilios, &"")
 	cinturon.pasar(1)
@@ -62,7 +64,7 @@ func _ejecutar() -> void:
 		await process_frame
 	var objetivo: Transform3D = utensilios[&"abanico"].transform_mano()
 	comprobar(manos.derecha.transform.origin.distance_to(objetivo.origin) < 0.01, "la mano derecha agarra el abanico")
-	cinturon.seleccionar(cinturon.seleccionado)
+	cinturon.manos_libres()
 	for i in 30:
 		await process_frame
 	comprobar(manos.derecha.transform.origin.distance_to(manos.reposo_derecha) < 0.01, "sin utensilio la mano derecha descansa")
@@ -137,7 +139,7 @@ func _ejecutar() -> void:
 	comprobar(Input.mouse_mode == Input.MOUSE_MODE_VISIBLE, "con el inventario abierto se ve el ratón")
 	var router: Node = root.get_node("InputRouter")
 	comprobar(router.input_stack.back().get_object() == hud, "el jugador no se mueve mientras está abierto")
-	comprobar(utensilios[&"pinzas"].jugador_lleva_algo(), "los utensilios no responden al clic")
+	comprobar(not utensilios[&"pinzas"].puede_usarse(), "los utensilios no responden al clic")
 	var antes: int = cinturon.seleccionado
 	cinturon._unhandled_input(_rueda(MOUSE_BUTTON_WHEEL_DOWN))
 	comprobar(cinturon.seleccionado == antes, "ni la rueda del cinturón")

@@ -28,8 +28,8 @@ func _ready() -> void:
 	_actualizar()
 
 
-func _herencia() -> Node:
-	return get_node_or_null("/root/Herencia")
+func _herencia() -> EstadoHerencia:
+	return Globales.herencia()
 
 
 func _construir() -> void:

@@ -46,11 +46,11 @@ func _ready() -> void:
 	_material = (_malla.mesh.surface_get_material(0) as StandardMaterial3D).duplicate()
 	_malla.material_override = _material
 	_limpiar.is_being_held.connect(_al_frotar)
-	var equipo := get_node_or_null("/root/Equipo")
+	var equipo := Globales.equipo()
 	if equipo:
 		equipo.limpieza_cambiada.connect(poner_utensilio)
 		poner_utensilio(equipo.limpieza)
-	var cinturon := get_node_or_null("/root/Cinturon")
+	var cinturon := Globales.cinturon()
 	if cinturon:
 		cinturon.cambiado.connect(func(_i: int) -> void: _actualizar_trapo())
 	_actualizar_trapo()
@@ -59,7 +59,7 @@ func _ready() -> void:
 ## Solo se limpia con el trapo en la mano (cinturón, tecla 3). Sin él, la
 ## mancha lo dice en su nombre y no ofrece limpiar.
 func _actualizar_trapo() -> void:
-	var cinturon := get_node_or_null("/root/Cinturon")
+	var cinturon := Globales.cinturon()
 	var con_trapo: bool = cinturon == null or cinturon.tiene_en_mano(&"trapo")
 	_limpiar.is_disabled = not con_trapo
 	display_name = "MANCHA_grasa" if con_trapo else "MANCHA_grasa_sin_trapo"

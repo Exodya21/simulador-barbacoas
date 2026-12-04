@@ -71,7 +71,7 @@ func _physics_process(delta: float) -> void:
 			_poner_estado(Estado.LISTA)
 			avisar("CHIMENEA_lista")
 		_pintar()
-	if activo and not jugador_lleva_algo() and Input.is_action_just_pressed("action_primary"):
+	if puede_usarse() and Input.is_action_just_pressed("action_primary"):
 		usar()
 
 

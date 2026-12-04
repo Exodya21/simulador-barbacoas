@@ -48,8 +48,8 @@ func _poner_encima(si: bool) -> void:
 	actualizar()
 
 
-func _cinturon() -> Node:
-	return get_node_or_null("/root/Cinturon")
+func _cinturon() -> EstadoCinturon:
+	return Globales.cinturon()
 
 
 func objeto() -> StringName:

@@ -2,8 +2,6 @@ extends CogitoObject
 ## Conservadora con hielo: pulsando F se compra una pieza cruda (se paga con
 ## el dinero de la Herencia) y aparece encima, lista para la parrilla.
 
-const HERENCIA := preload("res://scripts/estancia/herencia.gd")
-
 ## Lo que se compra (de momento, solo hamburguesas).
 @export var alimento: PackedScene = preload("res://escenas/alimentos/hamburguesa.tscn")
 @export var tipo: TipoAlimento = preload("res://datos/alimentos/hamburguesa.tres")
@@ -27,12 +25,12 @@ func _ready() -> void:
 	_aviso.outline_size = 10
 	_aviso.visible = false
 	add_child(_aviso)
-	_comprar.interaction_text = tr("INTERACT_comprar") % [tr(tipo.nombre), HERENCIA.formatear(tipo.coste_compra)]
+	_comprar.interaction_text = tr("INTERACT_comprar") % [tr(tipo.nombre), EstadoHerencia.formatear(tipo.coste_compra)]
 
 
 ## Lo llama el BasicInteraction al pulsar F.
 func interact(_player_interaction_component = null) -> void:
-	var h := get_node_or_null("/root/Herencia")
+	var h := Globales.herencia()
 	if h == null or not h.gastar(tipo.coste_compra):
 		AvisoFlotante.mostrar(_aviso, tr("AVISO_sin_dinero_carne"), 1.6)
 		return

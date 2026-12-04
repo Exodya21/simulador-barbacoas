@@ -53,7 +53,7 @@ func _physics_process(delta: float) -> void:
 	if carga > 0.0 and fuego_carga > 0.0:
 		fuego_carga = maxf(0.0, fuego_carga - delta / segundos_apagarse)
 		_pintar()
-	if activo and not jugador_lleva_algo() and Input.is_action_just_pressed("action_primary"):
+	if puede_usarse() and Input.is_action_just_pressed("action_primary"):
 		var golpe := rayo_mira(alcance, CAPAS)
 		usar(golpe.get("position", Vector3.INF), golpe.get("collider"))
 

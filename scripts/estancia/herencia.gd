@@ -1,3 +1,4 @@
+class_name EstadoHerencia
 extends Node
 ## Autoload Herencia: la estancia que te dejó el abuelo y el dinero para
 ## arreglarla. Lleva el dinero, qué reformas están hechas y la carta del
@@ -47,9 +48,8 @@ func _ready() -> void:
 ## El autoload Cinturon. Se busca desde la raíz del árbol (no con una ruta
 ## absoluta) para que funcione también antes de entrar en él, cuando las
 ## pruebas y las herramientas cambian la partida en _initialize().
-func _cinturon() -> Node:
-	var arbol := Engine.get_main_loop() as SceneTree
-	return arbol.root.get_node_or_null("Cinturon") if arbol else null
+func _cinturon() -> EstadoCinturon:
+	return Globales.cinturon()
 
 
 func _notification(que: int) -> void:
@@ -60,7 +60,7 @@ func _notification(que: int) -> void:
 func _unhandled_input(evento: InputEvent) -> void:
 	var tecla := evento as InputEventKey
 	if tecla and tecla.pressed and not tecla.echo and tecla.keycode == KEY_F4:
-		var depuracion := get_node_or_null("/root/Depuracion")
+		var depuracion := Globales.depuracion()
 		if depuracion and depuracion.activa:
 			ganar(DINERO_DEPURACION, tr("AVISO_depuracion"))
 

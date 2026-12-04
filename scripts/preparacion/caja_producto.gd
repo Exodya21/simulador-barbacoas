@@ -5,8 +5,6 @@ extends CogitoObject
 ## conservadora) y aparece encima de la caja.
 ## Va en el StaticBody3D raíz de escenas/preparacion/caja_producto.tscn.
 
-const HERENCIA := preload("res://scripts/estancia/herencia.gd")
-
 @export var alimento: PackedScene
 @export var tipo: TipoAlimento
 @export var color_caja := Color("8a5a3b")
@@ -20,12 +18,12 @@ func _ready() -> void:
 	_muestras()
 	if tipo:
 		display_name = tipo.nombre
-		_comprar.interaction_text = tr("INTERACT_comprar") % [tr(tipo.nombre), HERENCIA.formatear(tipo.coste_compra)]
+		_comprar.interaction_text = tr("INTERACT_comprar") % [tr(tipo.nombre), EstadoHerencia.formatear(tipo.coste_compra)]
 
 
 ## Llamado por la BasicInteraction (F).
 func interact(_player_interaction_component = null) -> void:
-	var herencia := get_node_or_null("/root/Herencia")
+	var herencia := Globales.herencia()
 	if herencia and not herencia.gastar(tipo.coste_compra):
 		Jugador.avisar(get_tree(), "AVISO_sin_dinero_carne")
 		return

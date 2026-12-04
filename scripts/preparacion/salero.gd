@@ -29,7 +29,7 @@ func al_cambiar_mano(en_mano: bool) -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	if activo and not jugador_lleva_algo() and Input.is_action_just_pressed("action_primary"):
+	if puede_usarse() and Input.is_action_just_pressed("action_primary"):
 		var golpe := rayo_mira(alcance, CAPAS)
 		salar(golpe.get("collider") as RigidBody3D)
 

@@ -26,7 +26,7 @@ func _ready() -> void:
 	layer = 6
 	_construir()
 	_raiz.visible = false
-	var cinturon := get_node_or_null("/root/Cinturon")
+	var cinturon := Globales.cinturon()
 	if cinturon:
 		cinturon.cambiado.connect(func(_i: int) -> void: actualizar())
 	actualizar()
@@ -55,7 +55,7 @@ func abrir() -> void:
 	_raiz.visible = true
 	actualizar()
 	_poner_abierto(true)
-	var router := get_node_or_null("/root/InputRouter")
+	var router := Globales.input_router()
 	if router:
 		router.push(_entrada_bloqueada)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -67,7 +67,7 @@ func cerrar() -> void:
 	abierto = false
 	_raiz.visible = false
 	_poner_abierto(false)
-	var router := get_node_or_null("/root/InputRouter")
+	var router := Globales.input_router()
 	if router:
 		router.remove(_entrada_bloqueada)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -80,7 +80,7 @@ func _entrada_bloqueada(_evento: InputEvent) -> void:
 
 
 func _poner_abierto(valor: bool) -> void:
-	var cinturon := get_node_or_null("/root/Cinturon")
+	var cinturon := Globales.cinturon()
 	if cinturon:
 		cinturon.inventario_abierto = valor
 
@@ -126,7 +126,7 @@ func _construir() -> void:
 	rejilla.add_theme_constant_override("h_separation", 10)
 	rejilla.add_theme_constant_override("v_separation", 10)
 	columna.add_child(rejilla)
-	var cinturon := get_node_or_null("/root/Cinturon")
+	var cinturon := Globales.cinturon()
 	var n_inventario: int = cinturon.HUECOS_INVENTARIO if cinturon else 12
 	var n_cinturon: int = cinturon.HUECOS if cinturon else 4
 	for i in n_inventario:

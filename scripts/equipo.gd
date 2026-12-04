@@ -1,3 +1,4 @@
+class_name EstadoEquipo
 extends Node
 ## Autoload Equipo: los utensilios que tiene el jugador.
 ## Por ahora solo el de limpieza: el trapo viejo, sucio y roto.

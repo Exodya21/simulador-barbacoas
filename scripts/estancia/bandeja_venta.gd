@@ -17,8 +17,6 @@ const POR_PUNTO := {
 	"muy hecho": 0.5,
 }
 
-const HERENCIA := preload("res://scripts/estancia/herencia.gd")
-
 signal vendida(comida: RigidBody3D, precio: int)
 
 var _esperando := {}
@@ -99,10 +97,10 @@ func intentar_vender(comida: RigidBody3D) -> void:
 		return
 	var estado: EstadoCoccion = coccion.estado
 	var motivo := "%s %s" % [tr(estado.tipo.nombre), coccion.nombre_punto(estado.punto_interior())]
-	var h := get_node_or_null("/root/Herencia")
+	var h := Globales.herencia()
 	if h:
 		h.ganar(p, motivo)
 	vendida.emit(comida, p)
 	_esperando.erase(comida)
 	comida.queue_free()
-	AvisoFlotante.mostrar(_aviso, "+" + HERENCIA.formatear(p), 1.6)
+	AvisoFlotante.mostrar(_aviso, "+" + EstadoHerencia.formatear(p), 1.6)

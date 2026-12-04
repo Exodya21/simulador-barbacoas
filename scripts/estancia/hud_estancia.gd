@@ -2,7 +2,6 @@ extends CanvasLayer
 ## HUD de la estancia: el dinero arriba a la derecha, los avisos (ventas,
 ## reformas) abajo y, la primera vez, la carta del abuelo.
 
-const HERENCIA := preload("res://scripts/estancia/herencia.gd")
 const C_PAPEL := Color("f3e6cf")
 const C_TINTA := Color("3b2a1e")
 
@@ -40,7 +39,7 @@ func _ready() -> void:
 	_aviso.modulate.a = 0.0
 	add_child(_aviso)
 
-	var h := get_node_or_null("/root/Herencia")
+	var h := Globales.herencia()
 	if h:
 		h.dinero_cambiado.connect(_poner_dinero)
 		h.aviso.connect(avisar)
@@ -50,7 +49,7 @@ func _ready() -> void:
 
 
 func _poner_dinero(dinero: int) -> void:
-	_dinero.text = HERENCIA.formatear(dinero)
+	_dinero.text = EstadoHerencia.formatear(dinero)
 
 
 func avisar(texto: String) -> void:
@@ -106,7 +105,7 @@ func cerrar_carta() -> void:
 		return
 	_carta.queue_free()
 	_carta = null
-	var h := get_node_or_null("/root/Herencia")
+	var h := Globales.herencia()
 	if h:
 		h.leer_carta()
 
