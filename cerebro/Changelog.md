@@ -8,6 +8,9 @@ actualizado: 2026-11-27 22:33
 Registro de todo lo que cambia en el proyecto, de lo más reciente a lo más antiguo. Lo escribe **el Documentador**, el agente de Claude definido en `.claude/agents/documentador.md`. Cada decisión tiene además su nota en `Decisiones/`.
 
 ## 2026-12-04
+- **20:56** · Documentación · Auditoría con los puntos 4 y 5 hechos (3 y 6–13 siguen pendientes); Arquitectura al día con `Capas`, `Jugador` y `AvisoFlotante` → [[Auditoría de código 2026-12-04]] · [[Arquitectura]]
+- **20:56** · Técnico · Rama `dev` (sin commit), a petición del usuario («arregla ahora los puntos 4 y 5 de la auditoría»): fuera los `1 << n` de los scripts y las copias de los avisos; 17 archivos (86 líneas quitadas, 35 añadidas) más 3 clases nuevas; prueba nueva `test_ayudantes` (11); pasan las 13 pruebas; la partida real no cambia (md5) → [[2026-12-04]]
+- **20:56** · Decisión · Capas de física en la clase `Capas` y acceso al jugador y avisos en las clases estáticas `Jugador` y `AvisoFlotante` (puntos 4 y 5 de la auditoría) → [[2026-12-04 Capas y avisos al jugador en clases comunes]]
 - **20:48** · Documentación · Arquitectura al día con la capa 8 de la bandeja y el guardado del cinturón; ajuste anotado en [[2026-11-30 Bandeja en la mano izquierda y comida solo con pinzas]]; auditoría enlazada desde la portada → [[Arquitectura]] · [[00 Inicio]]
 - **20:48** · Técnico · Rama `dev` (sin commit): arreglados los dos fallos de la auditoría; `test_preparacion` (53) y `test_cinturon` (92); las pruebas usan `user://prueba_partida.cfg` y no tocan la partida real (comprobado con md5); pasan las 12 pruebas → [[2026-12-04]]
 - **20:48** · Decisión · El cinturón y el inventario se guardan en `user://estancia.cfg` (sección `[cinturon]`) y lo tirado al salir vuelve al inventario → [[2026-12-04 El cinturón y el inventario se guardan en la partida]]
