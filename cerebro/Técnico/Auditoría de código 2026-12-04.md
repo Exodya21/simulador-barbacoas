@@ -35,10 +35,10 @@ Se revisó el código nuestro de `dev` en el commit `dc9d38f` (unas 7.700 línea
    - `Cinturon.seleccionar(i)` deselecciona si el hueco ya estaba elegido: separarlo en `seleccionar` y `alternar`.
    - `jugador_lleva_algo()` ya significa también «inventario abierto»: renombrarla a `puede_usarse()`.
    - → **Hecho** (04-12-2026, commit `4471b8e` subido a `origin/dev`): `seleccionar`, `alternar` y `manos_libres` en `Cinturon`, y `puede_usarse()` en `UtensilioMano` → [[2026-12-04 Seleccionar y alternar separados en el cinturón]]
-8. Hay 16 señales que nadie conecta (`cortado`, `salada`, `vendida`, `volcada`…): decidir si se usan para el audio o la puntuación, o quitarlas.
+8. Hay 16 señales que nadie conecta (`cortado`, `salada`, `vendida`, `volcada`…): decidir si se usan para el audio o la puntuación, o quitarlas. → **Hecho** (04-12-2026, en `dev`, sin commit todavía): se quitan 6 (`abanicando`, `cargada`, `vaciada`, `comida_puesta`, `comida_quitada` y `estado_cambiado`) y se quedan 10 como eventos de juego para el audio y la puntuación, con su comentario y comprobadas en las pruebas → [[2026-12-04 Las señales de eventos de juego se quedan para el audio]]
 
 ## Prioridad baja (limpieza)
-9. Ayudantes repetidos en las pruebas (`_esperar_fisica` en 6 archivos, `_utensilio`, `_frames_fisica`): pasarlos a `PruebaBase`.
+9. Ayudantes repetidos en las pruebas (`_esperar_fisica` en 6 archivos, `_utensilio`, `_frames_fisica`): pasarlos a `PruebaBase`. → **Hecho** (04-12-2026, en `dev`, sin commit todavía): `PruebaBase` tiene `esperar_fisica(segundos)`, `frames_fisica(n)`, `utensilio(id)` y el nuevo `contar_senal(senal)`; fuera las copias de 8 pruebas (`_esperar_fisica` en 6, `_utensilio` en 2 y `_frames_fisica` en 2)
 10. `test_pinzas` falla de vez en cuando (1 de cada 8): fijar la semilla o comprobar «fuera de la parrilla».
 11. Las pruebas dependen de posiciones del patio.
 12. `rayo_mira` está duplicado entre `utensilio_mano.gd` y `pinzas.gd`. → **Hecho** (04-12-2026, commit `82df5fd` subido a `origin/dev`): las pinzas usan el `rayo_mira` de `UtensilioMano` → [[2026-12-04 Clases grandes partidas por responsabilidad]]
@@ -47,8 +47,8 @@ Se revisó el código nuestro de `dev` en el commit `dc9d38f` (unas 7.700 línea
 ## Orden recomendado
 1. Primero 1 y 2 (hechos el 04-12-2026, commit `9dfa29c` subido a `origin/dev`).
 2. Después 4 y 5, que son baratos (hechos el 04-12-2026, commit `a966417` subido a `origin/dev`).
-3. Lo demás poco a poco, y partir `estancia.gd` antes de añadir más zonas (3 y 12 hechos el 04-12-2026, commit `82df5fd` subido a `origin/dev`; 6 y 7 hechos el 04-12-2026, commit `4471b8e` subido a `origin/dev`).
+3. Lo demás poco a poco, y partir `estancia.gd` antes de añadir más zonas (3 y 12 hechos el 04-12-2026, commit `82df5fd` subido a `origin/dev`; 6 y 7 hechos el 04-12-2026, commit `4471b8e` subido a `origin/dev`; 8 y 9 hechos el 04-12-2026, en `dev`, sin commit todavía).
 
-**Quedan pendientes:** 8, 9, 10, 11 y 13.
+**Quedan pendientes:** 10, 11 y 13.
 
 Relacionado: [[Arquitectura]] · [[Roadmap]] · [[2026-12-04]]
