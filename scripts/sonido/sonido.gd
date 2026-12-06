@@ -7,7 +7,7 @@ extends Node
 ## árbol y tiene una de esas señales queda conectado a su sonido. Para añadir
 ## uno: una fila en EVENTOS y su .wav en herramientas/sonidos.py.
 ##
-## Los sonidos continuos (brasas, chisporroteo, abanico, llama) no pasan por
+## Los sonidos continuos (brasas, chisporroteo, abanico) no pasan por
 ## aquí: los lleva cada nodo, porque dependen de su estado en cada momento.
 
 ## Señal → sonido.
@@ -22,6 +22,12 @@ const EVENTOS := {
 	&"comida_tirada": &"basura",
 	&"cogido": &"pinzas_coger",
 	&"soltado": &"pinzas_soltar",
+}
+
+## Volumen (dB) de los que deben sonar más flojos que el resto.
+const VOLUMEN := {
+	&"pinzas_coger": -6.0,
+	&"pinzas_soltar": -8.0,
 }
 
 ## Veces que ha sonado cada evento (para las pruebas).
@@ -48,7 +54,7 @@ func _conectar(nodo: Node) -> void:
 
 func _sonar(nodo: Node, nombre: StringName) -> void:
 	cuenta[nombre] = cuenta.get(nombre, 0) + 1
-	Sonidos.reproducir(nombre, _posicion(nodo))
+	Sonidos.reproducir(nombre, _posicion(nodo), VOLUMEN.get(nombre, 0.0))
 
 
 func _argumentos(nodo: Node, senal: StringName) -> int:

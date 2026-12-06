@@ -60,7 +60,7 @@ Los assets CC-BY de Cogito solo los usan sus escenas de demo. Si el juego final 
 | Trapo viejo de limpiar (modelo low-poly) | Equipo (script de Blender `herramientas/blender/trapo.py`) | Propia | `arte/modelos/trapo.glb` |
 | Textura de mancha de grasa | Equipo (script `herramientas/textura_mancha.py`) | Propia | `arte/texturas/mancha_grasa.png` |
 | Banderas del selector de idioma (España, EE. UU., Alemania) | Equipo (dibujadas con código) | Propia | `arte/iconos/bandera_*.png` |
-| Sonidos del fuego, la comida y los utensilios (15, sintetizados sin muestras de terceros) | Equipo (script `herramientas/sonidos.py`) | Propia | `arte/sonidos/*.wav` |
+| Sonidos del fuego, la comida y los utensilios (14, sintetizados sin muestras de terceros) | Equipo (script `herramientas/sonidos.py`) | Propia | `arte/sonidos/*.wav` |
 
 ## Pendiente de añadir (F0 → F1)
 

@@ -2,7 +2,7 @@ extends PruebaBase
 ## Humo, llamas, chispas y sonido: los efectos de la rejilla y de la comida,
 ## los sonidos propios y el autoload Sonido que escucha los eventos de juego.
 
-const BUCLES: Array[StringName] = [&"chisporroteo", &"brasas", &"llama", &"abanico"]
+const BUCLES: Array[StringName] = [&"chisporroteo", &"brasas", &"abanico"]
 
 
 func _ejecutar() -> void:

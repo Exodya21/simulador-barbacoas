@@ -63,28 +63,26 @@ def chasquido(rng, largo=0.004, brillo=6000):
     return paso_alto(rng.standard_normal(n), brillo * 0.3) * envolvente(n, 0.0003, largo / 4)
 
 
-def crepito(rng, grave=False):
-    """Un crujido de carbón: ruido en una banda estrecha que se apaga en pocos
-    milisegundos. Cada uno con su tono y su largo; los graves suenan a «toc»."""
-    centro = rng.uniform(300, 900) if grave else rng.uniform(1200, 4500)
-    largo = rng.uniform(0.008, 0.03) if grave else rng.uniform(0.003, 0.012)
-    n = int(largo * FREC * 3)
-    ruido = banda(rng.standard_normal(n), centro * 0.6, centro * 1.4)
-    return ruido * envolvente(n, 0.0004, largo / 3)
+def pop(rng, corte, caida):
+    """Un «pop» seco: un golpe de ruido que se apaga en `caida` segundos,
+    suavizado por encima de `corte` Hz. Ruido de banda ancha y sin tono:
+    las bandas estrechas resuenan y suenan a metal, papel de aluminio o vidrio."""
+    n = int(caida * FREC * 6)
+    golpe = rng.standard_normal(n) * envolvente(n, 0.0002, caida)
+    return paso_alto(paso_bajo(golpe, corte), 120)
 
 
-def crepitar(rng, duracion, por_segundo, graves=0.25):
-    """Crepitar de brasas: crujidos sueltos, a veces en grupitos, sin rumor de fondo."""
+def crepitar(rng, duracion, por_segundo, corte=(900, 2600), caida=(0.002, 0.007)):
+    """Crepitar de brasas: «pops» sueltos y apagados, casi todos flojos y alguno
+    más fuerte de vez en cuando. Sin rumor de fondo y sin grupos seguidos."""
     x = np.zeros(len(t(duracion)))
     en = 0.0
     while True:
         en += rng.exponential(1.0 / por_segundo)
         if en >= duracion:
             break
-        # A veces un grupito de 2 a 4 crujidos seguidos (una astilla que salta).
-        for k in range(rng.integers(2, 5) if rng.random() < 0.3 else 1):
-            poner(x, crepito(rng, rng.random() < graves), en + k * rng.uniform(0.01, 0.04),
-                  rng.uniform(0.15, 1.0) ** 2)
+        fuerza = rng.uniform(0.1, 1.0) ** 3  # casi todos flojos
+        poner(x, pop(rng, rng.uniform(*corte), rng.uniform(*caida)), en, fuerza)
     return x
 
 
@@ -148,45 +146,42 @@ def guardar(nombre, x, bucle=False):
 # --- Sonidos ------------------------------------------------------------------
 
 def chisporroteo(rng):
-    """Carne en la parrilla: siseo suave que va y viene, con chasquidos de grasa."""
+    """Carne en la parrilla: fritura granulada (muchísimas burbujitas de grasa
+    que revientan) sobre un siseo suave que va y viene."""
     d = 3.25
     n = len(t(d))
-    siseo = banda(rng.standard_normal(n), 1800, 6000)
-    ondas = paso_bajo(rng.standard_normal(n), 3.0)
-    siseo *= 0.55 + 0.45 * normalizar(ondas, 1.0)
-    x = siseo * 0.35 + crepitar(rng, d, 40, graves=0.0) * 1.2
+    siseo = banda(rng.standard_normal(n), 1500, 5000)
+    ondas = paso_bajo(rng.standard_normal(n), 2.0)
+    siseo *= 0.6 + 0.4 * normalizar(ondas, 1.0)
+    burbujas = crepitar(rng, d, 220, corte=(3000, 6000), caida=(0.0005, 0.0015))
+    x = siseo * 0.25 + burbujas
+    # Alguna gota de grasa más gorda de vez en cuando.
+    x += crepitar(rng, d, 2.5, corte=(1500, 3000), caida=(0.003, 0.006)) * 0.6
     return bucle_suave(x)
 
 
 def brasas(rng):
-    """Carbón al rojo (parrilla y chimenea): solo crepitar, sin rumor de fondo."""
-    d = 6.25
-    return bucle_suave(crepitar(rng, d, 9))
-
-
-def llama(rng):
-    """Llama del magiclick: soplido de gas suave."""
-    d = 2.25
-    n = len(t(d))
-    x = banda(rng.standard_normal(n), 300, 2500)
-    x *= 0.85 + 0.15 * normalizar(paso_bajo(rng.standard_normal(n), 6.0), 1.0)
-    return bucle_suave(x)
+    """Carbón al rojo (parrilla y chimenea): solo crepitar, sin rumor de fondo.
+    Pocos «pops» por segundo, apagados y de fuerza muy distinta."""
+    d = 8.25
+    return bucle_suave(crepitar(rng, d, 3.5))
 
 
 def abanico(rng):
-    """Tres abanicadas por segundo (el vaivén del modelo): soplidos de aire."""
+    """Tres abanicadas por segundo (el vaivén del modelo): un aire grave y
+    blando, casi inaudible (el volumen en el juego es muy bajo)."""
     d = 1.0
     tt = t(d)
-    aire = banda(rng.standard_normal(len(tt)), 200, 1400)
-    forma = np.abs(np.sin(np.pi * 3 * tt)) ** 2
+    aire = banda(rng.standard_normal(len(tt)), 60, 450)
+    forma = np.abs(np.sin(np.pi * 3 * tt)) ** 3
     return aire * forma
 
 
 def click(rng):
-    """Chispa piezoeléctrica del magiclick."""
-    x = np.zeros(len(t(0.12)))
-    poner(x, chasquido(rng, 0.006, 8000), 0.0, 1.0)
-    poner(x, chasquido(rng, 0.003, 9000), 0.025, 0.5)
+    """Chispa piezoeléctrica del magiclick: un solo «tic» seco y agudo."""
+    x = np.zeros(len(t(0.08)))
+    poner(x, pop(rng, 7000, 0.0008), 0.0)
+    poner(x, pop(rng, 2500, 0.002), 0.001, 0.4)  # el plástico del gatillo
     return x
 
 
@@ -266,28 +261,30 @@ def basura(rng):
 
 
 def pinzas_coger(rng):
-    """Pinzas que se cierran: clic metálico."""
-    tt = t(0.25)
+    """Pinzas que se cierran sobre la comida: un «clac» seco de acero, sin
+    campanilla (los tonos agudos que duran sonaban a vidrio), más el golpe
+    blando de la carne."""
+    tt = t(0.12)
     x = np.zeros(len(tt))
-    poner(x, chasquido(rng, 0.004, 7000), 0.0)
-    metal = sum(np.sin(2 * np.pi * f * tt) * a for f, a in [(2350, 1.0), (3920, 0.6), (5610, 0.4)])
-    return x + metal * envolvente(len(tt), 0.001, 0.04) * 0.35
+    poner(x, pop(rng, 3500, 0.0015), 0.0)
+    poner(x, pop(rng, 3000, 0.0012), 0.004, 0.6)  # el otro brazo
+    cuerpo = sum(np.sin(2 * np.pi * f * tt) * a for f, a in [(620, 1.0), (1130, 0.5)])
+    x += cuerpo * envolvente(len(tt), 0.0005, 0.006) * 0.15
+    poner(x, pop(rng, 400, 0.01), 0.0, 0.5)  # la carne
+    return x
 
 
 def pinzas_soltar(rng):
-    """Pinzas que se abren: clic más suave y grave."""
-    tt = t(0.2)
-    x = np.zeros(len(tt))
-    poner(x, chasquido(rng, 0.003, 4000), 0.0, 0.6)
-    metal = sum(np.sin(2 * np.pi * f * tt) * a for f, a in [(1700, 1.0), (2900, 0.5)])
-    return x + metal * envolvente(len(tt), 0.001, 0.03) * 0.25
+    """Pinzas que se abren: un «clic» de acero más flojo."""
+    x = np.zeros(len(t(0.08)))
+    poner(x, pop(rng, 2500, 0.0012), 0.0, 0.7)
+    return x
 
 
 SONIDOS = {
     # nombre: (función, en bucle)
     "chisporroteo": (chisporroteo, True),
     "brasas": (brasas, True),
-    "llama": (llama, True),
     "abanico": (abanico, True),
     "click": (click, False),
     "encendido": (encendido, False),

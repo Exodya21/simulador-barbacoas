@@ -17,7 +17,6 @@ const CAPAS := Capas.MIRA
 @export var alcance := 1.6
 
 var llama_encendida := false
-var sonido_llama: AudioStreamPlayer3D
 
 @onready var _llama: Node3D = $Modelo/Llama
 
@@ -26,7 +25,6 @@ func _ready() -> void:
 	if id == &"":
 		id = &"magiclick"
 	super()
-	sonido_llama = Sonidos.bucle(self, &"llama")
 	_poner_llama(false)
 
 
@@ -41,6 +39,7 @@ func _physics_process(_delta: float) -> void:
 	var apretado := puede_usarse() and Input.is_action_pressed("action_primary")
 	_poner_llama(apretado)
 	if puede_usarse() and Input.is_action_just_pressed("action_primary"):
+		# Solo suena la chispa del encendido: la llama de un magiclick no se oye.
 		Sonidos.reproducir(&"click", global_position)
 		prender(chimenea_apuntada())
 
@@ -80,4 +79,3 @@ func _poner_llama(si: bool) -> void:
 	llama_encendida = si
 	if _llama:
 		_llama.visible = si
-	Sonidos.poner_bucle(sonido_llama, 1.0 if si else 0.0, -6.0)
