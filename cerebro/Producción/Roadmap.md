@@ -58,7 +58,9 @@ Arrastrado de la F0 (no bloquea el hito) → [[2026-11-22 F0 cerrada]]:
   - Pendiente: comprar otro lomo, que la sal cuente en la puntuación y el precio, decidir si se obliga a usar la bandeja y que el usuario decida si amplía el cinturón (ya hay 8 utensilios para 4 huecos).
   - Resuelto lo del cinturón (30-11-2026, commit `4dce7bb` en `dev`, a falta del playtest del usuario): sigue con 4 huecos y hay un inventario de 12 con Tab, arrastrando con el ratón; los utensilios extra empiezan en el inventario; 12 pruebas en verde → [[2026-11-30 Inventario de 12 huecos con Tab y arrastrar al cinturón]] · [[2026-11-30 Los utensilios extra empiezan en el inventario]]
 - [ ] Shader crudo → hecho → quemado → **hecho en `dev` (commit `4dce7bb`, subido a `origin/dev` el 30-11-2026), a falta del playtest del usuario**: el shader por caras de la hamburguesa sirve ya a todos los alimentos → [[2026-11-30 Un shader de cocción común a todos los alimentos]]
-- [ ] Humo, llamas, chispas + audio
+- [ ] Humo, llamas, chispas + audio → **hecho en `dev` (06-12-2026), sin commit, a falta del playtest del usuario**: llamas, chispas y humo en las brasas y la chimenea, humo y chisporroteo de la comida según su punto, 15 sonidos propios y autoload `Sonido`; prueba nueva `test_efectos` (38), pasan las 14 pruebas → [[2026-12-06 CPUParticles3D para humo, llamas y chispas]] · [[2026-12-06 El humo y el chisporroteo dicen el punto de la comida]] · [[2026-12-06 Sonidos propios sintetizados con un script]] · [[2026-12-06 Un autoload Sonido escucha las señales de evento]]
+  - Pendiente: que el usuario escuche y apruebe los sonidos; sonido de ambiente del patio y música; sliders de volumen.
+  - Fuera de este punto: las llamaradas cuando gotea grasa son mecánica de juego ([[Mecánicas]], [[Arquitectura]]).
 - [ ] 3 invitados con pedidos y puntuación
 
 Arrastrado de la F0 y la F1 (no bloquea el hito) → [[2026-11-24 F1 cerrada]]:

@@ -1,0 +1,27 @@
+---
+tipo: decision
+fecha: 2026-12-06
+hora: 11:57
+estado: propuesta
+area: Arte
+---
+
+# Sonidos propios sintetizados con un script
+
+**Decisión:** los sonidos del juego son propios, sintetizados con `herramientas/sonidos.py` (numpy, semilla fija), y no se bajan de Freesound ni del pack de Sonniss GDC que decía [[Stack]].
+- 15 sonidos en `arte/sonidos/*.wav` (1,1 MB en total): chisporroteo, brasas, llama, abanico, click, encendido, volcado, corte, sal, venta, limpiar, ensuciar, basura, pinzas_coger y pinzas_soltar. Van por el bus SFX.
+- Fila nueva en `CREDITS.md` con licencia propia.
+- Está **propuesta**: falta que el usuario los escuche y diga si le valen.
+
+**Motivo:**
+- Sin licencias ni créditos que vigilar.
+- No hay que descargar nada, y se rehacen igual cada vez.
+- `CREDITS.md` ya decía que «el sonido de fuego del juego será propio o CC0».
+- Más adelante se pueden cambiar por grabaciones mejores con el mismo nombre de archivo, sin tocar código.
+
+**Alternativas descartadas:**
+- Freesound CC0/CC-BY: hay que descargar con cuenta y revisar la licencia de cada sonido.
+- Pack de Sonniss GDC: muy grande, para elegir a mano.
+- Sintetizar en tiempo real con `AudioStreamGenerator`: gasta CPU y es más complejo.
+
+Relacionado: [[Stack]] · [[Arquitectura]] · [[Roadmap]] · [[Licencias y Steam]] · [[2026-12-06]]
