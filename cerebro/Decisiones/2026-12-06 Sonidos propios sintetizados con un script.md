@@ -26,7 +26,7 @@ area: Arte
 
 **Commit:** `9e531f5` («F2: humo, llamas, chispas y audio»), subido a `origin/dev`.
 
-**Ajuste (06-12-2026, 12:42, en `dev` sin commit; se ha preguntado al usuario):** tras probar el audio el usuario dijo «los sonidos suenan muy saturados y el carbon y la chimenea solo tiene que chisporrotiar».
+**Ajuste (06-12-2026, 12:42; commit `71ea928` («Audio: sonidos sin saturar y brasas que solo crepitan»), subido a `origin/dev` a las 12:51 tras el «sube los cambios» del usuario):** tras probar el audio el usuario dijo «los sonidos suenan muy saturados y el carbon y la chimenea solo tiene que chisporrotiar».
 - Causa: todos los WAV tenían el pico a −1,9 dBFS (nivel medio de −15 a −25 dBFS); con varios a la vez (brasas, varias piezas de carne, abanico…) la mezcla se pasaba. El siseo agudo hasta 9 kHz sonaba áspero.
 - `herramientas/sonidos.py`: nivel medio fijo, −30 dBFS RMS los bucles y −24 dBFS los golpes; pico como mucho a −9 dBFS; fuera todo lo que pasa de 9 kHz. Funciones nuevas `nivel()`, `crepito()` y `crepitar()`.
 - Brasas (rejilla y chimenea): solo crepitan. Crujidos sueltos de carbón, de tono y largo distintos, algunos graves («toc»), a veces en grupitos de 2 a 4, sin el rumor grave de fondo. Bucle de 4 s a 6 s para que se repita menos.
@@ -34,6 +34,6 @@ area: Arte
 - Limitador `AudioEffectHardLimiter` (techo −1 dB) en el bus SFX de `default_bus_layout.tres`.
 - Volúmenes en el código: brasas de la rejilla −4 → 0 dB, chimenea −6 → −2, carne −2 → −4, abanico −8 → −4, llama del magiclick −10 → −6, click −4 → 0. Aun así todo suena más bajo que antes, porque los archivos han bajado de 6 a 15 dB.
 - Pasan las 14 pruebas; la partida real no cambia (md5). Se le han mandado `brasas.wav` y `chisporroteo.wav` para que los escuche.
-- Sigue **propuesta** hasta que el usuario dé el visto bueno.
+- Sigue **propuesta**: el usuario ha subido los cambios, pero aún no ha dicho si le gusta cómo suenan.
 
 Relacionado: [[Stack]] · [[Arquitectura]] · [[Roadmap]] · [[Licencias y Steam]] · [[2026-12-06]]
