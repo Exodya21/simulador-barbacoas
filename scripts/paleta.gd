@@ -13,6 +13,11 @@ const BRASA := Color("e8772e")
 const LLAMA := Color("f5c04a")
 const CARBON := Color("2b2a2e")
 const CENIZA := Color("9a948c")
+## Humo claro (carbón prendiendo, carne en su punto) y humo de algo quemándose.
+const HUMO := Color("dcd6cf")
+const HUMO_QUEMADO := Color("4a4541")
+## Chispas que suben al avivar o volcar las brasas.
+const CHISPA := Color("ffb347")
 
 # Parrilla y patio
 const METAL := Color("5a5f66")

@@ -17,6 +17,7 @@ const CAPAS := Capas.MIRA
 
 var abanicando_ahora := false
 var _fase := 0.0
+var sonido: AudioStreamPlayer3D
 
 @onready var _modelo: Node3D = $Modelo
 
@@ -25,6 +26,9 @@ func _ready() -> void:
 	if id == &"":
 		id = &"abanico"
 	super()
+	# Tres soplidos por segundo, al ritmo del vaivén.
+	sonido = Sonidos.bucle(self, &"abanico")
+	sonido.pitch_scale = vaivenes_por_segundo / 3.0
 
 
 func al_cambiar_mano(en_mano: bool) -> void:
@@ -34,6 +38,7 @@ func al_cambiar_mano(en_mano: bool) -> void:
 
 func _physics_process(delta: float) -> void:
 	abanicando_ahora = puede_usarse() and Input.is_action_pressed("action_primary")
+	Sonidos.poner_bucle(sonido, 1.0 if abanicando_ahora else 0.0, -8.0)
 	if abanicando_ahora:
 		var golpe := rayo_mira(alcance, CAPAS)
 		abanicar(delta, golpe.get("position", Vector3.INF))

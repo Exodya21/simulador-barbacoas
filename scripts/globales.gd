@@ -22,6 +22,10 @@ static func equipo() -> EstadoEquipo:
 	return _autoload("Equipo") as EstadoEquipo
 
 
+static func sonido() -> EstadoSonido:
+	return _autoload("Sonido") as EstadoSonido
+
+
 ## True si la depuración (F3) está activa.
 static func depurando() -> bool:
 	var dep := depuracion()

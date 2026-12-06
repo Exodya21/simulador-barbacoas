@@ -36,6 +36,7 @@ Depuracion="*res://scripts/depuracion.gd"
 Equipo="*res://scripts/equipo.gd"
 Cinturon="*res://scripts/utensilios/cinturon.gd"
 Herencia="*res://scripts/estancia/herencia.gd"
+Sonido="*res://scripts/sonido/sonido.gd"
 
 [display]
 

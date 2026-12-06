@@ -11,6 +11,8 @@ extends UtensilioMano
 ##    prendiendo aunque la guardes en el cinturón.
 ## 4. **Lista** → apuntando a la parrilla, vuelca las brasas donde apuntas y
 ##    vuelve a quedar vacía.
+## Mientras prende echa mucho humo blanco por arriba, que va bajando, y al
+## final asoman las llamas y crepita (como una chimenea de verdad).
 
 ## Evento de juego, para el sonido y la puntuación (aún nadie lo escucha):
 ## al volcar las brasas en la parrilla.
@@ -37,6 +39,9 @@ var estado := Estado.VACIA
 var progreso := 0.0
 
 var _material_carbon: StandardMaterial3D
+var humo: CPUParticles3D
+var llamas: CPUParticles3D
+var sonido: AudioStreamPlayer3D
 
 @onready var _carbon: MeshInstance3D = $Modelo/Carbon
 @onready var _luz: OmniLight3D = $Modelo/Luz
@@ -50,7 +55,27 @@ func _ready() -> void:
 	_material_carbon = (_carbon.mesh.surface_get_material(0) as StandardMaterial3D).duplicate()
 	_carbon.material_override = _material_carbon
 	super()
+	_crear_efectos()
 	_pintar()
+
+
+## Humo y llamas que salen por la boca de la chimenea, y el crepitar.
+func _crear_efectos() -> void:
+	# La boca de arriba, en coordenadas de la chimenea (el modelo va desplazado).
+	var boca := Vector3(0, 0.15, 0)
+	humo = EfectosFuego.humo(30, 3.0, 0.22)
+	humo.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	humo.emission_sphere_radius = 0.06
+	humo.emitting = false
+	_modelo.add_child(humo)
+	humo.position = boca - _modelo.position
+	llamas = EfectosFuego.llamas(30, 0.1)
+	llamas.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	llamas.emission_sphere_radius = 0.06
+	llamas.emitting = false
+	_modelo.add_child(llamas)
+	llamas.position = boca - _modelo.position
+	sonido = Sonidos.bucle(_modelo, &"brasas")
 
 
 func al_cambiar_mano(en_mano: bool) -> void:
@@ -126,6 +151,8 @@ func volcar(rejilla: RejillaCalor, punto: Vector3) -> float:
 	progreso = 0.0
 	_poner_estado(Estado.VACIA)
 	volcada.emit(rejilla, cabido)
+	if rejilla.efectos:
+		rejilla.efectos.chispas_en(punto)
 	avisar("CHIMENEA_volcada")
 	_animar_volcado()
 	return cabido
@@ -155,6 +182,18 @@ func _pintar() -> void:
 	_material_carbon.emission_energy_multiplier = 3.0 * brillo * brillo
 	_luz.light_energy = 0.6 * brillo
 	_luz.visible = brillo > 0.02
+	_pintar_efectos(brillo)
+
+
+## Al prender, mucho humo claro que va a menos; desde la mitad, llamas por arriba.
+func _pintar_efectos(brillo: float) -> void:
+	if humo == null:
+		return
+	var prendida := estado == Estado.PRENDIENDO or estado == Estado.LISTA
+	humo.emitting = prendida
+	humo.color = Color(Paleta.HUMO, lerpf(0.9, 0.2, brillo))
+	llamas.emitting = prendida and brillo > 0.5
+	Sonidos.poner_bucle(sonido, brillo if prendida else 0.0, -6.0)
 
 
 ## Inclina la chimenea hacia delante y vuelve, como al vaciarla.

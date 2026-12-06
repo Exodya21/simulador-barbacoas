@@ -18,7 +18,8 @@ extends Node3D
 ## apoya la comida). X es el ancho y Z el fondo.
 ##
 ## Aquí solo va la simulación. Lo que se ve (barras, brasas, luz y la
-## depuración con F3) lo hace el hijo RejillaDibujo, que se crea al empezar.
+## depuración con F3) lo hace el hijo RejillaDibujo, y las llamas, las
+## chispas, el humo y el sonido el hijo RejillaEfectos; los dos se crean al empezar.
 
 const GRUPO := "rejilla_calor"
 const BRASAS_POR_CELDA := 6
@@ -77,6 +78,7 @@ var _temperaturas: PackedFloat32Array
 ## Lo avivada que está cada celda ahora mismo (baja sola al dejar de abanicar).
 var _avivado: PackedFloat32Array
 var dibujo: RejillaDibujo
+var efectos: RejillaEfectos
 
 
 func _ready() -> void:
@@ -84,6 +86,9 @@ func _ready() -> void:
 	_asegurar_datos()
 	dibujo = RejillaDibujo.new(self)
 	add_child(dibujo)
+	if not Engine.is_editor_hint():
+		efectos = RejillaEfectos.new(self)
+		add_child(efectos)
 
 
 ## Prepara los datos si aún no lo están (también fuera del árbol).
@@ -319,6 +324,12 @@ func poner_brasas(x: int, z: int, cantidad: float, fuego_celda := 1.0) -> void:
 	carbon[i] = clampf(cantidad, 0.0, 1.0)
 	fuego[i] = clampf(fuego_celda, 0.0, 1.0) if carbon[i] > 0.0 else 0.0
 	_calcular_brasas()
+
+
+## Lo avivada que está la celda `i` ahora mismo, de 0 a 1 (abanico).
+func avivado_celda(i: int) -> float:
+	_asegurar_datos()
+	return _avivado[i]
 
 
 ## Carbón total que queda, en celdas llenas.

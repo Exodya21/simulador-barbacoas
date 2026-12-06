@@ -7,7 +7,8 @@ extends Node3D
 ## Pasa el grado de cada cara al shader de cocción y, cuando el jugador mira
 ## el alimento (o lo lleva con las pinzas), enseña encima su término y cómo
 ## están las dos caras, sin números. Con la depuración (F3) enseña además las
-## temperaturas y los grados.
+## temperaturas y los grados. El humo y el chisporroteo van en el hijo
+## CoccionEfectos («Efectos»).
 
 @export var tipo: TipoAlimento
 ## Malla con el shader shaders/coccion.gdshader.
@@ -27,6 +28,7 @@ var paso_por_parrilla := false
 ## Caras saladas (1) en el orden de EstadoCoccion.Cara.
 var salada := PackedByteArray([0, 0, 0, 0, 0, 0])
 
+var efectos: CoccionEfectos
 var _cuerpo: Node3D
 var _etiqueta: Label3D
 
@@ -35,6 +37,8 @@ func _ready() -> void:
 	_cuerpo = get_parent() as Node3D
 	estado = EstadoCoccion.new(tipo)
 	_crear_etiqueta()
+	efectos = CoccionEfectos.new(self)
+	add_child(efectos)
 
 
 func _physics_process(delta: float) -> void:
@@ -49,6 +53,7 @@ func _physics_process(delta: float) -> void:
 		temperatura_contacto = temperatura_ambiente
 	estado.avanzar(delta, cara_apoyada, temperatura_contacto, temperatura_ambiente)
 	_actualizar_malla()
+	efectos.actualizar()
 	_etiqueta.visible = _mirado()
 	if _etiqueta.visible:
 		_etiqueta.text = texto_depuracion() if _depuracion_activa() else texto_jugador()

@@ -74,7 +74,8 @@ func contar_senal(senal: Signal) -> Array[int]:
 	for info in senal.get_object().get_signal_list():
 		if info.name == senal.get_name():
 			argumentos = info.args.size()
-	senal.connect((func() -> void: cuenta[0] += 1).unbind(argumentos))
+	var sumar := func() -> void: cuenta[0] += 1
+	senal.connect(sumar.unbind(argumentos) if argumentos > 0 else sumar)
 	return cuenta
 
 
