@@ -24,4 +24,6 @@ area: Arte
 - Pack de Sonniss GDC: muy grande, para elegir a mano.
 - Sintetizar en tiempo real con `AudioStreamGenerator`: gasta CPU y es más complejo.
 
+**Commit:** `9e531f5` («F2: humo, llamas, chispas y audio»), subido a `origin/dev`.
+
 Relacionado: [[Stack]] · [[Arquitectura]] · [[Roadmap]] · [[Licencias y Steam]] · [[2026-12-06]]

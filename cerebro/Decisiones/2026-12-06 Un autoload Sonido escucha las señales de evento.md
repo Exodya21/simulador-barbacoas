@@ -20,4 +20,6 @@ area: Técnico
 - Conectar el sonido dentro de cada script: mezcla responsabilidades.
 - Un bus de eventos global: más cambios en todos los scripts.
 
+**Commit:** `9e531f5` («F2: humo, llamas, chispas y audio»), subido a `origin/dev`.
+
 Relacionado: [[2026-12-04 Las señales de eventos de juego se quedan para el audio]] · [[2026-12-06 Sonidos propios sintetizados con un script]] · [[Arquitectura]] · [[2026-12-06]]

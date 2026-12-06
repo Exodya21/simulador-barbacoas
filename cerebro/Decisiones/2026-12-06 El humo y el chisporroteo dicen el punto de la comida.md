@@ -16,4 +16,6 @@ area: Diseño
 
 **Alternativas descartadas:** (pendiente de confirmar)
 
+**Commit:** `9e531f5` («F2: humo, llamas, chispas y audio»), subido a `origin/dev`.
+
 Relacionado: [[GDD]] · [[Mecánicas]] · [[2026-12-06 Un autoload Sonido escucha las señales de evento]] · [[2026-12-06]]

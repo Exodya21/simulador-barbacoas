@@ -8,6 +8,7 @@ actualizado: 2026-11-27 22:33
 Registro de todo lo que cambia en el proyecto, de lo más reciente a lo más antiguo. Lo escribe **el Documentador**, el agente de Claude definido en `.claude/agents/documentador.md`. Cada decisión tiene además su nota en `Decisiones/`.
 
 ## 2026-12-06
+- **12:07** · Técnico · Subido a `origin/dev` el commit `9e531f5` («F2: humo, llamas, chispas y audio»), a petición del usuario («si has el commit»); comprobado con git en `BARBACOA-dev`. Roadmap, Arquitectura, la sesión y las 4 decisiones dicen ya el commit; las entradas de las 11:57 decían «sin commit» → [[2026-12-06]] · [[Roadmap]] · [[Arquitectura]]
 - **11:57** · Documentación · Roadmap («Humo, llamas, chispas + audio»: hecho en `dev`, sin commit, a falta del playtest), Arquitectura (VFX con CPUParticles3D, audio, señales que ya escucha `Sonido`) y Stack (fila de Audio) al día → [[Roadmap]] · [[Arquitectura]] · [[Stack]]
 - **11:57** · Decisión · El humo y el chisporroteo dicen el punto de la comida: humo claro mientras se hace, oscuro y espeso al pasarse o quemarse; chisporroteo de 90 °C a 230 °C de rejilla → [[2026-12-06 El humo y el chisporroteo dicen el punto de la comida]]
 - **11:57** · Decisión · CPUParticles3D en vez de GPUParticles3D para humo, llamas y chispas: funcionan en headless y con cualquier gráfica → [[2026-12-06 CPUParticles3D para humo, llamas y chispas]]

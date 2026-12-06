@@ -20,4 +20,6 @@ area: Técnico
 **Alternativas descartadas:**
 - GPUParticles3D: no se pueden comprobar en headless y no hacen falta para tan pocas partículas.
 
+**Commit:** `9e531f5` («F2: humo, llamas, chispas y audio»), subido a `origin/dev`.
+
 Relacionado: [[Arquitectura]] · [[Stack]] · [[2026-12-06]]
