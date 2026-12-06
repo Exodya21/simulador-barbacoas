@@ -24,6 +24,16 @@ func _ejecutar() -> void:
 	comprobar(jugador.collision_mask & Capas.BANDEJA_MANO == 0, "el jugador no choca con la capa de la bandeja")
 	comprobar(jugador.collision_mask & Capas.NPC != 0, "pero sí con la de los NPC (por eso la bandeja no puede ir ahí)")
 	comprobar(not Jugador.lleva_algo(self), "al empezar no lleva nada cogido con E")
+	# Cogito puede seguir apuntando a un objeto ya borrado (el cuerpo de un
+	# utensilio recogido con F): mirado() debe dar null, no un SCRIPT ERROR
+	# (en el editor ese error para el juego y parece que se congela).
+	var pic := Jugador.interaccion(self)
+	var borrado := Node3D.new()
+	borrado.free()
+	var antes: Variant = pic.get("interactable")
+	pic.set("interactable", borrado)
+	comprobar(Jugador.mirado(self) == null, "si Cogito mira un objeto ya borrado, mirado() da null")
+	pic.set("interactable", antes)
 
 	var etiqueta := Label3D.new()
 	current_scene.add_child(etiqueta)

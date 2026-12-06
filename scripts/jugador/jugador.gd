@@ -19,7 +19,7 @@ static func interaccion(arbol: SceneTree) -> Node:
 	if jugador == null:
 		return null
 	var pic: Variant = jugador.get("player_interaction_component")
-	return pic if pic is Node and is_instance_valid(pic) else null
+	return pic if is_instance_valid(pic) and pic is Node else null
 
 
 ## Aviso abajo a la izquierda, como los de Cogito. `clave` se traduce.
@@ -30,10 +30,13 @@ static func avisar(arbol: SceneTree, clave: String) -> void:
 
 
 ## Lo que mira el jugador (el interactuable que tiene delante), o null.
+## Ojo: Cogito puede seguir apuntando a un objeto ya borrado (p. ej. el cuerpo
+## de un utensilio recogido con F). `is` falla con un objeto borrado, así que
+## primero is_instance_valid.
 static func mirado(arbol: SceneTree) -> Node:
 	var pic := interaccion(arbol)
 	var objeto: Variant = pic.get("interactable") if pic else null
-	return objeto if objeto is Node and is_instance_valid(objeto) else null
+	return objeto if is_instance_valid(objeto) and objeto is Node else null
 
 
 ## True si lleva algo cogido con E (Cogito usa entonces el clic para lanzarlo).
