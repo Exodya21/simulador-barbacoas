@@ -193,7 +193,7 @@ func _pintar_efectos(brillo: float) -> void:
 	humo.emitting = prendida
 	humo.color = Color(Paleta.HUMO, lerpf(0.9, 0.2, brillo))
 	llamas.emitting = prendida and brillo > 0.5
-	Sonidos.poner_bucle(sonido, brillo if prendida else 0.0, -6.0)
+	Sonidos.poner_bucle(sonido, brillo if prendida else 0.0, -2.0)
 
 
 ## Inclina la chimenea hacia delante y vuelve, como al vaciarla.

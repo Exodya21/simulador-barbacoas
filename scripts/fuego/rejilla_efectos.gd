@@ -5,7 +5,7 @@ extends Node3D
 ## - **Llamas altas** que pasan la rejilla donde se aviva con el abanico.
 ## - **Chispas** donde se aviva, y una ráfaga al volcar brasas (`chispas_en`).
 ## - **Humo** fino sobre las celdas calientes.
-## - **Sonido** de brasas crepitando, más fuerte cuanto más calor.
+## - **Sonido** de brasas crepitando (solo crujidos), más fuerte cuanto más calor.
 ## Lo crea la propia RejillaCalor como hijo «Efectos» y lee sus datos.
 
 const CADA := 0.25
@@ -80,7 +80,7 @@ func actualizar() -> void:
 	var calor_medio := rejilla.calor_medio()
 	# El carbón bien prendido apenas humea: un velo fino.
 	humo.color = Color(Paleta.HUMO, clampf(calor_medio * 0.25, 0.0, 0.18))
-	Sonidos.poner_bucle(sonido, clampf(calor_medio * 1.5, 0.0, 1.0), -4.0)
+	Sonidos.poner_bucle(sonido, clampf(calor_medio * 1.5, 0.0, 1.0), 0.0)
 
 
 ## Una ráfaga de chispas en un punto (al volcar brasas), que se borra sola.

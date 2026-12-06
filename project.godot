@@ -20,6 +20,10 @@ boot_splash/stretch_mode=0
 boot_splash/image="uid://ba066ltlqn7w2"
 config/icon="res://addons/cogito/COGITO_icon.png"
 
+[audio]
+
+buses/default_bus_layout="uid://yl83ywtlw332"
+
 [autoload]
 
 InputHelper="*uid://cholww48njaeh"

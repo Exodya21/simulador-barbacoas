@@ -8,6 +8,10 @@ bucle se pone en su .import (`edit/loop_mode=2`, hacia delante). Si añades un
 sonido en bucle, cámbialo ahí y reimporta. El bloque `smpl` que llevan es solo
 para otros programas.
 
+Volumen: todos se dejan con un nivel medio fijo (RMS) y el pico muy por
+debajo del máximo, para que al sonar varios a la vez la mezcla no sature. El
+volumen de cada uno en el juego se ajusta en el código, no aquí.
+
 Uso: python herramientas/sonidos.py   (necesita numpy)
 """
 import struct
@@ -59,6 +63,31 @@ def chasquido(rng, largo=0.004, brillo=6000):
     return paso_alto(rng.standard_normal(n), brillo * 0.3) * envolvente(n, 0.0003, largo / 4)
 
 
+def crepito(rng, grave=False):
+    """Un crujido de carbón: ruido en una banda estrecha que se apaga en pocos
+    milisegundos. Cada uno con su tono y su largo; los graves suenan a «toc»."""
+    centro = rng.uniform(300, 900) if grave else rng.uniform(1200, 4500)
+    largo = rng.uniform(0.008, 0.03) if grave else rng.uniform(0.003, 0.012)
+    n = int(largo * FREC * 3)
+    ruido = banda(rng.standard_normal(n), centro * 0.6, centro * 1.4)
+    return ruido * envolvente(n, 0.0004, largo / 3)
+
+
+def crepitar(rng, duracion, por_segundo, graves=0.25):
+    """Crepitar de brasas: crujidos sueltos, a veces en grupitos, sin rumor de fondo."""
+    x = np.zeros(len(t(duracion)))
+    en = 0.0
+    while True:
+        en += rng.exponential(1.0 / por_segundo)
+        if en >= duracion:
+            break
+        # A veces un grupito de 2 a 4 crujidos seguidos (una astilla que salta).
+        for k in range(rng.integers(2, 5) if rng.random() < 0.3 else 1):
+            poner(x, crepito(rng, rng.random() < graves), en + k * rng.uniform(0.01, 0.04),
+                  rng.uniform(0.15, 1.0) ** 2)
+    return x
+
+
 def poner(destino, sonido, en, ganancia=1.0):
     i = int(en * FREC)
     fin = min(len(destino), i + len(sonido))
@@ -80,8 +109,27 @@ def normalizar(x, pico=0.8):
     return x if m == 0 else x / m * pico
 
 
-def guardar(nombre, x, bucle=False, pico=0.8):
-    x = normalizar(x, pico)
+def nivel(x, rms_db, pico_db=-9.0):
+    """Deja el sonido con un nivel medio (RMS) de `rms_db` dBFS, sin que el
+    pico pase de `pico_db` (si pasaría, baja todo)."""
+    rms = np.sqrt(np.mean(x ** 2))
+    if rms == 0:
+        return x
+    x = x * (10 ** (rms_db / 20) / rms)
+    pico = np.max(np.abs(x))
+    tope = 10 ** (pico_db / 20)
+    return x * (tope / pico) if pico > tope else x
+
+
+# Nivel medio de cada tipo de sonido (dBFS). Bajos a propósito: en el juego
+# suenan varios a la vez.
+RMS_BUCLE = -30.0
+RMS_GOLPE = -24.0
+
+
+def guardar(nombre, x, bucle=False):
+    # Quita el siseo más agudo (lo que más cansa y más «satura» al oído).
+    x = nivel(paso_bajo(x, 9000), RMS_BUCLE if bucle else RMS_GOLPE)
     datos = (np.clip(x, -1, 1) * 32767).astype("<i2").tobytes()
     fmt = struct.pack("<HHIIHH", 1, 1, FREC, FREC * 2, 2, 16)
     trozos = b"fmt " + struct.pack("<I", len(fmt)) + fmt
@@ -100,26 +148,20 @@ def guardar(nombre, x, bucle=False, pico=0.8):
 # --- Sonidos ------------------------------------------------------------------
 
 def chisporroteo(rng):
-    """Carne en la parrilla: siseo agudo que va y viene, con chasquidos de grasa."""
+    """Carne en la parrilla: siseo suave que va y viene, con chasquidos de grasa."""
     d = 3.25
     n = len(t(d))
-    siseo = banda(rng.standard_normal(n), 2500, 9000)
+    siseo = banda(rng.standard_normal(n), 1800, 6000)
     ondas = paso_bajo(rng.standard_normal(n), 3.0)
-    siseo *= 0.6 + 0.4 * normalizar(ondas, 1.0)
-    x = siseo * 0.5
-    for _ in range(int(d * 45)):
-        poner(x, chasquido(rng, rng.uniform(0.002, 0.006)), rng.uniform(0, d), rng.uniform(0.3, 1.2))
+    siseo *= 0.55 + 0.45 * normalizar(ondas, 1.0)
+    x = siseo * 0.35 + crepitar(rng, d, 40, graves=0.0) * 1.2
     return bucle_suave(x)
 
 
 def brasas(rng):
-    """Carbón al rojo: crepitar suelto y un rumor grave."""
-    d = 4.25
-    n = len(t(d))
-    x = paso_bajo(rng.standard_normal(n), 180) * 2.5
-    for _ in range(int(d * 14)):
-        poner(x, chasquido(rng, rng.uniform(0.003, 0.012), 3000), rng.uniform(0, d), rng.uniform(0.2, 1.0))
-    return bucle_suave(x)
+    """Carbón al rojo (parrilla y chimenea): solo crepitar, sin rumor de fondo."""
+    d = 6.25
+    return bucle_suave(crepitar(rng, d, 9))
 
 
 def llama(rng):

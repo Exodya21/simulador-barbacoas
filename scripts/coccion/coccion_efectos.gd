@@ -46,7 +46,7 @@ func actualizar() -> void:
 	intensidad = 0.0
 	if en_parrilla:
 		intensidad = clampf(inverse_lerp(T_EMPIEZA, T_TOPE, coccion.temperatura_contacto), 0.0, 1.0)
-	Sonidos.poner_bucle(sonido, intensidad, -2.0)
+	Sonidos.poner_bucle(sonido, intensidad, -4.0)
 	humo.emitting = intensidad > 0.05
 	if humo.emitting:
 		var grado: float = coccion.estado.grado[coccion.cara_apoyada]

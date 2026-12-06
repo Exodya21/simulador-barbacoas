@@ -38,7 +38,7 @@ func al_cambiar_mano(en_mano: bool) -> void:
 
 func _physics_process(delta: float) -> void:
 	abanicando_ahora = puede_usarse() and Input.is_action_pressed("action_primary")
-	Sonidos.poner_bucle(sonido, 1.0 if abanicando_ahora else 0.0, -8.0)
+	Sonidos.poner_bucle(sonido, 1.0 if abanicando_ahora else 0.0, -4.0)
 	if abanicando_ahora:
 		var golpe := rayo_mira(alcance, CAPAS)
 		abanicar(delta, golpe.get("position", Vector3.INF))
