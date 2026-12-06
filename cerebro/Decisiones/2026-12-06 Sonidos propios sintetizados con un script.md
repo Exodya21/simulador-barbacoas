@@ -36,4 +36,17 @@ area: Arte
 - Pasan las 14 pruebas; la partida real no cambia (md5). Se le han mandado `brasas.wav` y `chisporroteo.wav` para que los escuche.
 - Sigue **propuesta**: el usuario ha subido los cambios, pero aún no ha dicho si le gusta cómo suenan.
 
+**Segundo ajuste (06-12-2026, 13:02; en `dev`, sin commit todavía):** tras probar el commit `71ea928` el usuario dijo: «los sonidos tienen que ser mas realistas, el carbon cuando chisporrotea para que eatas apretando papel aluminio, el abanico no deberia casi ni sonar, el magiclick solamente deberia de escuchase el click del encendido ya que el fuego no suena y las pinzas cada ves que cojes una algo con ella suena a vidrio».
+- Causa del papel de aluminio y del vidrio: los crujidos eran ruido en bandas estrechas de 1,2 a 4,5 kHz, en grupitos seguidos, y las pinzas llevaban tonos agudos (2,3 a 5,6 kHz) que duraban 40 ms. Las bandas estrechas y los tonos que suenan un rato resuenan como metal fino o como vidrio.
+- `herramientas/sonidos.py`: función nueva `pop()`, un golpe de ruido de banda ancha, sin tono, que se apaga en pocos milisegundos; sustituye a `crepito()`. `crepitar()` ya no hace grupitos y casi todos los pops son flojos (fuerza al cubo).
+- Brasas (rejilla y chimenea): unos 3,5 pops por segundo, apagados (corte entre 0,9 y 2,6 kHz), de fuerza muy distinta. Bucle de 8 s.
+- Carne: fritura granulada (unas 220 burbujitas por segundo, muy cortas) sobre un siseo suave de 1,5 a 5 kHz, y alguna gota de grasa más gorda de vez en cuando.
+- Abanico: aire grave y blando (60–450 Hz). En el juego pasa de −4 a −20 dB: casi no se oye.
+- Magiclick: solo suena el click del encendido (un tic seco y el plástico del gatillo). Fuera el siseo de la llama, porque la llama de un magiclick no suena: se quitan `llama.wav` y su `.import`, el bucle de `magiclick.gd` y la función del generador. Quedan **14 sonidos**; `CREDITS.md` ya lo dice.
+- Pinzas: un «clac» seco de acero (dos pops, uno por brazo), un cuerpo grave muy corto (620 y 1.130 Hz durante 6 ms) y el golpe blando de la carne, sin campanilla. Soltar: un clic más flojo.
+- El autoload `Sonido` tiene una tabla `VOLUMEN` para los eventos que deben sonar más flojos: `pinzas_coger` −6 dB y `pinzas_soltar` −8 dB.
+- `test_efectos` pasa a 37 comprobaciones (ya no hay bucle de llama). Pasan las 14 pruebas; la partida real no cambia (md5). Se le han mandado brasas, chisporroteo, click y pinzas_coger para que los escuche.
+- Sigue **propuesta**: falta que el usuario diga si ahora suenan bien.
+- **Si con síntesis no llegan a sonar lo bastante realistas**, la alternativa es usar grabaciones CC0 (por ejemplo de Freesound) con el mismo nombre de archivo, sin tocar código; habría que apuntar cada una en `CREDITS.md`.
+
 Relacionado: [[Stack]] · [[Arquitectura]] · [[Roadmap]] · [[Licencias y Steam]] · [[2026-12-06]]

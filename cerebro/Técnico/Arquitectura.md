@@ -94,11 +94,13 @@ flowchart TD
 - Audio (06-12-2026, commit `9e531f5` en `dev`): 15 sonidos propios en `arte/sonidos/*.wav`, hechos con `herramientas/sonidos.py`, por el bus SFX → [[2026-12-06 Sonidos propios sintetizados con un script]]
   - `Sonidos` (`scripts/sonido/sonidos.gd`): `reproducir(nombre, posicion)` para golpes sueltos y `bucle()` / `poner_bucle()` para los continuos.
   - Autoload `Sonido` (`scripts/sonido/sonido.gd`, clase `EstadoSonido`, `Globales.sonido()`): tabla `EVENTOS` de señal → sonido; conecta las 10 señales de eventos de juego de cualquier nodo que entre en el árbol, sin conectar dos veces si cambia de padre → [[2026-12-06 Un autoload Sonido escucha las señales de evento]]
-  - Bucles en cada nodo: abanico, magiclick (click y siseo de la llama), brasas de la rejilla y de la chimenea, y chisporroteo de cada pieza de comida.
+  - Bucles en cada nodo: abanico, brasas de la rejilla y de la chimenea, y chisporroteo de cada pieza de comida. El magiclick solo hace el click del encendido: desde el 06-12-2026 a las 13:02 (en `dev`, sin commit) ya no tiene bucle de llama, porque la llama de un magiclick no suena; se quitaron `llama.wav` y su `.import`. Quedan 14 sonidos.
+  - Tabla `VOLUMEN` en el autoload `Sonido` (06-12-2026, en `dev`, sin commit): volumen propio para los eventos que deben sonar más flojos, `pinzas_coger` −6 dB y `pinzas_soltar` −8 dB. El abanico baja en su nodo de −4 a −20 dB (casi no se oye).
+  - Síntesis (mismo ajuste): los crujidos son `pop()`, golpes de ruido de banda ancha sin tono que se apagan en pocos milisegundos. Las bandas estrechas y los tonos que duran (lo que había antes) suenan a papel de aluminio o a vidrio.
   - Niveles (06-12-2026, commit `71ea928` en `dev`): los WAV salen de `sonidos.py` con nivel medio fijo, −30 dBFS RMS los bucles y −24 dBFS los golpes, pico como mucho a −9 dBFS y nada por encima de 9 kHz. Antes tenían el pico a −1,9 dBFS y la mezcla saturaba. El volumen de cada uno se ajusta en el código (`volume_db`), no en el archivo.
   - El bus SFX (`default_bus_layout.tres`) lleva un limitador `AudioEffectHardLimiter` con techo −1 dB, para que muchos sonidos a la vez no saturen. Desde `71ea928`, `project.godot` dice de forma explícita `[audio] buses/default_bus_layout` apuntando a ese archivo (lo escribió el editor de Godot al abrirse; es el mismo archivo de siempre).
-  - Godot 4.7 no lee el punto de bucle del WAV al importar: los 4 bucles (chisporroteo, brasas, llama, abanico) llevan `edit/loop_mode=2` en su `.import`.
-  - Pruebas: `test_efectos` (38) y `test_fuego` (52). `PruebaBase.contar_senal` ya no llama a `unbind(0)` con señales sin argumentos. Herramienta `herramientas/captura_fuego.gd`.
+  - Godot 4.7 no lee el punto de bucle del WAV al importar: los bucles (chisporroteo, brasas, abanico; antes también llama) llevan `edit/loop_mode=2` en su `.import`.
+  - Pruebas: `test_efectos` (38; 37 desde el ajuste de las 13:02, sin bucle de llama) y `test_fuego` (52). `PruebaBase.contar_senal` ya no llama a `unbind(0)` con señales sin argumentos. Herramienta `herramientas/captura_fuego.gd`.
 - HUD: termómetro, pedidos, tutorial
 
 ## Capa de datos
