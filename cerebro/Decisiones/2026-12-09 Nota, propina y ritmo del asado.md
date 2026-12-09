@@ -22,6 +22,13 @@ area: Diseño
 
 **Alternativas descartadas:** (pendiente de confirmar)
 
-**Estado:** en `dev`, commit `9b8fc6d`, subido a `origin/dev` el 09-12-2026; a falta del playtest del usuario.
+**Cambios tras el primer playtest (09-12-2026, 22:17; aceptados por el usuario, que los pidió):**
+- **Paciencia de 5 min (300 s)**, antes 6 min (360 s). El usuario: «El tiempo de espera se podría bajar a 5 minutos».
+- **Nota = 5 × punto × caras × espera.** Se quita la sal de la nota de los pedidos (antes ×0,8 si le faltaba sal en una cara). El usuario: «Las notas tienen que depender de cómo esté hecha la carne y si esperó mucho tiempo».
+- **La espera pesa más:** 1 con más de media paciencia y baja hasta 0,5 al acabarse (antes hasta 0,7). Función estática `Pedido.factor_espera()`.
+- Con esto la sal no cuenta en ninguna nota ni precio: el pendiente «que la sal cuente en la puntuación» vuelve a quedar abierto, si el usuario lo quiere.
+- Lo anterior de la lista de arriba (sal 0,8, espera desde 0,7, paciencia 360 s) queda sustituido por esto.
+
+**Estado:** lo inicial, en `dev`, commit `9b8fc6d`, subido a `origin/dev` el 09-12-2026. Los cambios del playtest, en `dev` sin commit, a falta de que el usuario los pruebe. Paciencia y fórmula de la nota, aceptadas por el usuario; propina y ritmo (3 invitados, uno cada 25 s, otro asado al minuto) siguen propuestos.
 
 Relacionado: [[Roadmap]] · [[Arquitectura]] · [[Mecánicas]] · [[2026-12-09 Los invitados llegan solos cuando hay brasas]] · [[2026-12-09 La nota se escribe sin estrellas]] · [[2026-12-09]]

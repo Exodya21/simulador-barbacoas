@@ -19,4 +19,6 @@ Se generaron con un script de Python temporal que no queda en el repositorio. He
 
 **Alternativas descartadas:** (pendiente de confirmar)
 
+**Cambio (09-12-2026):** los tiempos y puntos propios del filete, el chorizo y el pollo se sustituyen, de momento, por los de la hamburguesa → [[2026-12-09 Las carnes se cocinan como la hamburguesa de momento]]. El maíz y el pimiento siguen igual.
+
 Relacionado: [[2026-11-30 Un shader de cocción común a todos los alimentos]] · [[2026-11-30 Comprar alimentos en cajas de producto]] · [[Roadmap]] · [[2026-11-30]]
