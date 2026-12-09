@@ -1,3 +1,4 @@
+class_name BandejaVenta
 extends Node3D
 ## Bandeja de venta en el mostrador del quincho: la comida que se deja en ella
 ## (suelta, no con las pinzas cogiéndola) se vende al rato y el dinero va a
@@ -75,7 +76,14 @@ static func precio(comida: Node) -> int:
 	if suciedad and suciedad.sucia:
 		return 0
 	var estado: EstadoCoccion = coccion.estado
-	var factor: float = POR_PUNTO.get(estado.punto_interior(), 0.0)
+	var factor: float = POR_PUNTO.get(estado.punto_interior(), 0.0) * factor_caras(estado)
+	return int(round(estado.tipo.precio_venta * factor / 50.0)) * 50
+
+
+## Cómo están las caras de arriba y abajo: 1 si están bien; resta si alguna
+## está quemada, pasada o sin sellar. Lo usan también los invitados (Pedido).
+static func factor_caras(estado: EstadoCoccion) -> float:
+	var factor := 1.0
 	for cara in [EstadoCoccion.Cara.ARRIBA, EstadoCoccion.Cara.ABAJO]:
 		var g: float = estado.grado[cara]
 		if g >= 4.0:
@@ -84,7 +92,7 @@ static func precio(comida: Node) -> int:
 			factor *= 0.75  # pasada
 		elif g < 1.0:
 			factor *= 0.6  # sin sellar
-	return int(round(estado.tipo.precio_venta * factor / 50.0)) * 50
+	return factor
 
 
 func intentar_vender(comida: RigidBody3D) -> void:

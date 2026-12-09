@@ -37,6 +37,10 @@ extends Resource
 @export var punto_hecho := 70.0
 @export var punto_pasado := 77.0
 
+@export_group("Pedidos")
+## Puntos del interior que pueden pedir los invitados (ver Pedido.PUNTOS).
+@export var puntos_pedido := PackedStringArray(["al punto"])
+
 @export_group("Venta (pesos)")
 ## Lo que se cobra por una pieza perfecta en la bandeja de venta.
 @export var precio_venta := 1500

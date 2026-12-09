@@ -328,3 +328,33 @@ msgstr "Werkzeuge mit der Maus ziehen · Tab zum Schließen"
 
 msgid "INVENTARIO_guardado"
 msgstr "Im Inventar verstaut (Tab)"
+
+msgid "INVITADO_no_es_comida"
+msgstr "Was ist das denn?"
+
+msgid "INVITADO_no_pedi"
+msgstr "Das habe ich nicht bestellt!"
+
+msgid "INVITADO_sucia"
+msgstr "Das lag auf dem Boden! Das esse ich nicht"
+
+msgid "INVITADO_cruda"
+msgstr "Das ist roh!"
+
+msgid "INVITADO_nota"
+msgstr "Note: %d/5"
+
+msgid "INVITADO_me_voy"
+msgstr "Ich gehe, ich habe Hunger!"
+
+msgid "ASADO_llegan"
+msgstr "Die Gäste kommen! Ihre Bestellungen stehen oben links"
+
+msgid "ASADO_se_fue"
+msgstr "Ein Gast ist ohne Essen gegangen (%s)"
+
+msgid "ASADO_resumen"
+msgstr "Grillfest vorbei · Durchschnitt %.1f/5 · %s"
+
+msgid "ASADO_comandas"
+msgstr "Bestellungen"

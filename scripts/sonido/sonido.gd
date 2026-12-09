@@ -22,6 +22,7 @@ const EVENTOS := {
 	&"comida_tirada": &"basura",
 	&"cogido": &"pinzas_coger",
 	&"soltado": &"pinzas_soltar",
+	&"servido": &"venta",
 }
 
 ## Volumen (dB) de los que deben sonar más flojos que el resto.

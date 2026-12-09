@@ -18,5 +18,6 @@ punto_poco_hecho = 65.0
 punto_al_punto = 74.0
 punto_hecho = 80.0
 punto_pasado = 88.0
+puntos_pedido = PackedStringArray("hecho")
 precio_venta = 1200
 coste_compra = 350

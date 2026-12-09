@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" path="res://escenas/estancia/conservadora.tscn" id="13_conservadora"]
 [ext_resource type="PackedScene" path="res://escenas/estancia/bandeja_venta.tscn" id="14_bandeja"]
 [ext_resource type="Script" path="res://scripts/estancia/hud_estancia.gd" id="15_hud"]
+[ext_resource type="Script" path="res://scripts/invitados/asado.gd" id="16_asado"]
 [ext_resource type="PackedScene" path="res://escenas/jugador/manos.tscn" id="20_manos"]
 [ext_resource type="PackedScene" path="res://escenas/utensilios/pala_mano.tscn" id="21_pala"]
 [ext_resource type="PackedScene" path="res://escenas/utensilios/magiclick.tscn" id="22_magiclick"]
@@ -203,6 +204,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.4, 0.15, -14.9)
 alimento = ExtResource("36_pimiento")
 tipo = ExtResource("37_pimiento")
 color_caja = Color(0.541, 0.353, 0.231, 1)
+
+[node name="Asado" type="Node3D" parent="." node_paths=PackedStringArray("rejilla")]
+script = ExtResource("16_asado")
+rejilla = NodePath("../Parrilla/RejillaCalor")
 
 [node name="CinturonHud" parent="." instance=ExtResource("12_cinturon")]
 

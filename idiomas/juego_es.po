@@ -328,3 +328,33 @@ msgstr "Arrastra los utensilios con el ratón · Tab para cerrar"
 
 msgid "INVENTARIO_guardado"
 msgstr "Guardado en el inventario (Tab)"
+
+msgid "INVITADO_no_es_comida"
+msgstr "¿Y esto qué es?"
+
+msgid "INVITADO_no_pedi"
+msgstr "¡Esto no es lo que he pedido!"
+
+msgid "INVITADO_sucia"
+msgstr "¡Se ha caído al suelo! No me lo como"
+
+msgid "INVITADO_cruda"
+msgstr "¡Está crudo!"
+
+msgid "INVITADO_nota"
+msgstr "Nota: %d/5"
+
+msgid "INVITADO_me_voy"
+msgstr "¡Me voy, qué hambre!"
+
+msgid "ASADO_llegan"
+msgstr "¡Llegan los invitados! Sus pedidos, arriba a la izquierda"
+
+msgid "ASADO_se_fue"
+msgstr "Un invitado se ha ido sin comer (%s)"
+
+msgid "ASADO_resumen"
+msgstr "Asado terminado · Nota media %.1f/5 · %s"
+
+msgid "ASADO_comandas"
+msgstr "Comandas"
