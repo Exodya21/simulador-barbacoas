@@ -25,6 +25,6 @@ Es provisional («de momento»): las carnes se podrán diferenciar más adelante
 
 **Sustituye en parte a:** [[2026-11-30 Cinco alimentos con primitivas y tiempos propios]] (los tiempos y puntos propios de las carnes; las primitivas y el maíz y el pimiento siguen igual).
 
-**Estado:** en `dev`, sin commit (encima de `9b8fc6d`), a falta de que el usuario lo pruebe. `test_invitados` comprueba que las carnes cuecen como la hamburguesa.
+**Estado:** en `dev`, commit `9b0334b` (encima de `9b8fc6d`), subido a `origin/dev` el 10-12-2026, a falta de que el usuario lo pruebe. `test_invitados` comprueba que las carnes cuecen como la hamburguesa.
 
 Relacionado: [[Arquitectura]] · [[Roadmap]] · [[2026-11-22 Cocción por caras con superficie e interior]] · [[2026-12-09 Nota, propina y ritmo del asado]] · [[2026-12-09]]

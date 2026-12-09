@@ -19,6 +19,6 @@ area: Diseño
 - Motivo: el jugador viene del quincho con la comida; las pinzas alcanzan 1,8 m y desde el otro lado no llegaba.
 - Alternativa descartada: dejar los platos al sur y subir el alcance de las pinzas, porque cambiaría el resto del juego.
 
-**Estado:** la mecánica, en `dev`, commit `9b8fc6d`, subido a `origin/dev` el 09-12-2026. El cambio de lado de los platos, en `dev` sin commit, a falta de que el usuario lo pruebe. La decisión sigue propuesta en lo demás; la posición de los platos la ha pedido el usuario.
+**Estado:** la mecánica, en `dev`, commit `9b8fc6d`, subido a `origin/dev` el 09-12-2026. El cambio de lado de los platos, en `dev`, commit `9b0334b`, subido a `origin/dev` el 10-12-2026, a falta de que el usuario lo pruebe. La decisión sigue propuesta en lo demás; la posición de los platos la ha pedido el usuario.
 
 Relacionado: [[Roadmap]] · [[Arquitectura]] · [[Mecánicas]] · [[2026-11-27 Vender en bandeja y comprar en conservadora]] · [[2026-12-09 Los invitados llegan solos cuando hay brasas]] · [[2026-12-09]]

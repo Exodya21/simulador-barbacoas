@@ -20,6 +20,6 @@ area: Diseño
 
 **Alternativas descartadas:** que la sal cuente solo en el filete (lo que tiene `lleva_sal`); el usuario quiere que cada cliente diga si la quiere.
 
-**Estado:** en `dev`, sin commit (en `BARBACOA-dev`, encima de `9b8fc6d`, junto con los cambios del primer playtest), a falta de que el usuario lo pruebe. `test_invitados` (65); pasan las 15 pruebas y la de humo; la partida real no cambia.
+**Estado:** en `dev`, commit `9b0334b` (encima de `9b8fc6d`, junto con los cambios del primer playtest), subido a `origin/dev` el 10-12-2026, a falta de que el usuario lo pruebe. `test_invitados` (65); pasan las 15 pruebas y la de humo; la partida real no cambia.
 
 Relacionado: [[2026-12-09 Nota, propina y ritmo del asado]] · [[Roadmap]] · [[Arquitectura]] · [[2026-11-30 Filete cortado del lomo alto y salado por las dos caras]] · [[2026-12-09]]

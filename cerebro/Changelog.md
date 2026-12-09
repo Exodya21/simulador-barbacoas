@@ -7,6 +7,10 @@ actualizado: 2026-11-27 22:33
 
 Registro de todo lo que cambia en el proyecto, de lo más reciente a lo más antiguo. Lo escribe **el Documentador**, el agente de Claude definido en `.claude/agents/documentador.md`. Cada decisión tiene además su nota en `Decisiones/`.
 
+## 2026-12-10
+- **00:03** · Documentación · Roadmap, Arquitectura, Mecánicas, la sesión del 09-12-2026 y las decisiones afectadas dicen ya el commit `9b0334b` en vez de «sin commit»; las entradas del 09-12-2026 (22:17, 22:33 y 23:59) que decían «sin commit» no se tocan → [[Roadmap]] · [[Arquitectura]] · [[Mecánicas]] · [[2026-12-09]]
+- **00:03** · Técnico · Subido a `origin/dev` el commit `9b0334b` («Invitados: playtest, sal en el pedido, barra de tiempo y medidor de luz»), a petición del usuario («sí, súbelo»); comprobado con git. Lleva los cambios del primer playtest (platos del lado del quincho, paciencia de 5 min, espera hasta 0,5, carnes como la hamburguesa), la sal en el pedido y en la nota, la barra de tiempo en las comandas y el arreglo del medidor de luz de Cogito. Sigue a falta de que el usuario lo pruebe en el juego → [[2026-12-10]] · [[2026-12-09 El cliente pide con sal o sin sal]] · [[2026-12-09 Las carnes se cocinan como la hamburguesa de momento]] · [[2026-12-09 El medidor de luz de Cogito se salta la medición sin imagen]]
+
 ## 2026-12-09
 - **23:59** · Documentación · Arquitectura: regla nueva sobre los cambios hechos a Cogito y el medidor de luz sin imagen → [[Arquitectura]]
 - **23:59** · Decisión · Aceptada (la pidió el usuario): el medidor de luz de Cogito se salta la medición si el `SubViewport` no tiene imagen; descartado quitar el medidor (Cogito lo usa para el atributo de luz) o dejarlo (ensucia el registro y para el juego en el editor) → [[2026-12-09 El medidor de luz de Cogito se salta la medición sin imagen]]

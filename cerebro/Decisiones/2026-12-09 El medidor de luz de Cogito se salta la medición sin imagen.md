@@ -16,6 +16,6 @@ area: Técnico
 - Quitar el medidor de luz del jugador: Cogito lo usa para el atributo de luz.
 - Dejarlo como estaba: ensucia el registro y para el juego al jugar desde el editor.
 
-**Prueba:** `test_ayudantes` sube a 18 comprobaciones; llama a `update_lightmeter_attribute()` en headless, sin imagen. Con el código antiguo da el SCRIPT ERROR (comprobado) y con el arreglo no. Pasan las 15 pruebas y la de humo. Está en `dev` **sin commit**, junto con los cambios de los invitados, encima de `9b8fc6d`.
+**Prueba:** `test_ayudantes` sube a 18 comprobaciones; llama a `update_lightmeter_attribute()` en headless, sin imagen. Con el código antiguo da el SCRIPT ERROR (comprobado) y con el arreglo no. Pasan las 15 pruebas y la de humo. Está en `dev`, commit `9b0334b` (junto con los cambios de los invitados, encima de `9b8fc6d`), subido a `origin/dev` el 10-12-2026.
 
 Relacionado: [[Arquitectura]] · [[2026-11-22 Cogito como base del proyecto]] · [[2026-12-09]]
