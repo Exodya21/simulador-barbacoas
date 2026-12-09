@@ -48,6 +48,7 @@ Simulador de barbacoas 3D en **primera persona**, estilo **low-poly**, hecho con
 - Decisiones → carpeta `Decisiones/` (una nota por decisión, plantilla [[Plantilla decisión]])
 - Sesiones de trabajo → carpeta `Sesiones/` (plantilla [[Plantilla sesión]])
 - Ideas sueltas → carpeta `Ideas/` (plantilla [[Plantilla idea]])
+- 📊 Panel privado en claude.ai: [Avance del Simulador de Barbacoas por sesiones](https://claude.ai/artifact/Gkib5kHTbZSwFEdyCgP3jL) (commits, decisiones, tareas, archivos y líneas por sesión). Foto fija del 10-12-2026; no se actualiza sola → [[2026-12-10]]
 
 ## Cómo usar este cerebro
 - Todo lo que se decida se apunta en `Decisiones/` con fecha y motivo.
