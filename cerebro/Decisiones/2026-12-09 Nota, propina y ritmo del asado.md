@@ -29,6 +29,10 @@ area: Diseño
 - Con esto la sal no cuenta en ninguna nota ni precio: el pendiente «que la sal cuente en la puntuación» vuelve a quedar abierto, si el usuario lo quiere.
 - Lo anterior de la lista de arriba (sal 0,8, espera desde 0,7, paciencia 360 s) queda sustituido por esto.
 
+**Cambio de las 22:33 (09-12-2026; aceptado por el usuario, que lo pidió):** la sal vuelve a contar, pero según lo que pide cada cliente → [[2026-12-09 El cliente pide con sal o sin sal]].
+- **Nota = 5 × punto × caras × sal × espera.** Sal (`Pedido.factor_sal()`, cuenta las caras saladas): pedida con sal → dos caras o más 1, una 0,8, ninguna 0,6; pedida sin sal y salada → 0,6.
+- Sustituye a la nota sin sal de las 22:17. La sal sigue sin contar en el precio de la bandeja de venta.
+
 **Estado:** lo inicial, en `dev`, commit `9b8fc6d`, subido a `origin/dev` el 09-12-2026. Los cambios del playtest, en `dev` sin commit, a falta de que el usuario los pruebe. Paciencia y fórmula de la nota, aceptadas por el usuario; propina y ritmo (3 invitados, uno cada 25 s, otro asado al minuto) siguen propuestos.
 
 Relacionado: [[Roadmap]] · [[Arquitectura]] · [[Mecánicas]] · [[2026-12-09 Los invitados llegan solos cuando hay brasas]] · [[2026-12-09 La nota se escribe sin estrellas]] · [[2026-12-09]]
