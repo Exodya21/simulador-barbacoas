@@ -8,6 +8,7 @@ actualizado: 2026-11-27 22:33
 Registro de todo lo que cambia en el proyecto, de lo más reciente a lo más antiguo. Lo escribe **el Documentador**, el agente de Claude definido en `.claude/agents/documentador.md`. Cada decisión tiene además su nota en `Decisiones/`.
 
 ## 2026-12-09
+- **21:32** · Técnico · Subido a `origin/dev` el commit `9b8fc6d` («F2: tres invitados con pedidos y puntuación»), a petición del usuario; comprobado con git. Aún no lo ha probado en el juego: sigue a falta de su playtest y las 5 decisiones de hoy siguen propuestas. Roadmap, Arquitectura, Mecánicas, la sesión y las 5 decisiones dicen ya el commit; las entradas de las 19:48 decían «sin commit» → [[2026-12-09]] · [[Roadmap]] · [[Arquitectura]] · [[Mecánicas]]
 - **19:48** · Documentación · Roadmap (punto de los invitados: hecho en `dev`, sin commit, a falta del playtest; corregido el pendiente de aprobar los sonidos, ya aprobados el 06-12-2026 con `f2203a8`), Arquitectura («Invitados y Pedidos» y «Puntuación») y Mecánicas (servir en la mesa, en parte) al día → [[Roadmap]] · [[Arquitectura]] · [[Mecánicas]]
 - **19:48** · Decisión · Propuesta: nota de 1 a 5 por punto, caras, sal y espera; pago con propina (+10 % con 4, +30 % con 5); paciencia de 6 min, 3 invitados por asado y otro al minuto; a balancear en playtest → [[2026-12-09 Nota, propina y ritmo del asado]]
 - **19:48** · Decisión · Propuesta: la nota se escribe «Nota: 4/5», sin estrellas, porque Montserrat podría no tener ★ → [[2026-12-09 La nota se escribe sin estrellas]]

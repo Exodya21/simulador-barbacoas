@@ -15,6 +15,6 @@ area: Diseño
 **Alternativas descartadas:**
 - Servir por la bandeja de venta: no hay relación con el invitado.
 
-**Estado:** en `dev`, sin commit (09-12-2026).
+**Estado:** en `dev`, commit `9b8fc6d`, subido a `origin/dev` el 09-12-2026; a falta del playtest del usuario.
 
 Relacionado: [[Roadmap]] · [[Arquitectura]] · [[Mecánicas]] · [[2026-11-27 Vender en bandeja y comprar en conservadora]] · [[2026-12-09 Los invitados llegan solos cuando hay brasas]] · [[2026-12-09]]

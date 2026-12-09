@@ -15,6 +15,6 @@ area: Diseño
 **Alternativas descartadas:**
 - Un triángulo o campana para llamar a los invitados: descartado por simplicidad. Se puede añadir si el usuario quiere elegir cuándo empieza el asado.
 
-**Estado:** en `dev`, sin commit (09-12-2026).
+**Estado:** en `dev`, commit `9b8fc6d`, subido a `origin/dev` el 09-12-2026; a falta del playtest del usuario.
 
 Relacionado: [[Roadmap]] · [[Arquitectura]] · [[2026-12-09 Se sirve en el plato de cada invitado]] · [[2026-12-09 Nota, propina y ritmo del asado]] · [[2026-12-09]]

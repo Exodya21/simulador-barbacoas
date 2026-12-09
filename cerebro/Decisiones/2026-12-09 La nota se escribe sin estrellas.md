@@ -15,6 +15,6 @@ area: Técnico
 **Alternativas descartadas:**
 - Estrellas con el carácter ★: riesgo de que la fuente no lo tenga.
 
-**Estado:** en `dev`, sin commit (09-12-2026).
+**Estado:** en `dev`, commit `9b8fc6d`, subido a `origin/dev` el 09-12-2026; a falta del playtest del usuario.
 
 Relacionado: [[Arquitectura]] · [[2026-12-09 Nota, propina y ritmo del asado]] · [[2026-12-09]]
