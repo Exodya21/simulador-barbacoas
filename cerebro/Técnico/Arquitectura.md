@@ -75,9 +75,22 @@ flowchart TD
 - Paciencia / humor de cada invitado
 - NPCs low-poly con animaciones simples
 - Idea para más adelante: un perro callejero como NPC → [[Perro callejero]]
+- **Hecho (09-12-2026, en `dev` sin commit, a falta del playtest del usuario)** en `scripts/invitados/`:
+  - `Pedido` (`pedido.gd`, `RefCounted`): alimento + punto pedido. `al_azar(menu, rng)`; `texto()` da «Hamburguesa · al punto» (con «·» para que no choque el género); `evaluar(comida, paciencia 0–1)` devuelve `{aceptada, motivo, nota, pago}` (fórmula en [[#⭐ Puntuación y Progresión]]).
+  - `TipoAlimento.puntos_pedido`: hamburguesa y filete piden poco hecho, al punto o hecho; chorizo y pollo, hecho; maíz y pimiento, al punto (valor por defecto). El filete queda fuera del menú hasta poder comprar otro lomo → [[2026-12-09 El filete queda fuera del menú de los invitados]]
+  - `Invitado` (`invitado.gd`, `AnimatableBody3D` en la capa NPC): low-poly con cajas y una bola (piel, camisa de color al azar, a veces sombrero), sin animaciones salvo un balanceo al andar. Fases `LLEGANDO` → `ESPERANDO` → `COMIENDO` → `YENDOSE`. Camina desde la tranquera por (0,0,30) → (0,0,16) → (4,0,2), sin pasar por el aljibe, hasta su sitio. Pedido en un `Label3D` encima y barra de paciencia de verde a roja. La comida que pasa 0,8 s en su plato la prueba: si no la acepta avisa y la deja; si la acepta la congela, se la come en 4 s y se va. Sin paciencia se va enfadado con nota 0. Señales `servido` (evento de juego: el autoload `Sonido` pone «venta»), `atendido` y `sentado` → [[2026-12-09 Se sirve en el plato de cada invitado]]
+  - `Asado` (`asado.gd`, nodo «Asado» en `escenas/estancia/estancia.tscn`, con `rejilla` = `Parrilla/RejillaCalor`): pone 3 platos en la mitad de la mesa del patio que sigue en pie aunque esté en ruinas (x −5,14, −3,43 y −1,71 respecto a `PlanoEstancia.MESA`). Empieza solo cuando alguna celda tiene brasas ≥ 0,4; llegan 3 invitados, uno cada 25 s, con 360 s de paciencia; al atender a los 3, aviso de resumen (nota media y lo cobrado) y, a los 60 s, otro asado si sigue habiendo brasas. El pago va a `Herencia.ganar` y los avisos al HUD por `Herencia.aviso` → [[2026-12-09 Los invitados llegan solos cuando hay brasas]] · [[2026-12-09 Nota, propina y ritmo del asado]]
+  - `HudPedidos` (`hud_pedidos.gd`, `CanvasLayer` que crea `Asado`): panel «Comandas» arriba a la izquierda con cada pedido y su paciencia en %.
+  - Textos nuevos `INVITADO_*` y `ASADO_*` en `idiomas/juego_es.po`, `juego_en.po` y `juego_de.po`.
+  - Prueba `pruebas/test_invitados.gd` (47 comprobaciones); pasan las 15 pruebas y la de humo; la partida real no cambia (md5). Herramienta `herramientas/captura_invitados.gd`.
 
 ### ⭐ Puntuación y Progresión
 - Nota por punto, tiempo y presentación
+- **Nota de los pedidos (09-12-2026, en `dev` sin commit, a falta del playtest del usuario)**, en `Pedido.evaluar()` → [[2026-12-09 Nota, propina y ritmo del asado]]:
+  - Nota de 1 a 5 = 5 × punto (exacto 1; uno al lado 0,6; dos 0,3; tres 0,15) × caras de arriba y abajo × sal (0,8 si lleva sal y le falta en una cara) × espera (de 0,7 sin paciencia a 1 con más de la mitad). No acepta comida cruda, sucia ni de otro alimento.
+  - `BandejaVenta` tiene ya `class_name` y la función estática `factor_caras(estado)` (quemada 0,3, pasada 0,75, sin sellar 0,6), compartida por la bandeja de venta y `Pedido`.
+  - Pago = `precio_venta` × nota / 5, con propina de +10 % con nota 4 y +30 % con 5, redondeado a 50.
+  - Se escribe «Nota: 4/5», sin estrellas → [[2026-12-09 La nota se escribe sin estrellas]]
 - Dinero → nuevas parrillas, utensilios, recetas (idea: [[Ruta de mejora de la limpieza]], trapo → cepillo → mocho)
 - Modo carrera + modo libre (sandbox)
 - Estancia (commit `69fdde1` en `dev`): autoload `Herencia` (`scripts/estancia/herencia.gd`) con el dinero, las reformas hechas y la carta leída, guardado en `user://estancia.cfg`; con F3 activa, F4 da 10.000 $. Reformas como Resources `Reforma` en `datos/estancia/*.tres`; cartel de obra, conservadora y bandeja de venta en `escenas/estancia/`; HUD `scripts/estancia/hud_estancia.gd`. `TipoAlimento` gana `precio_venta` y `coste_compra` → [[2026-11-27 Ocho reformas con requisitos en cadena]] · [[2026-11-27 Vender en bandeja y comprar en conservadora]]

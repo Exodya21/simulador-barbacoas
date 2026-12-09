@@ -7,6 +7,15 @@ actualizado: 2026-11-27 22:33
 
 Registro de todo lo que cambia en el proyecto, de lo más reciente a lo más antiguo. Lo escribe **el Documentador**, el agente de Claude definido en `.claude/agents/documentador.md`. Cada decisión tiene además su nota en `Decisiones/`.
 
+## 2026-12-09
+- **19:48** · Documentación · Roadmap (punto de los invitados: hecho en `dev`, sin commit, a falta del playtest; corregido el pendiente de aprobar los sonidos, ya aprobados el 06-12-2026 con `f2203a8`), Arquitectura («Invitados y Pedidos» y «Puntuación») y Mecánicas (servir en la mesa, en parte) al día → [[Roadmap]] · [[Arquitectura]] · [[Mecánicas]]
+- **19:48** · Decisión · Propuesta: nota de 1 a 5 por punto, caras, sal y espera; pago con propina (+10 % con 4, +30 % con 5); paciencia de 6 min, 3 invitados por asado y otro al minuto; a balancear en playtest → [[2026-12-09 Nota, propina y ritmo del asado]]
+- **19:48** · Decisión · Propuesta: la nota se escribe «Nota: 4/5», sin estrellas, porque Montserrat podría no tener ★ → [[2026-12-09 La nota se escribe sin estrellas]]
+- **19:48** · Decisión · Propuesta: el filete queda fuera del menú hasta poder comprar otro lomo, para que no salga un pedido imposible → [[2026-12-09 El filete queda fuera del menú de los invitados]]
+- **19:48** · Decisión · Propuesta: se sirve soltando la pieza en el plato de cada invitado; la bandeja de venta queda para lo que sobre → [[2026-12-09 Se sirve en el plato de cada invitado]]
+- **19:48** · Decisión · Propuesta: los invitados llegan solos cuando hay brasas, sin campana ni botón → [[2026-12-09 Los invitados llegan solos cuando hay brasas]]
+- **19:48** · Diseño · Rama `dev` (sin commit, a falta del playtest del usuario), a petición del usuario («Sí, empieza»): 3 invitados con pedidos y puntuación. `Pedido`, `Invitado`, `Asado` y `HudPedidos` en `scripts/invitados/`; `TipoAlimento.puntos_pedido`; `BandejaVenta.factor_caras()` compartida; la sal ya cuenta en la nota; textos `INVITADO_*` y `ASADO_*` en es/en/de; `test_invitados` (47), pasan las 15 pruebas y la de humo, la partida real no cambia (md5); herramienta `captura_invitados.gd` → [[2026-12-09]] · [[Arquitectura]]
+
 ## 2026-12-06
 - **16:35** · Decisión · [[2026-12-06 Sonidos propios sintetizados con un script]] pasa de propuesta a **aceptada**: el usuario pidió subir el segundo ajuste después de probarlo, lo que cuenta como visto bueno a los sonidos sintetizados. Se mantiene la alternativa de grabaciones CC0 de Freesound con el mismo nombre de archivo, por si en el futuro no convencen → [[2026-12-06 Sonidos propios sintetizados con un script]] · [[2026-12-06]]
 - **16:35** · Técnico · Subido a `origin/dev` el commit `f2203a8` («Sonidos más realistas: pops de banda ancha, sin bucle de llama»), a petición del usuario tras probarlo; comprobado con git. La sesión, Arquitectura y la decisión dicen ya el commit; las entradas de las 13:02 decían «sin commit» → [[2026-12-06]] · [[Arquitectura]] · [[2026-12-06 Sonidos propios sintetizados con un script]]

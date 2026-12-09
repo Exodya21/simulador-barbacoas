@@ -85,7 +85,7 @@ Ratón mirar · WASD caminar · Mayús correr · Clic o E usar · 1–5 cambiar 
 - [ ] Bandeja para llevar varias piezas a la mesa (ya hay una bandeja de mano para llevar la comida a la parrilla → [[2026-11-30 Bandeja en la mano izquierda y comida solo con pinzas]]) (pedido para compartir frente a plato individual) → [[Referencias visuales]]
 - [ ] Guarniciones: patatas, ensalada, pimientos asados en la parrilla → [[Referencias visuales]]
 - [ ] Mesa de acompañamientos y salsas en el patio, que el jugador repone (sencilla: el GDD deja fuera la gestión de restaurante) → [[Referencias visuales]]
-- [ ] Servir en la mesa con las pinzas, pieza a pieza, con reacción del invitado → [[Referencias visuales]]
+- [ ] Servir en la mesa con las pinzas, pieza a pieza, con reacción del invitado → [[Referencias visuales]] → en parte (09-12-2026, en `dev` sin commit): se suelta la pieza en el plato de cada invitado, que la acepta o la rechaza con un aviso → [[2026-12-09 Se sirve en el plato de cada invitado]]
 - [ ] Servir por tandas: la carne recién salida de la parrilla puntúa más → [[Referencias visuales]]
 - [ ] Embutidos (chorizo, morcilla) que sueltan grasa y provocan llamaradas; la morcilla revienta si se pasa → [[Referencias visuales]]
 - [ ] Pieza de cocción larga en el kamado o el ahumador (pernil a baja temperatura) que se vigila durante la partida → [[Referencias visuales]]
