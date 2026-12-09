@@ -358,3 +358,9 @@ msgstr "Asado terminado · Nota media %.1f/5 · %s"
 
 msgid "ASADO_comandas"
 msgstr "Comandas"
+
+msgid "PEDIDO_con_sal"
+msgstr "con sal"
+
+msgid "PEDIDO_sin_sal"
+msgstr "sin sal"

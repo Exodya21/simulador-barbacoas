@@ -358,3 +358,9 @@ msgstr "Grillfest vorbei · Durchschnitt %.1f/5 · %s"
 
 msgid "ASADO_comandas"
 msgstr "Bestellungen"
+
+msgid "PEDIDO_con_sal"
+msgstr "mit Salz"
+
+msgid "PEDIDO_sin_sal"
+msgstr "ohne Salz"

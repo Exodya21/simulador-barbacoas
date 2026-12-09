@@ -7,7 +7,9 @@ extends Node3D
 ## al rato, si sigue habiendo brasas, empieza otro asado.
 ##
 ## Los platos se ponen en la mesa del patio (PlanoEstancia.MESA), en la mitad
-## que sigue en pie aunque la mesa esté en ruinas.
+## que sigue en pie aunque la mesa esté en ruinas, al borde del lado del
+## quincho (de donde viene el jugador con la comida) para llegar con las
+## pinzas; los invitados se ponen de ese mismo lado.
 
 ## Invitados por asado.
 const INVITADOS := 3
@@ -16,11 +18,12 @@ const BRASAS_PARA_EMPEZAR := 0.4
 ## Sitios en la mesa, relativos a PlanoEstancia.MESA: x a lo largo de la mesa.
 const SITIOS_X: Array[float] = [-5.14, -3.43, -1.71]
 ## El plato, a este lado de la mesa (z) y a esta altura (y).
-const PLATO := Vector2(0.32, 0.815)
+const PLATO := Vector2(-0.42, 0.815)
 ## Donde se pone el invitado (z, del mismo lado que el plato).
-const DE_PIE_Z := 1.6
-## Camino desde la tranquera hasta la mesa (sin pasar por el aljibe).
-const CAMINO: Array[Vector3] = [Vector3(0, 0, 30), Vector3(0, 0, 16), Vector3(4, 0, 2)]
+const DE_PIE_Z := -1.6
+## Camino desde la tranquera hasta la mesa (sin pasar por el aljibe), rodeándola
+## por el oeste hasta el lado del quincho.
+const CAMINO: Array[Vector3] = [Vector3(0, 0, 30), Vector3(0, 0, 16), Vector3(4, 0, 2), Vector3(12, 0, -5.6)]
 const C_PLATO := Color("f4f1ea")
 
 ## Avisa al HUD de lo que pasa ("Llegan los invitados", el resumen…).
@@ -42,7 +45,7 @@ signal terminado(nota_media: float, cobrado: int)
 ## Segundos entre un invitado y el siguiente.
 @export var entre_invitados := 25.0
 ## Paciencia (s) de cada invitado desde que se sienta.
-@export var paciencia := 360.0
+@export var paciencia := 300.0
 ## Segundos desde el resumen hasta el siguiente asado.
 @export var descanso := 60.0
 ## Si es false, solo empieza llamando a empezar() (para las pruebas).
@@ -137,7 +140,7 @@ func _llega_uno() -> Invitado:
 	inv.paciencia_total = paciencia
 	inv.plato = platos[i]
 	var sitio := PlanoEstancia.MESA + Vector3(SITIOS_X[i], 0, DE_PIE_Z)
-	inv.camino = PackedVector3Array(CAMINO + [Vector3(sitio.x, 0, sitio.z + 1.0), sitio])
+	inv.camino = PackedVector3Array(CAMINO + [Vector3(sitio.x, 0, sitio.z - 1.0), sitio])
 	inv.mirar_a = PlanoEstancia.MESA + Vector3(SITIOS_X[i], 0, 0)
 	inv.atendido.connect(_al_atender)
 	inv.sentado.connect(func(_i: Invitado) -> void: comandas_cambiadas.emit())

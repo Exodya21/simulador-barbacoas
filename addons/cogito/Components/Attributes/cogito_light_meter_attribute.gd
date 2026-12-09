@@ -49,8 +49,15 @@ func update_lightmeter_attribute():
 	light_detection.global_position = get_parent().global_position # Make light detection follow the player
 	previous_position = light_detection.global_position
 	var texture = sub_viewport.get_texture() # Get the ViewportTexture from the SubViewport
+	# Simulador de Barbacoas: con la ventana minimizada (o sin tarjeta gráfica)
+	# no se dibuja y no hay imagen; se salta la medición en vez de dar un
+	# SCRIPT ERROR en cada actualización (en el editor paraba el juego).
+	var image: Image = texture.get_image() if texture else null
+	if image == null or image.is_empty():
+		return
 	#texture_rect.texture = texture # Display this texture on the TextureRect
-	var color = get_average_color(texture) # Get the average color of the ViewportTexture
+	image.resize(1, 1, interpolation_method) # Average color of the ViewportTexture
+	var color = image.get_pixel(0, 0)
 	color_rect.color = color # Display the average color on the ColorRect
 	set_attribute(color.get_luminance() * 100, 100)
 

@@ -25,8 +25,8 @@ func _initialize() -> void:
 	var cam := Camera3D.new()
 	current_scene.add_child(cam)
 	var m := PlanoEstancia.MESA
-	cam.global_position = m + Vector3(-3.4, 1.7, -2.6)
-	cam.look_at(m + Vector3(-3.4, 1.1, 1.2))
+	cam.global_position = m + Vector3(-3.4, 1.7, 1.6)
+	cam.look_at(m + Vector3(-3.4, 1.1, -1.6))
 	cam.fov = 70
 	cam.make_current()
 	for i in 20:

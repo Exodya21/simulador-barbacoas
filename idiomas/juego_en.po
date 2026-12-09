@@ -358,3 +358,9 @@ msgstr "Barbecue over · Average score %.1f/5 · %s"
 
 msgid "ASADO_comandas"
 msgstr "Orders"
+
+msgid "PEDIDO_con_sal"
+msgstr "with salt"
+
+msgid "PEDIDO_sin_sal"
+msgstr "no salt"

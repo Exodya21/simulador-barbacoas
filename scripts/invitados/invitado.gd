@@ -38,8 +38,8 @@ signal sentado(invitado: Invitado)
 
 var pedido: Pedido
 ## Segundos de paciencia al sentarse y los que le quedan.
-var paciencia_total := 360.0
-var paciencia := 360.0
+var paciencia_total := 300.0
+var paciencia := 300.0
 var fase := Fase.LLEGANDO
 ## Nota que ha dado (0 si se fue enfadado o aún no ha comido).
 var nota := 0
@@ -97,9 +97,9 @@ func _construir() -> void:
 		var sombrero := EstanciaPiezas.C_PAJA if rng.randf() < 0.5 else C_PANTALON
 		Geo.cilindro(_cuerpo, 0.2, 0.15, 0.06, Vector3(0, 1.72, 0), sombrero, 8, Vector3.ZERO, false)
 
-	_bocadillo = _etiqueta(2.15, 46)
+	_bocadillo = _etiqueta(2.2, 40)
 	_bocadillo.visible = false
-	_aviso = _etiqueta(2.45, 40)
+	_aviso = _etiqueta(2.6, 40)
 	_aviso.modulate = EstanciaPiezas.C_LUZ
 	_aviso.visible = false
 
@@ -198,7 +198,7 @@ func _sentarse() -> void:
 	_tramo = 0
 	paciencia = paciencia_total
 	_mirar_hacia(mirar_a)
-	_bocadillo.text = pedido.texto()
+	_bocadillo.text = pedido.texto(true)
 	_bocadillo.visible = true
 	_barra.visible = true
 	sentado.emit(self)

@@ -14,6 +14,7 @@ func _ejecutar() -> void:
 	await _notas()
 	await _asado()
 	await _empieza_con_brasas()
+	_carnes_como_hamburguesa()
 
 
 ## Una pieza nueva en `pos`, con el interior a `t_interior` °C y las caras de
@@ -40,7 +41,8 @@ func _notas() -> void:
 	var r := pedido.evaluar(perfecta, 1.0)
 	comprobar(r.aceptada and r.nota == 5, "al punto, bien dorada y a tiempo: 5 (%d)" % r.nota)
 	comprobar(r.pago == 1950, "un 5 paga el precio y un 30 %% de propina (%d)" % r.pago)
-	comprobar(pedido.evaluar(perfecta, 0.0).nota == 4, "si casi se le acaba la paciencia, baja la nota")
+	comprobar(pedido.evaluar(perfecta, 0.5).nota == 5, "con media paciencia aún no resta")
+	comprobar(pedido.evaluar(perfecta, 0.0).nota == 3, "si se le acaba la paciencia, baja la nota (%d)" % pedido.evaluar(perfecta, 0.0).nota)
 
 	var c: CoccionComponente = perfecta.get_node("Coccion")
 	c.estado.temperatura_interna = 72.0
@@ -55,6 +57,7 @@ func _notas() -> void:
 	comprobar(not r.aceptada and r.motivo == "INVITADO_cruda", "cruda no la acepta")
 	c.estado.temperatura_interna = 63.0
 	c.estado.grado[EstadoCoccion.Cara.ABAJO] = 2.0
+	_sal(pedido, perfecta)
 	perfecta.get_node("Suciedad").sucia = true
 	r = pedido.evaluar(perfecta, 1.0)
 	comprobar(not r.aceptada and r.motivo == "INVITADO_sucia", "sucia no la acepta")
@@ -64,7 +67,7 @@ func _notas() -> void:
 	chorizo.freeze = true
 	r = pedido.evaluar(chorizo, 1.0)
 	comprobar(not r.aceptada and r.motivo == "INVITADO_no_pedi", "otra cosa que no ha pedido no la acepta")
-	comprobar(Pedido.new(chorizo.get_node("Coccion").tipo, "hecho").evaluar(chorizo, 1.0).nota == 5, "el chorizo se pide hecho")
+	comprobar(Pedido.new(chorizo.get_node("Coccion").tipo, "hecho").evaluar(chorizo, 1.0).nota == 5, "el chorizo hecho se puntúa igual que la hamburguesa")
 	chorizo.queue_free()
 
 	var rng := RandomNumberGenerator.new()
@@ -73,6 +76,29 @@ func _notas() -> void:
 	for i in 10:
 		var p := Pedido.al_azar(menu, rng)
 		comprobar(p.punto in hamburguesa.puntos_pedido, "al azar solo pide puntos que admite el alimento (%s)" % p.punto)
+
+
+## Con sal o sin sal: sale en el pedido y cuenta en la nota.
+func _sal(sin_sal: Pedido, pieza: RigidBody3D) -> void:
+	var c: CoccionComponente = pieza.get_node("Coccion")
+	var con_sal := Pedido.new(sin_sal.tipo, sin_sal.punto, true)
+	comprobar(sin_sal.texto().ends_with(tr("PEDIDO_sin_sal")) and con_sal.texto().ends_with(tr("PEDIDO_con_sal")), "el pedido dice si la quiere con sal o sin sal (%s)" % con_sal.texto())
+	comprobar(sin_sal.evaluar(pieza, 1.0).nota == 5 and con_sal.evaluar(pieza, 1.0).nota == 3, "pedida con sal y sin salar baja a 3")
+	c.salada[EstadoCoccion.Cara.ARRIBA] = 1
+	comprobar(con_sal.evaluar(pieza, 1.0).nota == 4, "salada por una cara: 4")
+	c.salada[EstadoCoccion.Cara.ABAJO] = 1
+	comprobar(con_sal.evaluar(pieza, 1.0).nota == 5, "salada por las dos caras: 5")
+	comprobar(sin_sal.evaluar(pieza, 1.0).nota == 3, "pedida sin sal y salada baja a 3")
+	c.salada.fill(0)
+	var filete: TipoAlimento = load("res://datos/alimentos/filete.tres")
+	comprobar(Pedido.new(filete, "al punto").con_sal, "el filete se pide siempre con sal")
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 3
+	var con := 0
+	for i in 40:
+		if Pedido.al_azar([sin_sal.tipo] as Array[TipoAlimento], rng).con_sal:
+			con += 1
+	comprobar(con > 5 and con < 35, "al azar unos la piden con sal y otros sin (%d de 40)" % con)
 
 
 ## Sienta al invitado sin esperar el paseo desde la tranquera.
@@ -107,8 +133,13 @@ func _asado() -> void:
 	hud.actualizar()
 	comprobar(", ".join(hud.lineas()).contains(uno.pedido.texto()), "su pedido sale en las comandas (%s)" % ", ".join(hud.lineas()))
 	var antes := uno.paciencia
+	var barra_antes := hud.barra(uno)
+	comprobar(barra_antes > 0.9, "su comanda tiene la barra de tiempo casi llena (%.2f)" % barra_antes)
 	await esperar_fisica(0.5)
+	await process_frame
 	comprobar(uno.paciencia < antes, "la paciencia se va gastando")
+	comprobar(hud.barra(uno) < barra_antes, "y la barra va bajando")
+	comprobar(not ", ".join(hud.lineas()).contains("%"), "el tiempo ya no sale en porcentaje")
 
 	# En el plato: primero algo que no ha pedido, luego lo bueno.
 	var plato := uno.plato.global_position
@@ -153,6 +184,25 @@ func _asado() -> void:
 	comprobar(is_equal_approx(asado.nota_media(), 8.0 / 3.0), "la nota media cuenta al que se fue con un 0 (%.2f)" % asado.nota_media())
 	comprobar(asado.traer_siguiente() == null, "no viene nadie más")
 	await esperar_fisica(Invitado.TIEMPO_COMER + 0.5)
+	_platos_al_alcance(asado)
+
+
+## Los platos están al borde del lado del quincho (norte, -Z), donde se
+## ponen los invitados, para llegar con las pinzas sin cruzar la mesa.
+func _platos_al_alcance(asado: Asado) -> void:
+	var mesa := PlanoEstancia.MESA
+	for p in asado.platos:
+		comprobar(p.global_position.z < mesa.z - 0.3, "el plato está al borde del lado del quincho (%.2f)" % p.global_position.z)
+	comprobar(Asado.DE_PIE_Z < 0.0, "los invitados se ponen del lado del quincho")
+
+
+## Las carnes se cocinan, de momento, con los mismos valores que la hamburguesa.
+func _carnes_como_hamburguesa() -> void:
+	var h: TipoAlimento = load("res://datos/alimentos/hamburguesa.tres")
+	for nombre in ["filete", "chorizo", "pollo"]:
+		var t: TipoAlimento = load("res://datos/alimentos/%s.tres" % nombre)
+		var iguales := t.segundos_por_grado == h.segundos_por_grado and t.conduccion == h.conduccion 			and t.temperatura_inicial == h.temperatura_inicial and t.punto_poco_hecho == h.punto_poco_hecho 			and t.punto_al_punto == h.punto_al_punto and t.punto_hecho == h.punto_hecho 			and t.punto_pasado == h.punto_pasado and t.puntos_pedido == h.puntos_pedido
+		comprobar(iguales, "el %s se cocina como la hamburguesa" % nombre)
 
 
 func _empieza_con_brasas() -> void:

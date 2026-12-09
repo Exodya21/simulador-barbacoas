@@ -34,6 +34,13 @@ func _ejecutar() -> void:
 	pic.set("interactable", borrado)
 	comprobar(Jugador.mirado(self) == null, "si Cogito mira un objeto ya borrado, mirado() da null")
 	pic.set("interactable", antes)
+	# Sin imagen que leer (headless, o la ventana minimizada en el juego), el
+	# medidor de luz de Cogito se salta la medición en vez de dar un SCRIPT
+	# ERROR (comprobar.sh falla si sale uno).
+	var medidores := jugador.find_children("*", "CogitoLightmeter", true, false)
+	comprobar(not medidores.is_empty(), "el jugador tiene medidor de luz")
+	for medidor in medidores:
+		medidor.update_lightmeter_attribute()
 
 	var etiqueta := Label3D.new()
 	current_scene.add_child(etiqueta)
